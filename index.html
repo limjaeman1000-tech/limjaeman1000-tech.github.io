@@ -427,11 +427,11 @@ const QUESTIONS = [
   },
   {
     key: 'priority',
-    title: '가장 중요하게 보는 조건 1가지는요?',
-    sub: '여유 자금 유무, 목돈 부담, 다자녀·출산 혜택 중 가장 가까운 걸 골라주세요.',
+    title: '차량가 전액을 한 번에 낼 여유 자금이 있나요?',
+    sub: '여력 유무에 따라 현금 일시불과 금융(할부·렌트·리스) 선택지가 갈려요.',
     options: [
-      { value: 'cash_or_zero', label: '여유 자금 있음 · 총비용 최소가 최우선', desc: '이자 없이 가장 싸게 사거나 다자녀·출산 취득세 감면을 챙기고 싶어요.' },
-      { value: 'no_upfront', label: '초기 목돈 아끼고 월납 · 건보료 노출 최소화', desc: '목돈을 묶지 않고 월납으로 깔끔하게 타고 싶어요.' }
+      { value: 'cash_or_zero', label: '네, 차량가 전액 현금 구매 여력이 있어요', desc: '이자 없이 총비용을 가장 적게 쓰는 쪽이 우선이에요.' },
+      { value: 'no_upfront', label: '아니요, 목돈 대신 나눠 내는 방식이 필요해요', desc: '초기 자금 부담 없이 할부·렌트·리스 중 유리한 걸 찾고 싶어요.' }
     ]
   }
 ];
@@ -534,14 +534,18 @@ function diagnose() {
   }
 
   if (priority === 'cash_or_zero') {
-    scores.cash += 5;
-    scores.install += 2;
+    scores.cash += 8;
+    scores.install += 1;
   } else {
+    scores.cash = -999;
+    scores.install += 2;
     scores.rent += 3;
     scores.lease += 2;
   }
 
-  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const ranked = Object.entries(scores)
+    .filter(([k]) => priority === 'cash_or_zero' || k !== 'cash')
+    .sort((a, b) => b[1] - a[1]);
   const top = ranked[0][0];
   const second = ranked[1][0];
 
@@ -619,7 +623,7 @@ function showResult() {
     entity: { personal: '개인', business: '개인·법인사업자' },
     usage: { long: '연 1.5만km↓ · 5년+', short: '연 2만km↑ · 3~4년' },
     insurance: { low: '보험료 저렴', high: '보험료 비싼 편' },
-    priority: { cash_or_zero: '총비용 최소', no_upfront: '초기 목돈 최소화' }
+    priority: { cash_or_zero: '전액 현금 여력 있음', no_upfront: '분할·월납 필요' }
   };
   const sumEl = document.getElementById('r-summary');
   sumEl.innerHTML = `
