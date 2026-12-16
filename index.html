@@ -388,25 +388,7 @@
 </div>
 
 <script>
-const QUESTIONS = [
-  {
-    key: 'brand',
-    title: '어떤 차를 보고 계세요?',
-    sub: '국산차와 수입차는 렌트사 보험료·잔존가치 구조가 달라요.',
-    options: [
-      { value: 'domestic', label: '국산차 (현대·기아·제네시스 등)', desc: '할부 프로모션과 장기렌트 조건이 가장 다양해요.' },
-      { value: 'import', label: '수입차 (벤츠·BMW·아우디 등)', desc: '렌트사 보험료가 높게 책정되는 경우가 많아요.' }
-    ]
-  },
-  {
-    key: 'entity',
-    title: '명의는 개인인가요, 법인인가요?',
-    sub: '개인과 개인사업자는 구조가 거의 같고, 법인은 비용처리·보험 기준이 달라요.',
-    options: [
-      { value: 'personal', label: '개인 (직장인 · 개인사업자 포함)', desc: '개인 명의 보험 경력 유지 및 다자녀·출산 취득세 감면 가능' },
-      { value: 'business', label: '법인', desc: '임직원 전용보험 및 연간 법인 비용처리·절세 목적' }
-    ]
-  },
+const PERSONAL_QUESTIONS = [
   {
     key: 'usage',
     title: '주행거리와 보유 기간은 어느 쪽인가요?',
@@ -436,6 +418,72 @@ const QUESTIONS = [
   }
 ];
 
+const CORP_QUESTIONS = [
+  {
+    key: 'corp_status',
+    title: '법인 업력(재무제표 발급)은 어떤가요?',
+    sub: '신설법인(재무제표 미발급)은 심사·보증금 조건이 일반 법인과 달라요.',
+    options: [
+      { value: 'established', label: '기존 법인 (재무제표 발급 가능)', desc: '매출·재무제표 기반으로 무보증·일반 조건 심사가 가능해요.' },
+      { value: 'new_corp', label: '신설 법인 (재무제표 발급 불가)', desc: '대표자 연대보증이나 보증금·선납금 조건이 붙는 경우가 많아요.' }
+    ]
+  },
+  {
+    key: 'corp_plate',
+    title: '법인 차량 번호판은 어떤 쪽이 필요한가요?',
+    sub: '하·허·호 번호판 가능 여부에 따라 장기렌트와 리스·할부가 갈려요.',
+    options: [
+      { value: 'normal', label: '일반 번호판이 좋아요 (하·허·호 제외)', desc: '임원·대표 의전이나 대외 이미지상 일반 번호판 선호' },
+      { value: 'rental_ok', label: '하·허·호 번호판도 상관없어요', desc: '번호판보다 보험·정비 통합 관리와 편의성이 우선' }
+    ]
+  },
+  {
+    key: 'corp_accounting',
+    title: '법인 회계·자금 기준 중 우선순위는요?',
+    sub: '법인 자산으로 잡느냐, 월 임차료로 비용처리하느냐가 핵심이에요.',
+    options: [
+      { value: 'expense', label: '월 비용처리 · 법인 장부 깔끔한 게 우선', desc: '자산/부채 잡힘을 줄이고 월납으로 경비 처리하고 싶어요.' },
+      { value: 'asset', label: '법인 자산 보유 · 총비용 최소화가 우선', desc: '유휴 자금이 있거나 법인 명의로 오래 보유할 계획이에요.' }
+    ]
+  },
+  {
+    key: 'corp_usage',
+    title: '운행 주체와 주행거리는 어떤 편인가요?',
+    sub: '임직원 전용보험과 사고 할증·정비 관리 부담을 고려해요.',
+    options: [
+      { value: 'fleet', label: '직원 다수 운행 · 주행 많음 · 관리 편한 게 최고', desc: '사고 시 보험 할증 걱정 없이 정비까지 맡기고 싶어요.' },
+      { value: 'exec', label: '대표·임원 전용 · 주행 보통 · 직접 관리 가능', desc: '운전자가 정해져 있고 깔끔한 의전·보유를 원해요.' }
+    ]
+  }
+];
+
+const BASE_QUESTIONS = [
+  {
+    key: 'brand',
+    title: '어떤 차를 보고 계세요?',
+    sub: '국산차와 수입차는 렌트사 보험료·잔존가치 구조가 달라요.',
+    options: [
+      { value: 'domestic', label: '국산차 (현대·기아·제네시스 등)', desc: '할부 프로모션과 장기렌트 조건이 가장 다양해요.' },
+      { value: 'import', label: '수입차 (벤츠·BMW·아우디 등)', desc: '렌트사 보험료가 높게 책정되는 경우가 많아요.' }
+    ]
+  },
+  {
+    key: 'entity',
+    title: '명의는 개인인가요, 법인인가요?',
+    sub: '개인과 개인사업자는 구조가 거의 같고, 법인은 비용처리·보험 기준이 달라요.',
+    options: [
+      { value: 'personal', label: '개인 (직장인 · 개인사업자 포함)', desc: '개인 명의 보험 경력 유지 및 다자녀·출산 취득세 감면 가능' },
+      { value: 'business', label: '법인', desc: '임직원 전용보험 및 연간 법인 비용처리·절세 목적' }
+    ]
+  }
+];
+
+function getQuestions() {
+  return answers.entity === 'business'
+    ? [...BASE_QUESTIONS, ...CORP_QUESTIONS]
+    : [...BASE_QUESTIONS, ...PERSONAL_QUESTIONS];
+}
+
 let step = 0;
 const answers = {};
 const savedRaw = localStorage.getItem('car_buy_quiz_v1');
@@ -459,16 +507,17 @@ const pctLabel = document.getElementById('pct-label');
 const progressFill = document.getElementById('progress-fill');
 
 function renderQuestion() {
-  const q = QUESTIONS[step];
-  const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
-  stepLabel.textContent = `${step + 1} / ${QUESTIONS.length} 질문`;
+  const qs = getQuestions();
+  const q = qs[step];
+  const pct = Math.round(((step + 1) / qs.length) * 100);
+  stepLabel.textContent = `${step + 1} / ${qs.length} 질문`;
   pctLabel.textContent = `${pct}%`;
   progressFill.style.width = `${pct}%`;
   qNum.textContent = `QUESTION 0${step + 1}`;
   qTitle.textContent = q.title;
   qSub.textContent = q.sub;
   prevBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
-  nextBtn.textContent = step === QUESTIONS.length - 1 ? '결과 보기' : '다음';
+  nextBtn.textContent = step === qs.length - 1 ? '결과 보기' : '다음';
 
   optionsEl.innerHTML = '';
   q.options.forEach(opt => {
@@ -481,7 +530,8 @@ function renderQuestion() {
       localStorage.setItem('car_buy_quiz_v1', JSON.stringify({ answers }));
       renderQuestion();
       setTimeout(() => {
-        if (step < QUESTIONS.length - 1) {
+        const latestQs = getQuestions();
+        if (step < latestQs.length - 1) {
           step++;
           renderQuestion();
         } else {
@@ -495,7 +545,7 @@ function renderQuestion() {
 }
 
 function diagnose() {
-  const { brand, entity, usage, insurance, priority } = answers;
+  const { brand, entity, usage, insurance, priority, corp_status, corp_plate, corp_accounting, corp_usage } = answers;
   let scores = { cash: 0, install: 0, rent: 0, lease: 0 };
 
   if (brand === 'import') {
@@ -509,43 +559,76 @@ function diagnose() {
     scores.cash += 1;
   }
 
+  let ranked;
   if (entity === 'business') {
-    scores.lease += 3;
-    scores.rent += 3;
+    if (corp_status === 'new_corp') {
+      scores.rent += 5;
+      scores.cash += 3;
+      scores.lease -= 2;
+      scores.install -= 2;
+    }
+
+    if (corp_plate === 'normal') {
+      scores.lease += 4;
+      scores.cash += 2;
+      scores.install += 2;
+      scores.rent -= 3;
+    } else {
+      scores.rent += 4;
+    }
+
+    if (corp_accounting === 'expense') {
+      scores.lease += 4;
+      scores.rent += 4;
+    } else {
+      scores.cash += 4;
+      scores.install += 3;
+    }
+
+    if (corp_usage === 'fleet') {
+      scores.rent += 4;
+      scores.lease += 1;
+    } else {
+      scores.lease += 3;
+      scores.cash += 2;
+    }
+
+    ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   } else {
     scores.cash += 2;
     scores.install += 2;
+
+    if (usage === 'long') {
+      scores.cash += 3;
+      scores.install += 3;
+    } else {
+      scores.rent += 2;
+      scores.lease += 2;
+    }
+
+    if (insurance === 'low') {
+      scores.cash += 2;
+      scores.install += 2;
+      scores.lease += 2;
+    } else {
+      scores.rent += 4;
+    }
+
+    if (priority === 'cash_or_zero') {
+      scores.cash += 8;
+      scores.install += 1;
+    } else {
+      scores.cash = -999;
+      scores.install += 2;
+      scores.rent += 3;
+      scores.lease += 2;
+    }
+
+    ranked = Object.entries(scores)
+      .filter(([k]) => priority === 'cash_or_zero' || k !== 'cash')
+      .sort((a, b) => b[1] - a[1]);
   }
 
-  if (usage === 'long') {
-    scores.cash += 3;
-    scores.install += 3;
-  } else {
-    scores.rent += 2;
-    scores.lease += 2;
-  }
-
-  if (insurance === 'low') {
-    scores.cash += 2;
-    scores.install += 2;
-    scores.lease += 2;
-  } else {
-    scores.rent += 4;
-  }
-
-  if (priority === 'cash_or_zero') {
-    scores.cash += 8;
-    scores.install += 1;
-  } else {
-    scores.cash = -999;
-    scores.install += 2;
-    scores.rent += 3;
-    scores.lease += 2;
-  }
-
-  const ranked = Object.entries(scores)
-    .filter(([k]) => priority === 'cash_or_zero' || k !== 'cash')
-    .sort((a, b) => b[1] - a[1]);
   const top = ranked[0][0];
   const second = ranked[1][0];
 
@@ -578,9 +661,11 @@ function diagnose() {
         '초기 취득세·등록비 목돈 없이 월납으로 시작할 수 있고 사업자 비용처리도 간편해요.',
         '차량이 내 재산으로 잡히지 않아 건보료·재산세 노출을 피하고 싶을 때 유리해요.'
       ],
-      tip: brand === 'import'
-        ? '단, 수입차는 렌트사 자체 보험료가 높게 책정되는 경우가 많아서 리스나 할부 견적과 반드시 나란히 비교해 보세요!'
-        : '만기 후 인수할지 반납할지 미리 정해두면 잔존가치와 월납을 훨씬 유리하게 맞출 수 있어요.'
+      tip: entity === 'business' && corp_status === 'new_corp'
+        ? '신설법인(재무제표 미발급)은 할부·리스 승인이 까다로울 수 있는데, 장기렌트가 상대적으로 심사가 용이한 편이에요. 대표자 보증·보증금 조건만 맞추면 진행이 수월합니다.'
+        : brand === 'import'
+          ? '단, 수입차는 렌트사 자체 보험료가 높게 책정되는 경우가 많아서 리스나 할부 견적과 반드시 나란히 비교해 보세요!'
+          : '만기 후 인수할지 반납할지 미리 정해두면 잔존가치와 월납을 훨씬 유리하게 맞출 수 있어요.'
     },
     lease: {
       name: '운용리스 (금융리스 포함)',
@@ -592,7 +677,9 @@ function diagnose() {
           ? '수입차는 렌트사 보험료가 비싸게 잡히는 편이라, 무사고 개인·법인 보험을 쓰는 리스가 훨씬 유리한 경우가 많아요.'
           : '3~4년 주기로 차량을 교체하는 패턴이라면 잔존가치를 빼고 월납을 낮출 수 있어요.'
     ],
-      tip: '리스는 금융 상품(부채 인식)이고 보험을 따로 가입해야 하니, 만기 시 반납·승계·인수 조건을 계약 전에 꼭 확인하세요.'
+      tip: entity === 'business' && corp_status === 'new_corp'
+        ? '단, 신설법인(재무제표 미발급)은 리스·할부 심사가 어려울 수 있어요. 현금 일시불이 어렵다면 심사가 상대적으로 용이한 장기렌트도 함께 열어두시는 게 좋습니다.'
+        : '리스는 금융 상품(부채 인식)이고 보험을 따로 가입해야 하니, 만기 시 반납·승계·인수 조건을 계약 전에 꼭 확인하세요.'
     }
   };
 
@@ -623,15 +710,28 @@ function showResult() {
     entity: { personal: '개인 (개인사업자)', business: '법인' },
     usage: { long: '연 1.5만km↓ · 5년+', short: '연 2만km↑ · 3~4년' },
     insurance: { low: '보험료 저렴', high: '보험료 비싼 편' },
-    priority: { cash_or_zero: '전액 현금 여력 있음', no_upfront: '분할·월납 필요' }
+    priority: { cash_or_zero: '전액 현금 여력 있음', no_upfront: '분할·월납 필요' },
+    corp_status: { established: '기존 법인', new_corp: '신설 법인(재무제표 X)' },
+    corp_plate: { normal: '일반 번호판 선호', rental_ok: '하·허·호 무관' },
+    corp_accounting: { expense: '월 비용처리 우선', asset: '법인 자산·총비용 우선' },
+    corp_usage: { fleet: '임직원 다수·관리편의', exec: '대표·임원 전용' }
   };
   const sumEl = document.getElementById('r-summary');
-  sumEl.innerHTML = `
-    <div class="sum-item"><span>차종</span>${labelMap.brand[answers.brand]}</div>
-    <div class="sum-item"><span>명의</span>${labelMap.entity[answers.entity]}</div>
-    <div class="sum-item"><span>운행 패턴</span>${labelMap.usage[answers.usage]}</div>
-    <div class="sum-item"><span>보험 · 우선순위</span>${labelMap.insurance[answers.insurance]} · ${labelMap.priority[answers.priority]}</div>
-  `;
+  if (answers.entity === 'business') {
+    sumEl.innerHTML = `
+      <div class="sum-item"><span>차종 · 업력</span>${labelMap.brand[answers.brand]} · ${labelMap.corp_status[answers.corp_status]}</div>
+      <div class="sum-item"><span>명의 · 번호판</span>${labelMap.entity[answers.entity]} · ${labelMap.corp_plate[answers.corp_plate]}</div>
+      <div class="sum-item"><span>회계 기준</span>${labelMap.corp_accounting[answers.corp_accounting]}</div>
+      <div class="sum-item"><span>운행 형태</span>${labelMap.corp_usage[answers.corp_usage]}</div>
+    `;
+  } else {
+    sumEl.innerHTML = `
+      <div class="sum-item"><span>차종</span>${labelMap.brand[answers.brand]}</div>
+      <div class="sum-item"><span>명의</span>${labelMap.entity[answers.entity]}</div>
+      <div class="sum-item"><span>운행 패턴</span>${labelMap.usage[answers.usage]}</div>
+      <div class="sum-item"><span>보험 · 현금 여력</span>${labelMap.insurance[answers.insurance]} · ${labelMap.priority[answers.priority]}</div>
+    `;
+  }
 
   quizArea.classList.add('hidden');
   resultArea.classList.remove('hidden');
@@ -645,8 +745,9 @@ prevBtn.addEventListener('click', () => {
 });
 
 nextBtn.addEventListener('click', () => {
-  if (!answers[QUESTIONS[step].key]) return;
-  if (step < QUESTIONS.length - 1) {
+  const qs = getQuestions();
+  if (!answers[qs[step].key]) return;
+  if (step < qs.length - 1) {
     step++;
     renderQuestion();
   } else {
