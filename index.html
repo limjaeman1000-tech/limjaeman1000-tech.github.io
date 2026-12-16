@@ -421,11 +421,11 @@ const PERSONAL_QUESTIONS = [
 const CORP_QUESTIONS = [
   {
     key: 'corp_status',
-    title: '법인 업력(재무제표 발급)은 어떤가요?',
-    sub: '신설법인(재무제표 미발급)은 심사·보증금 조건이 일반 법인과 달라요.',
+    title: '법인 재무제표와 대표자 신용 상태는 어떤가요?',
+    sub: '신설법인·재무제표·대표자 신용 중 하나라도 아쉬우면 심사 통과율이 높은 방식이 달라져요.',
     options: [
-      { value: 'established', label: '기존 법인 (재무제표 발급 가능)', desc: '매출·재무제표 기반으로 무보증·일반 조건 심사가 가능해요.' },
-      { value: 'new_corp', label: '신설 법인 (재무제표 발급 불가)', desc: '대표자 연대보증이나 보증금·선납금 조건이 붙는 경우가 많아요.' }
+      { value: 'established', label: '기존 법인 · 재무제표 튼실 & 대표 신용 양호', desc: '일반 조건 심사가 가능해서 현금·할부·리스·렌트 모두 폭넓게 고를 수 있어요.' },
+      { value: 'new_corp', label: '신설법인(재무제표 X) 또는 재무제표·대표 신용 중 한쪽이 아쉬움', desc: '리스·할부 승인이 까다로울 수 있어 심사 문턱이 낮은 장기렌트로 푸는 게 유리해요.' }
     ]
   },
   {
@@ -562,10 +562,10 @@ function diagnose() {
   let ranked;
   if (entity === 'business') {
     if (corp_status === 'new_corp') {
-      scores.rent += 5;
-      scores.cash += 3;
-      scores.lease -= 2;
-      scores.install -= 2;
+      scores.rent += 7;
+      scores.cash += 2;
+      scores.lease -= 3;
+      scores.install -= 3;
     }
 
     if (corp_plate === 'normal') {
@@ -662,7 +662,7 @@ function diagnose() {
         '차량이 내 재산으로 잡히지 않아 건보료·재산세 노출을 피하고 싶을 때 유리해요.'
       ],
       tip: entity === 'business' && corp_status === 'new_corp'
-        ? '신설법인(재무제표 미발급)은 할부·리스 승인이 까다로울 수 있는데, 장기렌트가 상대적으로 심사가 용이한 편이에요. 대표자 보증·보증금 조건만 맞추면 진행이 수월합니다.'
+        ? '신설법인(재무제표 미발급)이거나 재무제표·대표자 신용 중 한쪽이 아쉬울 땐, 현금 일시불이 어렵다면 심사가 상대적으로 용이한 장기렌트로 푸는 게 가장 현실적입니다.'
         : brand === 'import'
           ? '단, 수입차는 렌트사 자체 보험료가 높게 책정되는 경우가 많아서 리스나 할부 견적과 반드시 나란히 비교해 보세요!'
           : '만기 후 인수할지 반납할지 미리 정해두면 잔존가치와 월납을 훨씬 유리하게 맞출 수 있어요.'
@@ -711,7 +711,7 @@ function showResult() {
     usage: { long: '연 1.5만km↓ · 5년+', short: '연 2만km↑ · 3~4년' },
     insurance: { low: '보험료 저렴', high: '보험료 비싼 편' },
     priority: { cash_or_zero: '전액 현금 여력 있음', no_upfront: '분할·월납 필요' },
-    corp_status: { established: '기존 법인', new_corp: '신설 법인(재무제표 X)' },
+    corp_status: { established: '재무·신용 양호 법인', new_corp: '신설·재무/신용 보완 필요' },
     corp_plate: { normal: '일반 번호판 선호', rental_ok: '하·허·호 무관' },
     corp_accounting: { expense: '월 비용처리 우선', asset: '법인 자산·총비용 우선' },
     corp_usage: { fleet: '임직원 다수·관리편의', exec: '대표·임원 전용' }
