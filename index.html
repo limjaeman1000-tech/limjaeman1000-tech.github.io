@@ -424,7 +424,7 @@
   }
 
   /* ---- 출고 전 체크리스트 ---- */
-  #checklist-panel .cl-root{
+  #checklist-panel{
     --cl-surface:#ffffff; --cl-surface2:#eef2f7;
     --cl-ink:#111827; --cl-muted:#5b6475; --cl-line:#dfe5ee;
     --cl-brand:#0f3d75; --cl-brand-ink:#ffffff; --cl-accent:#0ea5a0;
@@ -432,10 +432,12 @@
     --cl-ok-bg:#e6f4ef; --cl-ok-ink:#0b6b52;
     --cl-chip-bg:#ffffff; --cl-shadow:0 8px 28px rgba(17,24,39,.07);
     color:var(--cl-ink);
+  }
+  #checklist-panel .cl-root{
     padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
   }
   @media (prefers-color-scheme: dark){
-    #checklist-panel .cl-root{
+    #checklist-panel{
       --cl-surface:#151c2c; --cl-surface2:#1d263b;
       --cl-ink:#f3f6fc; --cl-muted:#9aa7bd; --cl-line:#27324a;
       --cl-brand:#4d9cff; --cl-brand-ink:#08131f; --cl-accent:#2dd4bf;
