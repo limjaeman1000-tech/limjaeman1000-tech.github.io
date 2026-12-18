@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="내 생활패턴에 맞는 현대·제네시스 차종 10초 추천, 신차 구매방식 10초 진단, 내 차 팔고 살 때 트레이드-인 vs 일반 매각 체크기까지 한 페이지에서.">
-<title>맞춤 차종 10초 추천기 · 신차 구매방식 10초 진단기 · 트레이드-인 vs 매각 체크기</title>
+<meta name="description" content="내 생활패턴에 맞는 현대·제네시스 차종 10초 추천, 신차 구매방식 10초 진단, 설레는 출고 전날 꼭 챙길 것만 모은 출고 전 체크리스트까지 한 페이지에서.">
+<title>맞춤 차종 10초 추천기 · 신차 구매방식 10초 진단기 · 출고 전 체크리스트</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -352,82 +352,23 @@
     background: var(--accent);
     color: #ffffff;
   }
-  .tab-btn { min-width: 0; }
+  .tab-btn { min-width: 0; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 430px) {
+    .tab-bar { gap: 4px; padding: 5px; }
     .tab-btn {
-      font-size: 11.5px;
-      padding: 10px 3px;
+      font-size: 11px;
+      padding: 10px 2px;
+      letter-spacing: -0.5px;
     }
   }
-  .ti-detail {
-    margin-top: 4px;
-    padding: 12px 12px 10px;
-    border-radius: 14px;
-    background: var(--accent-soft);
-    border: 1.5px dashed var(--accent);
+  @media (max-width: 380px) {
+    .tab-btn {
+      font-size: 10.3px;
+      letter-spacing: -0.6px;
+    }
   }
-  .ti-detail-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  .opt-btn.small {
-    padding: 11px 13px;
-    background: var(--surface);
-  }
-  .opt-btn.small .opt-main { font-size: 14.5px; }
-  .opt-btn.small .opt-desc { font-size: 12.5px; }
-  .calc-box {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    background: var(--surface-2);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-  .calc-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    font-size: 13.5px;
-    padding: 4px 0;
-  }
-  .calc-row span { color: var(--muted); }
-  .calc-row strong { white-space: nowrap; font-size: 14.5px; }
-  .calc-row strong.plus { color: #0f8a5f; }
-  .calc-row strong.minus { color: #c2410c; }
-  .calc-row.total {
-    border-top: 1px dashed var(--border);
-    margin-top: 4px;
-    padding-top: 9px;
-  }
-  .calc-row.total span { color: var(--text); font-weight: 700; }
-  .calc-row.total strong { font-size: 16px; }
-  @media (prefers-color-scheme: dark) {
-    .calc-row strong.plus { color: #34d399; }
-    .calc-row strong.minus { color: #fb923c; }
-  }
-  .check-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .check-list li {
-    background: var(--surface-2);
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
-  .check-list li strong {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 2px;
+  @media (max-width: 320px) {
+    .tab-btn { white-space: normal; line-height: 1.25; padding: 8px 2px; }
   }
   .spec-grid {
     display: grid;
@@ -481,6 +422,85 @@
     background: var(--accent);
     color: #ffffff;
   }
+
+  /* ---- 출고 전 체크리스트 ---- */
+  #checklist-panel .cl-root{
+    --cl-surface:#ffffff; --cl-surface2:#eef2f7;
+    --cl-ink:#111827; --cl-muted:#5b6475; --cl-line:#dfe5ee;
+    --cl-brand:#0f3d75; --cl-brand-ink:#ffffff; --cl-accent:#0ea5a0;
+    --cl-warn-bg:#fff8e6; --cl-warn-ink:#7a5200; --cl-warn-line:#f5d485;
+    --cl-ok-bg:#e6f4ef; --cl-ok-ink:#0b6b52;
+    --cl-chip-bg:#ffffff; --cl-shadow:0 8px 28px rgba(17,24,39,.07);
+    color:var(--cl-ink);
+    padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  }
+  @media (prefers-color-scheme: dark){
+    #checklist-panel .cl-root{
+      --cl-surface:#151c2c; --cl-surface2:#1d263b;
+      --cl-ink:#f3f6fc; --cl-muted:#9aa7bd; --cl-line:#27324a;
+      --cl-brand:#4d9cff; --cl-brand-ink:#08131f; --cl-accent:#2dd4bf;
+      --cl-warn-bg:rgba(245,158,11,.12); --cl-warn-ink:#fcd34d; --cl-warn-line:rgba(245,158,11,.35);
+      --cl-ok-bg:#12332a; --cl-ok-ink:#6fd8ba;
+      --cl-chip-bg:#151c2c; --cl-shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  #checklist-panel .cl-panel{background:var(--cl-surface);border:1px solid var(--cl-line);border-radius:16px;box-shadow:var(--cl-shadow);padding:20px}
+  #checklist-panel .cl-panel h2{font-size:16px;margin:0 0 4px}
+  #checklist-panel .cl-hint{font-size:13px;color:var(--cl-muted);margin:0 0 16px}
+  #checklist-panel .cl-field{margin-bottom:18px}
+  #checklist-panel .cl-field:last-child{margin-bottom:0}
+  #checklist-panel .cl-field > span{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+  #checklist-panel .cl-chips{display:flex;flex-wrap:wrap;gap:8px}
+  #checklist-panel .cl-chip{appearance:none;border:1px solid var(--cl-line);background:var(--cl-chip-bg);color:var(--cl-ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+  #checklist-panel .cl-chip[aria-pressed="true"]{background:var(--cl-brand);border-color:var(--cl-brand);color:var(--cl-brand-ink)}
+  #checklist-panel .cl-chip:focus-visible, #checklist-panel button:focus-visible, #checklist-panel input:focus-visible{outline:3px solid var(--cl-accent);outline-offset:2px}
+  #checklist-panel input[type="date"]{width:100%;font:inherit;font-size:15px;color:var(--cl-ink);background:var(--cl-surface2);border:1px solid var(--cl-line);border-radius:10px;padding:10px 12px;min-height:44px}
+  #checklist-panel .cl-dday{margin-top:10px;font-size:14px;border-radius:10px;padding:10px 12px;background:var(--cl-surface2);border:1px solid var(--cl-line)}
+  #checklist-panel .cl-dday b{color:var(--cl-brand)}
+  #checklist-panel .cl-dday:empty{display:none}
+  #checklist-panel .cl-progress-box{margin-top:20px;border-top:1px solid var(--cl-line);padding-top:16px}
+  #checklist-panel .cl-progress-num{display:flex;align-items:baseline;gap:8px}
+  #checklist-panel .cl-progress-num .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  #checklist-panel .cl-progress-num .of{color:var(--cl-muted);font-size:14px}
+  #checklist-panel .cl-bar{height:10px;border-radius:999px;background:var(--cl-surface2);border:1px solid var(--cl-line);overflow:hidden;margin:10px 0 8px}
+  #checklist-panel .cl-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg, var(--cl-brand), var(--cl-accent));border-radius:999px;transition:width .35s ease}
+  @media (prefers-reduced-motion:reduce){#checklist-panel .cl-bar > i{transition:none}}
+  #checklist-panel .cl-progress-msg{font-size:14px;color:var(--cl-muted);margin:0}
+  #checklist-panel .cl-progress-msg.done{color:var(--cl-ok-ink);font-weight:700}
+  #checklist-panel .cl-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+  #checklist-panel .cl-tool-btn{appearance:none;border:1px solid var(--cl-line);background:var(--cl-surface);color:var(--cl-ink);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+  #checklist-panel .cl-tool-btn[aria-pressed="true"]{background:var(--cl-brand);border-color:var(--cl-brand);color:var(--cl-brand-ink)}
+  #checklist-panel section.cl-phase{margin-bottom:22px}
+  #checklist-panel .cl-phase-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;flex-wrap:wrap}
+  #checklist-panel .cl-phase-head h2{font-size:19px;margin:0;letter-spacing:-.01em}
+  #checklist-panel .cl-when{font-size:13px;font-weight:700;color:var(--cl-brand);background:var(--cl-surface2);border:1px solid var(--cl-line);padding:3px 9px;border-radius:999px}
+  #checklist-panel .cl-count{margin-left:auto;font-size:13px;color:var(--cl-muted)}
+  #checklist-panel .cl-items{background:var(--cl-surface);border:1px solid var(--cl-line);border-radius:16px;box-shadow:var(--cl-shadow);overflow:hidden}
+  #checklist-panel .cl-item{display:flex;gap:12px;padding:15px 16px;border-top:1px solid var(--cl-line);cursor:pointer;align-items:flex-start}
+  #checklist-panel .cl-item:first-child{border-top:0}
+  #checklist-panel .cl-item input[type="checkbox"]{width:24px;height:24px;flex:0 0 24px;margin:2px 0 0;accent-color:var(--cl-accent);cursor:pointer}
+  #checklist-panel .cl-item .body{flex:1;min-width:0}
+  #checklist-panel .cl-item .title{font-weight:700;font-size:15.5px}
+  #checklist-panel .cl-item .desc{font-size:14px;color:var(--cl-muted);margin-top:2px}
+  #checklist-panel .cl-item .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--cl-warn-ink);background:var(--cl-warn-bg);border:1px solid var(--cl-warn-line);border-radius:6px;padding:1px 7px;margin-left:7px;vertical-align:2px;white-space:nowrap}
+  #checklist-panel .cl-item.checked .title{color:var(--cl-muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+  #checklist-panel .cl-item.checked .desc{opacity:.75}
+  #checklist-panel .cl-empty-note{background:var(--cl-surface);border:1px dashed var(--cl-line);border-radius:16px;padding:22px;text-align:center;color:var(--cl-muted);font-size:15px}
+  #checklist-panel .cl-note{margin-top:8px;color:var(--cl-muted);font-size:13.5px;max-width:760px}
+  #checklist-panel .cl-note p{margin:0 0 6px}
+  #checklist-panel .cl-contact{margin-top:18px;padding:16px;border-radius:16px;background:linear-gradient(135deg, rgba(15,61,117,.08), rgba(14,165,160,.1));border:1px solid var(--cl-line);text-align:center}
+  #checklist-panel .cl-contact h3{margin:0 0 4px;font-size:15px;font-weight:700}
+  #checklist-panel .cl-contact p{margin:0 0 12px;font-size:13px;color:var(--cl-muted);line-height:1.6}
+  #checklist-panel .cl-contact-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;color:#ffffff;background:var(--accent);min-height:44px}
+  #checklist-panel .cl-bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cl-surface);border-top:1px solid var(--cl-line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  #checklist-panel .cl-bottombar .inner{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  #checklist-panel .cl-bottombar .remain{font-size:14px;color:var(--cl-muted);flex:1;min-width:0}
+  #checklist-panel .cl-bottombar .remain b{color:var(--cl-ink);font-size:16px}
+  #checklist-panel .cl-copy-btn{appearance:none;border:0;background:var(--cl-brand);color:var(--cl-brand-ink);font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer;white-space:nowrap}
+  #checklist-panel .cl-copy-btn.copied{background:var(--cl-accent)}
+  @media (prefers-color-scheme: dark){
+    #checklist-panel .cl-copy-btn.copied{color:#08131f}
+  }
 </style>
 </head>
 <body>
@@ -488,7 +508,7 @@
   <div class="tab-bar" role="tablist" aria-label="10초 진단 선택">
     <button id="tab-car" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="car-panel">🚗 맞춤 차종 10초 추천</button>
     <button id="tab-buy" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="buy-panel">💳 구매방식 10초 진단</button>
-    <button id="tab-tradein" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tradein-panel">🔄 트레이드-인 체크기</button>
+    <button id="tab-checklist" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="checklist-panel">📋 출고 전 체크리스트</button>
   </div>
 
   <div id="car-panel" role="tabpanel" aria-labelledby="tab-car">
@@ -623,72 +643,87 @@
   </div>
   </div>
 
-  <div id="tradein-panel" class="hidden" role="tabpanel" aria-labelledby="tab-tradein">
+  <div id="checklist-panel" class="hidden" role="tabpanel" aria-labelledby="tab-checklist">
     <div class="header">
-      <div class="badge">2026년 12월 공식 조건 기준 · 현대·제네시스</div>
-      <h1>내 차 팔고 살 때 트레이드-인 vs 매각 체크기</h1>
-      <p>타던 차를 인증중고차에 넘기고 신차 지원금 받을까, 경매·직거래로 최고가 받을까? 4가지만 찍으면 실익을 계산해 드려요.</p>
+      <div class="badge">출고 전날 꼭 챙길 것만 · 현대·제네시스</div>
+      <h1>설레는 출고 전날, 이것만 확인하세요</h1>
+      <p>설레는 새 차 출고 전날, 당일 제일 많이 막히는 결제 한도·보험·서류만 미리 챙겨 두면 웃으면서 차 받으실 수 있어요. 내 상황을 고르면 해당되는 항목만 남으니, 위에서부터 하나씩 체크해 보세요.</p>
     </div>
 
-    <div id="ti-quiz-area">
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="ti-step-label">1 / 4 질문</span>
-          <span id="ti-pct-label">25%</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="ti-progress-fill" style="width:25%"></div></div>
-      </div>
+    <div class="cl-root">
+      <aside class="cl-panel" aria-label="내 상황 선택">
+        <h2>내 상황</h2>
+        <p class="cl-hint">고른 조건에 맞는 항목만 보여드려요. 선택 조건·출고 예정일·체크한 항목은 이 기기에 자동 저장돼서 D-3부터 출고 당일까지 이어서 보실 수 있어요.</p>
 
-      <div class="card">
-        <div class="q-num" id="ti-q-num">QUESTION 01</div>
-        <h2 class="q-title" id="ti-q-title"></h2>
-        <p class="q-sub" id="ti-q-sub"></p>
-        <div class="options" id="ti-options"></div>
-        <div class="nav-row">
-          <button class="btn-sub" id="ti-prev-btn" type="button">이전</button>
-          <button class="btn-main" id="ti-next-btn" type="button" disabled>다음</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="ti-result-area" class="hidden">
-      <div class="card">
-        <div class="result-hero">
-          <div class="result-tag" id="ti-r-tag">내 조건 판정</div>
-          <h2 class="result-title" id="ti-r-title"></h2>
-          <p class="result-sub" id="ti-r-sub"></p>
-        </div>
-
-        <div class="sec-title">한눈에 계산서</div>
-        <div class="calc-box" id="ti-r-calc"></div>
-
-        <div class="sec-title">왜 이 결론이 나왔나요?</div>
-        <ul class="reason-list" id="ti-r-reasons"></ul>
-
-        <div class="sec-title">끝나고 꼭 챙길 체크리스트 3가지</div>
-        <ul class="check-list" id="ti-r-checklist"></ul>
-
-        <div class="alt-box" id="ti-r-alt"></div>
-
-        <div class="sec-title">내가 선택한 조건</div>
-        <div class="summary-grid" id="ti-r-summary"></div>
-
-        <button class="cta-switch" data-goto-tab="buy" type="button">이 차, 나한테 맞는 구매방식도 바로 진단해 보기 →</button>
-
-        <div class="contact-box">
-          <h3>내 차 견적 · 트레이드-인 상담</h3>
-          <p>서울·인천·경기 출고 문의 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
-          <div class="contact-actions">
-            <a class="contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
-            <a class="contact-link sub" href="https://www.threads.com/@limjaeman999" target="_blank" rel="noopener">🧵 스레드 보기</a>
+        <div class="cl-field">
+          <span>명의</span>
+          <div class="cl-chips" data-group="owner">
+            <button type="button" class="cl-chip" data-value="personal" aria-pressed="true">개인</button>
+            <button type="button" class="cl-chip" data-value="sole" aria-pressed="false">개인사업자</button>
+            <button type="button" class="cl-chip" data-value="corp" aria-pressed="false">법인</button>
           </div>
         </div>
 
-        <p class="price-note">2026년 12월 공식 판매조건 기준이에요. 차종·재고·출고 시점·카드 조건에 따라 금액이 달라질 수 있으니 최종 조건은 상담으로 확인하세요.</p>
-
-        <div class="nav-row">
-          <button class="btn-main" id="ti-restart-btn" type="button">조건 바꿔서 다시 체크하기</button>
+        <div class="cl-field">
+          <span>구매 방식</span>
+          <div class="cl-chips" data-group="method">
+            <button type="button" class="cl-chip" data-value="buy" aria-pressed="true">현금·할부</button>
+            <button type="button" class="cl-chip" data-value="lease" aria-pressed="false">리스</button>
+            <button type="button" class="cl-chip" data-value="rent" aria-pressed="false">장기렌트</button>
+          </div>
         </div>
+
+        <div class="cl-field">
+          <span>타던 차</span>
+          <div class="cl-chips" data-group="oldcar">
+            <button type="button" class="cl-chip" data-value="yes" aria-pressed="true">있어요</button>
+            <button type="button" class="cl-chip" data-value="no" aria-pressed="false">없어요</button>
+          </div>
+        </div>
+
+        <div class="cl-field">
+          <span>취득세 감면 (다자녀·장애인 등)</span>
+          <div class="cl-chips" data-group="relief">
+            <button type="button" class="cl-chip" data-value="no" aria-pressed="true">해당 없음</button>
+            <button type="button" class="cl-chip" data-value="yes" aria-pressed="false">해당돼요</button>
+          </div>
+        </div>
+
+        <div class="cl-field">
+          <span><label for="cl-delivery-date">출고 예정일</label></span>
+          <input type="date" id="cl-delivery-date" />
+          <div class="cl-dday" id="cl-dday" aria-live="polite"></div>
+        </div>
+
+        <div class="cl-progress-box">
+          <div class="cl-progress-num"><span class="big" id="cl-done-num">0</span><span class="of" id="cl-done-of">/ 0개 완료</span></div>
+          <div class="cl-bar" role="progressbar" aria-label="체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cl-bar-wrap"><i id="cl-bar-fill"></i></div>
+          <p class="cl-progress-msg" id="cl-progress-msg">아직 시작 전이에요. 첫 항목부터 하나씩 가볍게 체크해 보세요.</p>
+        </div>
+      </aside>
+
+      <main>
+        <div class="cl-toolbar">
+          <button type="button" class="cl-tool-btn" id="cl-only-left" aria-pressed="false">아직 안 된 것만 보기</button>
+          <button type="button" class="cl-tool-btn" id="cl-reset">체크 초기화</button>
+        </div>
+        <div id="cl-list"></div>
+        <footer class="cl-note">
+          <p>필요 서류와 비용은 명의·지역·구매 방식·감면 여부에 따라 달라질 수 있어요. 최종 기준은 담당 카마스터 안내와 최종 견적서예요.</p>
+          <p>카드 한도와 이체 한도는 출고 당일에 올리려 하면 늦는 경우가 많아요. 하루 전에 미리 확인해 두면 출고 당일이 한결 마음 편해요.</p>
+        </footer>
+        <div class="cl-contact">
+          <h3>출고 전 궁금한 점, 편하게 물어보세요</h3>
+          <p>서울·인천·경기 출고<br>서울 광진구 중곡동 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
+          <a class="cl-contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
+        </div>
+      </main>
+    </div>
+
+    <div class="cl-bottombar">
+      <div class="inner">
+        <div class="remain" id="cl-remain-text">남은 항목을 확인 중이에요.</div>
+        <button type="button" class="cl-copy-btn" id="cl-copy-btn">남은 항목 복사</button>
       </div>
     </div>
   </div>
@@ -1181,29 +1216,29 @@
 
   const tabCar = document.getElementById('tab-car');
   const tabBuy = document.getElementById('tab-buy');
-  const tabTradein = document.getElementById('tab-tradein');
+  const tabChecklist = document.getElementById('tab-checklist');
   const carPanel = document.getElementById('car-panel');
   const buyPanel = document.getElementById('buy-panel');
-  const tradeinPanel = document.getElementById('tradein-panel');
+  const checklistPanel = document.getElementById('checklist-panel');
 
   function selectTab(name) {
-    if (name !== 'car' && name !== 'buy' && name !== 'tradein') name = 'car';
+    if (name !== 'car' && name !== 'buy' && name !== 'checklist') name = 'car';
     carPanel.classList.toggle('hidden', name !== 'car');
     buyPanel.classList.toggle('hidden', name !== 'buy');
-    tradeinPanel.classList.toggle('hidden', name !== 'tradein');
+    checklistPanel.classList.toggle('hidden', name !== 'checklist');
     tabCar.classList.toggle('active', name === 'car');
     tabBuy.classList.toggle('active', name === 'buy');
-    tabTradein.classList.toggle('active', name === 'tradein');
+    tabChecklist.classList.toggle('active', name === 'checklist');
     tabCar.setAttribute('aria-selected', name === 'car' ? 'true' : 'false');
     tabBuy.setAttribute('aria-selected', name === 'buy' ? 'true' : 'false');
-    tabTradein.setAttribute('aria-selected', name === 'tradein' ? 'true' : 'false');
+    tabChecklist.setAttribute('aria-selected', name === 'checklist' ? 'true' : 'false');
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     window.scrollTo(0, 0);
   }
 
   tabCar.addEventListener('click', () => selectTab('car'));
   tabBuy.addEventListener('click', () => selectTab('buy'));
-  tabTradein.addEventListener('click', () => selectTab('tradein'));
+  tabChecklist.addEventListener('click', () => selectTab('checklist'));
   document.getElementById('car-go-buy-btn').addEventListener('click', () => selectTab('buy'));
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-goto-tab]');
@@ -1211,10 +1246,10 @@
   });
   window.addEventListener('hashchange', () => {
     const h = location.hash.replace('#', '');
-    if (h === 'car' || h === 'buy' || h === 'tradein') selectTab(h);
+    if (h === 'car' || h === 'buy' || h === 'checklist') selectTab(h);
   });
 
-  selectTab(location.hash === '#buy' ? 'buy' : location.hash === '#tradein' ? 'tradein' : 'car');
+  selectTab(location.hash === '#buy' ? 'buy' : location.hash === '#checklist' ? 'checklist' : 'car');
   renderCarQuestion();
 })();
 </script>
@@ -1605,439 +1640,363 @@ renderQuestion();
 
 <script>
 (function () {
-  const won = function (n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만 원'; };
+  "use strict";
 
-  const TI_CAR_LABEL = {
-    domestic: '현대·제네시스 차 (10년·15만km 이내)',
-    other: '타사 브랜드 차 (10년·15만km 이내)',
-    old: '10년 이상 노후차 (10~15년·15~25만km)'
-  };
-  const TI_NEWCAR_LABEL = {
-    hyundai_ice: '현대 일반 승용·RV',
-    hyundai_ev: '현대 전기차',
-    genesis: '제네시스',
-    undecided: '아직 고민 중'
-  };
-  const TI_PRIORITY_LABEL = {
-    maxprice: '10만 원이라도 최고가 받기',
-    easy: '한 번에 깔끔하게 + 신차 할인'
-  };
-  const TI_GAP_LABEL = {
-    similar: '일반 매각과 비슷함',
-    g50: '일반 매각이 +50만 원↑',
-    g100: '일반 매각이 +100만 원↑',
-    unknown: '아직 견적 전'
-  };
+  var STORAGE_KEY = "car_checklist_v1";
 
-  const TI_CHECKLIST = [
-    ['1. 명의이전 타이밍', '트레이드-인은 내 차를 먼저 넘기고 신차를 나중에 받는 순서예요. 인증중고차 매각 계약(전자서명) 전에 신차 출고 예정일을 먼저 잡고, 매각·명의이전 날짜를 그 앞에 두세요. 명의이전이 끝나야 내 차의 책임과 보험도 깔끔하게 정리돼요.'],
-    ['2. 신차 출고일 맞추기', '매각 계약(전자서명 완료)일부터 15일 이내(주말·공휴일 포함 자연일)에 신차 출고가 돼야 지원금이 유지돼요. 출고가 아슬아슬하면 신차 출고 전에 중고차를 먼저 탁송해 30일 이내로 여유를 늘리세요. 차량 입고·등록·번호판 일정을 상담할 때 캘린더에 미리 못 박아 두면 안전해요.'],
-    ['3. 자동차세·보험 환급 팁', '보유차 보험은 명의이전(매각)일 기준으로 해지하면 남은 기간 보험료를 돌려받아요. 자동차세는 보유 기간만큼 일할 계산되는데, 1년치를 미리 냈으면 넘긴 날 이후 기간만큼 환급 신청을 하세요. 신차 보험으로 갈아탈 때 무사고·연령·경력 할인은 그대로 이어받으니 보험사에 “경력 유지”를 한 번 확인하면 좋아요.']
+  var PHASES = [
+    { id:"before", title:"결제 · 승인 준비", when:"출고 2~3일 전" },
+    { id:"docs",   title:"보험 · 등록 서류", when:"출고 전날까지" },
+    { id:"oldcar", title:"타던 차 정리", when:"출고 전날" },
+    { id:"day",    title:"출고 당일 차량 확인", when:"차 받기 전" },
+    { id:"after",  title:"받고 나서 바로", when:"출고 후 며칠 안" }
   ];
 
-  const TI_QUESTIONS = [
-    {
-      key: 'car',
-      title: '지금 타는 차, 어느 쪽인가요?',
-      sub: '현대·제네시스 인증중고차에 매각하면 신차 지원금이 붙어요. 기준은 10년·15만km 이내!',
-      options: [
-        { value: 'domestic', label: '현대·제네시스 차 · 10년·15만km 이내', desc: '인증중고차에 넘기면 신차 지원금을 가장 두둑하게 받아요' },
-        { value: 'other', label: '타사 브랜드 차 · 10년·15만km 이내', desc: '매각은 되지만 지원금은 현대·제네시스 차보다 작아요' },
-        { value: 'old', label: '10년 이상 노후차 (10~15년·15~25만km)', desc: '노후차 트레이드-인 특별조건으로 20만~100만 원' }
-      ]
-    },
-    {
-      key: 'newcar',
-      title: '새로 사려는 차는요?',
-      sub: '신차 종류에 따라 지원금이 30만 원부터 200만 원까지 차이 나요.',
-      options: [
-        { value: 'hyundai_ice', label: '현대 일반 승용·RV', desc: '가솔린·디젤·LPG·하이브리드 (캐스퍼·신형 투싼·더 뉴 싼타페 제외)' },
-        { value: 'hyundai_ev', label: '현대 전기차', desc: '아이오닉 5·6·9, 코나 일렉트릭 등 (캐스퍼 EV·스타리아 EV 제외)' },
-        { value: 'genesis', label: '제네시스 (넥쏘 포함)', desc: 'G70·G80·GV70·GV80·G90 등 (GV80 HEV·G80 HEV·GV90 제외)' },
-        { value: 'undecided', label: '아직 고민 중', desc: '현대 일반 승용·RV 기준으로 먼저 계산해 드릴게요' }
-      ],
-      detail: {
-        when: 'hyundai_ice',
-        key: 'powertrain',
-        title: '하이브리드라면 한 번만 더 체크!',
-        options: [
-          { value: 'ice', label: '내연(가솔린·디젤·LPG) · 기타 하이브리드', desc: '아반떼·쏘나타·코나·투싼 하이브리드 등' },
-          { value: 'hev', label: '그랜저 · 싼타페(26MY) · 팰리세이드 · 스타리아 하이브리드', desc: '12월 한정 하이브리드 트레이드-인 혜택' }
-        ]
-      }
-    },
-    {
-      key: 'priority',
-      title: '중고차 넘길 때, 어떤 쪽이 더 중요한가요?',
-      sub: '10만 원 더 받는 것과, 응대·이동 없이 한 번에 끝내는 것 중 뭐가 더 끌리나요?',
-      options: [
-        { value: 'maxprice', label: '10만 원이라도 최고가 받기', desc: '경매·직거래로 여러 곳 비교해 볼게요. 좀 번거로워도 괜찮아요' },
-        { value: 'easy', label: '한 번에 깔끔하게 넘기고 신차 할인까지', desc: '매각·출고를 한 번에 끝내는 원스톱이 좋아요' }
-      ]
-    },
-    {
-      key: 'gap',
-      title: '일반 매각 시세, 인증중고차 견적보다 얼마나 더 나와요?',
-      sub: '아직 견적 전이어도 괜찮아요. 감으로 골라도 판정되고, 견적 전이면 내 조건의 기준선을 알려드려요.',
-      options: [
-        { value: 'similar', label: '비슷해요 (차이 거의 없음)', desc: '인증중고차 견적이 일반 시세와 비슷한 수준' },
-        { value: 'g50', label: '일반 매각이 50만 원가량 더 나와요', desc: '경매·직거래로 받으면 50만 원 이상 앞서는 경우' },
-        { value: 'g100', label: '일반 매각이 100만 원 이상 더 나와요', desc: '시세 차이가 꽤 큰 편' },
-        { value: 'unknown', label: '아직 견적 전 · 잘 모르겠어요', desc: '내 조건의 기준선을 계산해 드릴게요' }
-      ]
-    }
+  // when: owner/method 배열에 포함될 때만, oldcar/relief 는 "yes"일 때만 표시
+  var ITEMS = [
+    // 결제 · 승인
+    { id:"balance", phase:"before", title:"잔금·선수금 금액, 최종 견적서와 맞춰 보기",
+      desc:"차량 가격에서 할인·계약금을 뺀 금액이 맞는지, 취득세·등록비 같은 부대비용이 얼마인지 나눠서 확인하세요." },
+    { id:"card-limit", phase:"before", title:"카드 결제 한도 상향", tag:"당일 막힘 1순위",
+      desc:"선수금이나 잔금을 카드로 낼 계획이면 한도를 미리 올려두세요. 프로모션 조건에 지정 카드가 있으면 그 카드 한도인지도 같이 확인하세요." },
+    { id:"transfer-limit", phase:"before", title:"은행 이체 한도 확인", tag:"당일 막힘 1순위",
+      desc:"계좌이체로 낼 금액이 1일 이체 한도를 넘지 않는지 은행 앱에서 확인하세요. 한도 상향은 본인 인증이 필요해 당일엔 시간이 걸릴 수 있어요." },
+    { id:"loan-approve", phase:"before", title:"할부 승인·전자서명 완료",
+      desc:"할부를 쓴다면 승인 여부와 금리·기간이 견적과 같은지, 전자서명까지 끝났는지 확인하세요.",
+      when:{ method:["buy"] } },
+    { id:"lease-approve", phase:"before", title:"리스 심사 승인·계약 서명 완료",
+      desc:"선수금·보증금 금액과 월 납입금, 만기 인수·반납 조건이 계약서와 같은지 확인하세요.",
+      when:{ method:["lease"] } },
+    { id:"rent-approve", phase:"before", title:"장기렌트 심사 승인·계약 서명 완료",
+      desc:"보증금·선납금과 월 대여료, 약정 주행거리와 만기 조건이 계약서와 같은지 확인하세요.",
+      when:{ method:["rent"] } },
+    { id:"delivery-place", phase:"before", title:"출고 장소·시간 확정",
+      desc:"영업소인지 탁송인지, 몇 시에 어디서 받는지 담당자와 맞춰두세요. 탁송이면 받을 주소와 연락 가능한 시간을 다시 확인하세요." },
+    { id:"app-ready", phase:"before", title:"블루링크 · 제네시스 커넥티드 앱 미리 설치·계정 준비",
+      desc:"앱을 미리 설치하고 계정을 만들어 두면 출고 당일 차량 연동과 원격 시동을 바로 쓸 수 있어요. 현대는 블루링크, 제네시스는 제네시스 커넥티드 앱을 앱스토어에서 미리 받아 두세요." },
+    { id:"digital-key", phase:"before", title:"디지털 키 2 쓴다면 스마트폰 기종·NFC/UWB 확인",
+      desc:"현대 디지털 키 2는 스마트폰 기종과 NFC/UWB 지원 여부에 따라 쓸 수 있어요. 내 폰이 지원되는지 미리 확인하고, 출고 후에는 가족과 키를 공유할 수 있다는 점도 챙겨 두세요." },
+
+    // 보험 · 등록 서류
+    { id:"insurance", phase:"docs", title:"자동차보험 가입, 개시일을 출고일에 맞추기", tag:"개시일 꼭 맞추기",
+      desc:"보험 개시 전에는 차를 몰 수 없어요. 가입 시 차대번호로 먼저 들고, 번호판이 나오면 차량번호를 보험사에 알려 확정하세요.",
+      when:{ method:["buy","lease"] } },
+    { id:"insurance-rent", phase:"docs", title:"렌트 보험 포함 범위 확인",
+      desc:"장기렌트는 보통 보험이 포함돼요. 대인·대물 한도와 자기부담금, 운전 가능 연령·범위가 계약과 맞는지 확인하세요.",
+      when:{ method:["rent"] } },
+    { id:"insurance-transfer", phase:"docs", title:"기존 보험 승계라면 변경 시점 맞추기",
+      desc:"타던 차 보험을 새 차로 옮긴다면, 타던 차를 언제까지 몰고 새 차를 언제부터 모는지 겹치지 않게 보험사와 맞춰두세요.",
+      when:{ method:["buy","lease"], oldcar:"yes" } },
+    { id:"id-personal", phase:"docs", title:"신분증 준비",
+      desc:"등록 명의자 본인 신분증을 챙기세요. 공동명의라면 공동명의자 서류도 같이 필요한지 담당자에게 확인하세요.",
+      when:{ owner:["personal"] } },
+    { id:"docs-sole", phase:"docs", title:"사업자등록증 사본 준비",
+      desc:"개인사업자 명의 등록이면 사업자등록증 사본이 필요해요. 비용 처리 방식은 세무 상담 기준으로 미리 정해두세요.",
+      when:{ owner:["sole"] } },
+    { id:"docs-corp", phase:"docs", title:"법인 서류 준비",
+      desc:"법인인감증명서, 사업자등록증 사본, 법인 등기부등본 등 필요한 서류 목록과 발급 기준일(최근 몇 개월 이내인지)을 담당자에게 확인하세요.",
+      when:{ owner:["corp"] } },
+    { id:"docs-proxy", phase:"docs", title:"대리 등록이면 위임 서류 확인",
+      desc:"본인이 직접 등록하지 않는다면 인감증명서와 위임장 등 대리 등록 서류가 필요할 수 있어요. 출고 전날 발급해 두세요.",
+      when:{ method:["buy"] } },
+    { id:"docs-relief", phase:"docs", title:"취득세 감면 증빙 서류 준비",
+      desc:"다자녀·장애인·국가유공자 등 감면 대상이면 증빙 서류를 미리 준비하세요. 서류가 늦으면 감면 적용이 밀릴 수 있어요.",
+      when:{ relief:"yes" } },
+    { id:"plate-choice", phase:"docs", title:"번호판 번호 선택 방식 확인",
+      desc:"등록 시 제시되는 후보 번호 중에서 고르는 방식인지, 원하는 번호가 있으면 가능한지 미리 물어보세요.",
+      when:{ method:["buy","lease"] } },
+
+    // 타던 차
+    { id:"oldcar-docs", phase:"oldcar", title:"타던 차 매각·이전 서류 준비",
+      desc:"자동차등록증과 신분증, 매각·이전에 필요한 서류를 챙기세요. 공동명의거나 저당이 잡혀 있으면 해지 절차가 먼저예요.",
+      when:{ oldcar:"yes" } },
+    { id:"oldcar-loan", phase:"oldcar", title:"타던 차 할부 잔액·저당 확인",
+      desc:"남은 할부가 있으면 잔액과 완납·승계 방식을 먼저 정리해야 이전이 돼요.",
+      when:{ oldcar:"yes" } },
+    { id:"oldcar-items", phase:"oldcar", title:"하이패스 카드·개인 물품 빼기",
+      desc:"하이패스 카드, 블랙박스 메모리, 선글라스·충전기 같은 개인 물품을 미리 빼두세요. 넘긴 뒤에는 찾기 어려워요.",
+      when:{ oldcar:"yes" } },
+    { id:"oldcar-keys", phase:"oldcar", title:"타던 차 키·등록증 챙기기",
+      desc:"보조키까지 모두 챙기고, 스페어타이어·수리 키트처럼 차에 딸린 물품이 그대로 있는지 확인하세요.",
+      when:{ oldcar:"yes" } },
+
+    // 출고 당일
+    { id:"check-vin", phase:"day", title:"차대번호·계약 차종 대조",
+      desc:"계약한 차종·트림·색상·옵션이 맞는지, 등록증의 차대번호와 실차가 같은지 확인하세요." },
+    { id:"check-exterior", phase:"day", title:"외관·유리·휠 흠집 확인",
+      desc:"밝은 곳에서 도장·유리·휠·범퍼를 천천히 한 바퀴 돌아보세요. 흠집이 있으면 인수 전에 사진으로 남기고 담당자에게 바로 알려 주세요." },
+    { id:"check-interior", phase:"day", title:"실내·옵션 작동 확인",
+      desc:"시트, 디스플레이, 에어컨, 창문, 전동 트렁크 등 계약 옵션이 실제로 달려 있고 작동하는지 눌러보세요." },
+    { id:"check-mileage", phase:"day", title:"주행거리·연료(충전) 상태 확인",
+      desc:"계기판 주행거리가 신차 수준인지, 연료나 배터리 충전이 어느 정도인지 확인하세요." },
+    { id:"check-keys", phase:"day", title:"스마트키 2개·매뉴얼 수령",
+      desc:"스마트키 개수와 사용설명서, 보증서, 스페어타이어 또는 타이어 수리 키트가 있는지 확인하세요." },
+    { id:"check-tire", phase:"day", title:"타이어 공기압 확인",
+      desc:"새 차라도 공기압이 기준과 다를 수 있어요. 계기판 표시를 보고 부족하면 출고 전에 맞춰 달라고 편하게 말씀하세요." },
+
+    // 받고 나서
+    { id:"after-reg", phase:"after", title:"등록증·번호판 확인",
+      desc:"자동차등록증을 받아 명의와 차량번호가 맞는지 확인하고, 사진으로 찍어 보관하세요.",
+      when:{ method:["buy","lease"] } },
+    { id:"temp-plate", phase:"after", title:"임시번호판으로 받았다면 10일 안에 본번호판 등록", tag:"직접 등록 시",
+      desc:"대리 등록이 아니라 직접 등록할 때는 임시번호판 기한이 10일이에요. 기한 안에 본번호판과 등록을 마쳐야 하니, 출고 당일에 등록 방법과 기한을 담당자에게 꼭 확인해 두세요.",
+      when:{ method:["buy"] } },
+    { id:"after-insurance-num", phase:"after", title:"보험사에 확정 차량번호 통보",
+      desc:"차대번호로 가입했다면 번호판이 나온 뒤 보험사에 차량번호를 알려 확정하세요.",
+      when:{ method:["buy","lease"] } },
+    { id:"after-hipass", phase:"after", title:"하이패스 단말 차량번호 등록",
+      desc:"기존 단말을 옮겼다면 새 차량번호로 다시 등록해야 해요. 등록 전에는 통행료 정산이 꼬일 수 있어요." },
+    { id:"after-parking", phase:"after", title:"아파트·회사 주차 등록 변경",
+      desc:"새 차량번호로 주차 등록을 바꾸세요. 타던 차 번호가 남아 있으면 입차가 막힐 수 있어요." },
+    { id:"after-app", phase:"after", title:"출고 후 차량 앱에 내 차 등록·원격 시동 확인",
+      desc:"출고 당일 앱에 내 차를 등록하고 원격 시동·차량 상태 확인이 잘 되는지 한 번 눌러 보세요. 연동이 막히면 담당자에게 바로 물어보면 돼요." },
+    { id:"after-first-drive", phase:"after", title:"첫 주행 후 이상 소음·경고등 확인",
+      desc:"며칠 타보면서 경고등이나 이상 소음, 쏠림이 없는지 살펴보세요. 조금이라도 이상하면 미루지 말고 담당자나 서비스센터에 바로 알려 주세요." }
   ];
 
-  function tiSupport(a) {
-    const isDom = a.car === 'domestic';
-    const n = a.newcar;
-    if (a.car === 'old') {
-      if (n === 'hyundai_ev') {
-        return { amount: 400000, name: '노후차 트레이드-인 (전기차)', desc: '10년 이상 노후차를 인증중고차에 매각하면 아이오닉 5·6·코나 EV는 40만 원, 그 외 차종은 20만 원(1톤 화물 100만 원)이에요.' };
-      }
-      if (n === 'undecided') {
-        return { amount: 200000, name: '노후차 트레이드-인 (기본)', estimated: true, desc: '노후차 트레이드-인은 보통 20만 원, 아이오닉 5·6·코나 EV는 40만 원, 1톤 화물은 100만 원이에요. 아직 고민 중이라 가장 보수적인 20만 원으로 계산했어요.' };
-      }
-      return { amount: 200000, name: '노후차 트레이드-인', desc: '10년 이상 노후차를 인증중고차에 매각하면 대상 차종 기준 20만 원이 붙어요. (아이오닉 5·6·코나 EV 40만 원 · 1톤 화물 100만 원)' };
-    }
-    if (n === 'genesis') {
-      return {
-        amount: isDom ? 2000000 : 1000000,
-        name: '제네시스·넥쏘 트레이드-인',
-        desc: '제네시스·넥쏘는 현대·제네시스 차를 매각하면 200만 원, 타사 차를 매각하면 100만 원이에요. (GV80 HEV·G80 HEV·GV90 제외)'
-      };
-    }
-    if (n === 'hyundai_ev') {
-      return {
-        amount: isDom ? 1000000 : 500000,
-        name: '현대 전기차 트레이드-인',
-        desc: '현대 전기차는 현대·제네시스 차를 매각하면 100만 원, 타사 차를 매각하면 50만 원이에요. (캐스퍼 EV·스타리아 EV 제외)'
-      };
-    }
-    if (n === 'hyundai_ice') {
-      if (a.powertrain === 'hev') {
-        return {
-          amount: isDom ? 1000000 : 500000,
-          name: '하이브리드 트레이드-인 (12월 한정)',
-          desc: '그랜저·싼타페(26MY)·팰리세이드·스타리아 하이브리드는 12월 한정으로 현대·제네시스 차를 매각하면 100만 원, 타사 차를 매각하면 50만 원이에요.'
-        };
-      }
-      return {
-        amount: isDom ? 500000 : 300000,
-        name: '현대 일반 승용·RV 트레이드-인',
-        desc: '현대 일반 승용·RV(내연·기타 하이브리드)는 현대·제네시스 차를 매각하면 50만 원, 타사 차를 매각하면 30만 원이에요. (캐스퍼·신형 투싼·더 뉴 싼타페 제외)'
-      };
-    }
-    return {
-      amount: isDom ? 500000 : 300000,
-      name: '현대 일반 승용·RV 기준 (아직 고민 중)',
-      estimated: true,
-      desc: '아직 고민 중이라 가장 보수적인 현대 일반 승용·RV 기준(현대·제네시스 차 매각 시 50만 원, 타사 차 매각 시 30만 원)으로 계산했어요. 하이브리드·전기차는 100만 원, 제네시스는 200만 원까지 지원금이 커져요.'
-    };
-  }
+  var state = { owner:"personal", method:"buy", oldcar:"yes", relief:"no" };
+  var checked = {};
+  var onlyLeft = false;
+  var deliveryDate = "";
 
-  function tiJudge(a) {
-    const sup = tiSupport(a);
-    const support = sup.amount;
-    const hassle = a.priority === 'easy' ? 300000 : 150000;
-    const gap = a.gap === 'similar' ? 0 : a.gap === 'g50' ? 500000 : a.gap === 'g100' ? 1000000 : null;
-    const threshold = support + hassle;
-    if (gap === null) {
-      return { verdict: 'unknown', support: support, hassle: hassle, gap: null, threshold: threshold, net: null, sup: sup };
-    }
-    const net = threshold - gap;
-    let verdict = 'close';
-    if (net >= 300000) verdict = 'trade';
-    else if (net <= -300000) verdict = 'direct';
-    return { verdict: verdict, support: support, hassle: hassle, gap: gap, threshold: threshold, net: net, sup: sup };
-  }
+  var listEl = document.getElementById("cl-list");
+  var doneNum = document.getElementById("cl-done-num");
+  var doneOf = document.getElementById("cl-done-of");
+  var barFill = document.getElementById("cl-bar-fill");
+  var barWrap = document.getElementById("cl-bar-wrap");
+  var progressMsg = document.getElementById("cl-progress-msg");
+  var remainText = document.getElementById("cl-remain-text");
+  var dateInput = document.getElementById("cl-delivery-date");
+  var ddayEl = document.getElementById("cl-dday");
 
-  function tiResultCopy(a, j) {
-    if (j.verdict === 'trade') {
-      return {
-        tag: '결론 · 트레이드-인 쪽 실익',
-        title: '트레이드-인 타는 게 깔끔하게 이득!',
-        sub: j.gap === 0
-          ? '일반 매각이 시세에서 앞서지 못하는 상황! 신차 지원금 ' + won(j.support) + '에 번거로움 절약 ' + won(j.hassle) + '까지, 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요.'
-          : '일반 매각이 ' + won(j.gap) + ' 더 받아도, 지원금 ' + won(j.support) + ' + 번거로움 절약 ' + won(j.hassle) + ' = ' + won(j.threshold) + '. 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요!'
-      };
-    }
-    if (j.verdict === 'direct') {
-      return {
-        tag: '결론 · 일반 매각 쪽 실익',
-        title: '이 차이는 일반 매각 + 현금할인이 더 남아요!',
-        sub: '일반 매각이 ' + won(j.gap) + ' 더 받는다면, 신차 지원금 ' + won(j.support) + '과 번거로움 절약 ' + won(j.hassle) + '을 다 합쳐도 일반 매각이 ' + won(-j.net) + ' 앞서요.'
-      };
-    }
-    if (j.verdict === 'close') {
-      const side = j.net > 0
-        ? '트레이드-인 쪽이 ' + won(j.net) + ' 앞서는'
-        : j.net < 0
-          ? '일반 매각 쪽이 ' + won(-j.net) + ' 앞서는'
-          : '정확히 팽팽한';
-      return {
-        tag: '결론 · 박빙, 견적 두 곳만 더',
-        title: '견적 두 군데만 딱 받아보고, ' + won(j.threshold) + ' 기준선 넘으면 매각 · 안 넘으면 트레이드-인!',
-        sub: '지금 입력값에선 ' + side + ' 아주 살짝 차이예요. 인증중고차 견적과 일반 매각 견적을 나란히 놓고 기준선만 확인하면 끝!'
-      };
-    }
-    return {
-      tag: '결론 · 견적 전 기준선',
-      title: '견적 두 군데만 딱 받아보고, ' + won(j.threshold) + ' 기준선 넘으면 매각 · 안 넘으면 트레이드-인!',
-      sub: '아직 견적 전이라면, 내 조건의 기준선은 ' + won(j.threshold) + '이에요. 일반 매각이 이보다 많이 나오면 매각, 비슷하거나 적으면 트레이드-인이 실익이에요.'
-    };
-  }
-
-  function tiCalcRows(j) {
-    const rows = [];
-    rows.push(['트레이드-인 신차 지원금', '+ ' + won(j.support), 'plus']);
-    rows.push(['번거로움 비용 절약', '+ ' + won(j.hassle), 'plus']);
-    if (j.gap === null) {
-      rows.push(['내 조건 기준선 (이 이상 차이면 일반 매각)', won(j.threshold), 'total']);
-    } else {
-      rows.push(['일반 매각이 더 받는 시세 차이', (j.gap > 0 ? '− ' : '') + won(j.gap), '']);
-      const sign = j.net > 0 ? '+ ' : j.net < 0 ? '− ' : '';
-      const netCls = j.net > 0 ? 'total plus' : j.net < 0 ? 'total minus' : 'total';
-      rows.push(['트레이드-인 vs 일반 매각 순차이', sign + won(Math.abs(j.net)), netCls]);
-    }
-    return rows;
-  }
-
-  function tiBuildReasons(a, j) {
-    const out = [];
-    out.push(j.sup.desc);
-    if (a.priority === 'easy') {
-      out.push('일반 매각은 사진·글 작성부터 문의 응대, 시운전, 협상, 명의이전까지 내가 직접 뛰어야 해요. “한 번에 깔끔하게”를 고르셨으니 그 시간·수고를 번거로움 비용 ' + won(j.hassle) + '으로 넉넉히 쳤어요.');
-    } else {
-      out.push('일반 매각은 사진·글 작성부터 문의 응대, 시운전, 협상, 명의이전까지 내가 직접 뛰어야 해요. “최고가”를 고르셨으니 수고는 최소한 ' + won(j.hassle) + '만 반영했어요.');
-    }
-    if (j.gap === null) {
-      out.push('그래서 내 조건의 기준선은 신차 지원금 ' + won(j.support) + ' + 번거로움 절약 ' + won(j.hassle) + ' = ' + won(j.threshold) + '이에요. 일반 매각 견적이 인증중고차 견적보다 이 금액 이상 높으면 매각, 낮으면 트레이드-인이 실익이에요.');
-    } else if (j.net >= 0) {
-      out.push('기준선 ' + won(j.threshold) + ' 대비 일반 매각이 더 받는 금액은 ' + won(j.gap) + '. 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요.');
-    } else {
-      out.push('기준선 ' + won(j.threshold) + ' 대비 일반 매각이 ' + won(j.gap) + ' 더 받으니, 일반 매각 쪽이 ' + won(-j.net) + ' 앞서요.');
-    }
-    if (a.car === 'old') {
-      out.push('노후차 기준은 10년 또는 15만km 초과 ~ 15년·25만km 이내예요. 연식은 방문평가 신청일, 주행거리는 방문평가 완료일 기준이에요. (1톤 트럭 디젤은 15년·25만km가 넘어도 노후차 트레이드-인이 가능해요)');
-    } else {
-      out.push('보유차 기준은 10년·15만km 이내예요. 이 기준을 넘으면 이번 트레이드-인 대상에서 빠지고, 노후차 특별조건(15년·25만km 이내)으로 넘어가요.');
-    }
-    if (a.car === 'other') {
-      out.push('타사 브랜드 차도 현대·제네시스 인증중고차에 매각하면 대상이 되지만, 지원금은 현대·제네시스 차를 매각할 때보다 작아요.');
-    }
-    if (a.newcar === 'genesis' && a.car !== 'old') {
-      out.push('제네시스는 전용카드(모빌리티·EV카드)로 1,000만 원 이상 결제하고 세이브오토를 이용하면 25만 원 할인 + 25만 원 캐시백(총 50만 원)이 한 번 더 붙어요. 노후차 트레이드-인에는 이 카드 혜택이 빠져요.');
-    }
-    out.push('신차는 인증중고차 매각 계약(전자서명 완료)일부터 15일 이내에 출고해야 지원금이 유지돼요. 신차 출고 전에 미리 탁송하면 30일 이내 출고까지 인정돼요.');
-    return out;
-  }
-
-  function tiAltText(a, j) {
-    const bits = [];
-    if (a.newcar === 'undecided') {
-      bits.push('차종별 지원금: 현대 일반 승용·RV 50만 · 하이브리드(그랜저·싼타페 26MY·팰리세이드·스타리아)·전기차 100만 · 제네시스 200만 원 (타사 차 매각 시 30·50·100만 원).');
-    }
-    if (j.verdict === 'trade') {
-      bits.push('일반 매각 견적이 기준선 ' + won(j.threshold) + '을 넘지 않는지만 한 번 더 확인하면 돼요.');
-    } else if (j.verdict === 'direct') {
-      bits.push('일반 매각으로 방향을 정했다면 신차 현금할인·무이자 조건도 함께 비교해 보세요. 일반 매각 시세와 신차 할인은 따로 놀기 때문이죠.');
-    } else {
-      bits.push('인증중고차 견적과 일반 매각(경매·직거래) 견적을 나란히 받아 차이만 보면 기준선 ' + won(j.threshold) + '과 바로 비교할 수 있어요.');
-    }
-    bits.push('최종 확인 포인트는 세 가지 — 보유차 연식·주행거리 기준, 인증중고차·일반 매각 견적 차이, 신차 출고 가능일이에요.');
-    return bits.join(' ');
-  }
-
-  let tiStep = 0;
-  const tiAnswers = {};
-  try {
-    const raw = localStorage.getItem('car_tradein_quiz_v1');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.answers) Object.assign(tiAnswers, parsed.answers);
-    }
-  } catch (e) {}
-
-  const tiQuizArea = document.getElementById('ti-quiz-area');
-  const tiResultArea = document.getElementById('ti-result-area');
-  const tiQNum = document.getElementById('ti-q-num');
-  const tiQTitle = document.getElementById('ti-q-title');
-  const tiQSub = document.getElementById('ti-q-sub');
-  const tiOptionsEl = document.getElementById('ti-options');
-  const tiPrevBtn = document.getElementById('ti-prev-btn');
-  const tiNextBtn = document.getElementById('ti-next-btn');
-  const tiStepLabel = document.getElementById('ti-step-label');
-  const tiPctLabel = document.getElementById('ti-pct-label');
-  const tiProgressFill = document.getElementById('ti-progress-fill');
-
-  function tiSave() {
-    try { localStorage.setItem('car_tradein_quiz_v1', JSON.stringify({ answers: tiAnswers })); } catch (e) {}
-  }
-
-  function renderTiQuestion() {
-    const q = TI_QUESTIONS[tiStep];
-    const total = TI_QUESTIONS.length;
-    const pct = Math.round(((tiStep + 1) / total) * 100);
-    tiStepLabel.textContent = (tiStep + 1) + ' / ' + total + ' 질문';
-    tiPctLabel.textContent = pct + '%';
-    tiProgressFill.style.width = pct + '%';
-    tiQNum.textContent = 'QUESTION 0' + (tiStep + 1);
-    tiQTitle.textContent = q.title;
-    tiQSub.textContent = q.sub;
-    tiPrevBtn.style.visibility = tiStep === 0 ? 'hidden' : 'visible';
-    tiNextBtn.textContent = tiStep === total - 1 ? '결과 보기' : '다음';
-    tiNextBtn.disabled = !tiAnswers[q.key];
-
-    tiOptionsEl.innerHTML = '';
-    q.options.forEach(function (opt) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'opt-btn' + (tiAnswers[q.key] === opt.value ? ' selected' : '');
-      btn.innerHTML = '<span class="opt-main">' + opt.label + '</span><span class="opt-desc">' + opt.desc + '</span>';
-      btn.addEventListener('click', function () {
-        tiAnswers[q.key] = opt.value;
-        const hasDetail = q.detail && opt.value === q.detail.when;
-        if (hasDetail && !tiAnswers[q.detail.key]) tiAnswers[q.detail.key] = 'ice';
-        tiSave();
-        renderTiQuestion();
-        if (!hasDetail) {
-          setTimeout(function () {
-            if (tiStep < TI_QUESTIONS.length - 1) {
-              tiStep++;
-              renderTiQuestion();
-            } else {
-              showTiResult();
-            }
-          }, 160);
-        }
-      });
-      tiOptionsEl.appendChild(btn);
-    });
-
-    if (q.detail && tiAnswers[q.key] === q.detail.when) {
-      const box = document.createElement('div');
-      box.className = 'ti-detail';
-      const ttl = document.createElement('p');
-      ttl.className = 'ti-detail-title';
-      ttl.textContent = '↳ ' + q.detail.title;
-      box.appendChild(ttl);
-      const wrap = document.createElement('div');
-      wrap.className = 'options';
-      q.detail.options.forEach(function (opt) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        const cur = tiAnswers[q.detail.key] || 'ice';
-        b.className = 'opt-btn small' + (cur === opt.value ? ' selected' : '');
-        b.innerHTML = '<span class="opt-main">' + opt.label + '</span><span class="opt-desc">' + opt.desc + '</span>';
-        b.addEventListener('click', function () {
-          tiAnswers[q.detail.key] = opt.value;
-          tiSave();
-          renderTiQuestion();
+  function loadSaved(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var s = JSON.parse(raw);
+      if(!s || typeof s !== "object") return;
+      if(["personal","sole","corp"].indexOf(s.owner) !== -1) state.owner = s.owner;
+      if(["buy","lease","rent"].indexOf(s.method) !== -1) state.method = s.method;
+      if(["yes","no"].indexOf(s.oldcar) !== -1) state.oldcar = s.oldcar;
+      if(["no","yes"].indexOf(s.relief) !== -1) state.relief = s.relief;
+      if(typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date)) deliveryDate = s.date;
+      if(s.checked && typeof s.checked === "object"){
+        Object.keys(s.checked).forEach(function(id){
+          if(s.checked[id]) checked[id] = true;
         });
-        wrap.appendChild(b);
+      }
+    } catch(e) {}
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        owner: state.owner,
+        method: state.method,
+        oldcar: state.oldcar,
+        relief: state.relief,
+        date: deliveryDate,
+        checked: checked
+      }));
+    } catch(e) {}
+  }
+
+  function syncChips(){
+    document.querySelectorAll("#checklist-panel .cl-chips").forEach(function(group){
+      var key = group.getAttribute("data-group");
+      group.querySelectorAll(".cl-chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c.getAttribute("data-value") === state[key] ? "true" : "false");
       });
-      box.appendChild(wrap);
-      tiOptionsEl.appendChild(box);
-    }
+    });
   }
 
-  function showTiResult() {
-    const a = tiAnswers;
-    if (!a.car || !a.newcar || !a.priority || !a.gap) return;
-    const j = tiJudge(a);
-    const copy = tiResultCopy(a, j);
+  function visible(item){
+    var w = item.when;
+    if(!w) return true;
+    if(w.owner && w.owner.indexOf(state.owner) === -1) return false;
+    if(w.method && w.method.indexOf(state.method) === -1) return false;
+    if(w.oldcar && state.oldcar !== w.oldcar) return false;
+    if(w.relief && state.relief !== w.relief) return false;
+    return true;
+  }
+  function visibleItems(){ return ITEMS.filter(visible); }
 
-    document.getElementById('ti-r-tag').textContent = copy.tag;
-    document.getElementById('ti-r-title').textContent = copy.title;
-    document.getElementById('ti-r-sub').textContent = copy.sub;
-
-    const calcEl = document.getElementById('ti-r-calc');
-    calcEl.innerHTML = tiCalcRows(j).map(function (r) {
-      return '<div class="calc-row ' + r[2] + '"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
-    }).join('');
-
-    const rList = document.getElementById('ti-r-reasons');
-    rList.innerHTML = '';
-    tiBuildReasons(a, j).forEach(function (txt) {
-      const li = document.createElement('li');
-      li.textContent = '✓ ' + txt;
-      rList.appendChild(li);
-    });
-
-    const cList = document.getElementById('ti-r-checklist');
-    cList.innerHTML = '';
-    TI_CHECKLIST.forEach(function (item) {
-      const li = document.createElement('li');
-      const st = document.createElement('strong');
-      st.textContent = item[0];
-      li.appendChild(st);
-      li.appendChild(document.createTextNode(item[1]));
-      cList.appendChild(li);
-    });
-
-    document.getElementById('ti-r-alt').innerHTML = '<strong>한 번 더 확인:</strong> ' + tiAltText(a, j);
-
-    const newLabel = TI_NEWCAR_LABEL[a.newcar] + (a.newcar === 'hyundai_ice' && a.powertrain === 'hev' ? ' · 하이브리드' : '');
-    const sumItems = [
-      ['보유차', TI_CAR_LABEL[a.car]],
-      ['새로 살 차', newLabel],
-      ['거래 우선순위', TI_PRIORITY_LABEL[a.priority]],
-      ['일반 매각 시세 차이', TI_GAP_LABEL[a.gap]]
-    ];
-    document.getElementById('ti-r-summary').innerHTML = sumItems.map(function (item) {
-      const div = document.createElement('div');
-      div.className = 'sum-item';
-      const sp = document.createElement('span');
-      sp.textContent = item[0];
-      div.appendChild(sp);
-      div.appendChild(document.createTextNode(item[1]));
-      return div.outerHTML;
-    }).join('');
-
-    tiQuizArea.classList.add('hidden');
-    tiResultArea.classList.remove('hidden');
-    window.scrollTo(0, 0);
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
 
-  tiPrevBtn.addEventListener('click', function () {
-    if (tiStep > 0) {
-      tiStep--;
-      renderTiQuestion();
-    }
-  });
+  function render(){
+    var items = visibleItems();
+    var html = "";
+    PHASES.forEach(function(phase){
+      var phaseItems = items.filter(function(i){ return i.phase === phase.id; });
+      if(!phaseItems.length) return;
+      var shown = onlyLeft ? phaseItems.filter(function(i){ return !checked[i.id]; }) : phaseItems;
+      var doneCount = phaseItems.filter(function(i){ return checked[i.id]; }).length;
+      html += '<section class="cl-phase"><div class="cl-phase-head">'
+        + '<span class="cl-when">' + esc(phase.when) + '</span>'
+        + '<h2>' + esc(phase.title) + '</h2>'
+        + '<span class="cl-count">' + doneCount + ' / ' + phaseItems.length + '</span></div>';
+      if(shown.length){
+        html += '<div class="cl-items">';
+        shown.forEach(function(item){
+          var isChecked = !!checked[item.id];
+          html += '<label class="cl-item' + (isChecked ? " checked" : "") + '">'
+            + '<input type="checkbox" data-id="' + item.id + '"' + (isChecked ? " checked" : "") + ' aria-label="' + esc(item.title) + '" />'
+            + '<span class="body"><span class="title">' + esc(item.title)
+            + (item.tag ? '<span class="tag">' + esc(item.tag) + '</span>' : "")
+            + '</span><span class="desc" style="display:block">' + esc(item.desc) + '</span></span></label>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="cl-empty-note">이 단계는 다 확인했어요 👍</div>';
+      }
+      html += '</section>';
+    });
+    listEl.innerHTML = html;
 
-  tiNextBtn.addEventListener('click', function () {
-    const q = TI_QUESTIONS[tiStep];
-    if (!tiAnswers[q.key]) return;
-    if (tiStep < TI_QUESTIONS.length - 1) {
-      tiStep++;
-      renderTiQuestion();
+    var total = items.length;
+    var done = items.filter(function(i){ return checked[i.id]; }).length;
+    var left = total - done;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    doneNum.textContent = done;
+    doneOf.textContent = "/ " + total + "개 완료";
+    barFill.style.width = pct + "%";
+    barWrap.setAttribute("aria-valuenow", pct);
+
+    if(done === 0){
+      progressMsg.textContent = "아직 시작 전이에요. 첫 항목부터 하나씩 가볍게 체크해 보세요.";
+      progressMsg.className = "cl-progress-msg";
+    } else if(left === 0){
+      progressMsg.textContent = "준비 완벽! 출고 날 편하게 오세요 😊";
+      progressMsg.className = "cl-progress-msg done";
+    } else if(pct < 50){
+      progressMsg.textContent = "시작이 반이에요! 하나씩 해두면 출고 당일이 훨씬 편해져요.";
+      progressMsg.className = "cl-progress-msg";
+    } else if(pct < 75){
+      progressMsg.textContent = "절반 넘었어요, 이제 설렘만 남았네요";
+      progressMsg.className = "cl-progress-msg";
     } else {
-      showTiResult();
+      progressMsg.textContent = "거의 다 됐어요! 마지막 몇 개만 마무리하면 돼요.";
+      progressMsg.className = "cl-progress-msg";
+    }
+
+    if(left === 0){
+      remainText.innerHTML = "<b>준비 완료</b> · 남은 항목이 없어요";
+    } else {
+      remainText.innerHTML = "남은 항목 <b>" + left + "개</b> · " + done + "/" + total + " 완료";
+    }
+  }
+
+  listEl.addEventListener("change", function(e){
+    var input = e.target;
+    if(input && input.type === "checkbox"){
+      var id = input.getAttribute("data-id");
+      if(input.checked) checked[id] = true;
+      else delete checked[id];
+      save();
+      render();
     }
   });
 
-  document.getElementById('ti-restart-btn').addEventListener('click', function () {
-    tiStep = 0;
-    tiResultArea.classList.add('hidden');
-    tiQuizArea.classList.remove('hidden');
-    renderTiQuestion();
-    window.scrollTo(0, 0);
+  document.querySelectorAll("#checklist-panel .cl-chips").forEach(function(group){
+    group.addEventListener("click", function(e){
+      var btn = e.target.closest(".cl-chip");
+      if(!btn) return;
+      group.querySelectorAll(".cl-chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      state[group.getAttribute("data-group")] = btn.getAttribute("data-value");
+      save();
+      render();
+    });
   });
 
-  window.__tradeinTest = function (a) {
-    const ans = Object.assign({ powertrain: 'ice' }, a);
-    const j = tiJudge(ans);
-    const copy = tiResultCopy(ans, j);
-    return {
-      support: j.support, hassle: j.hassle, gap: j.gap, threshold: j.threshold, net: j.net,
-      verdict: j.verdict, tag: copy.tag, title: copy.title, sub: copy.sub,
-      reasons: tiBuildReasons(ans, j), alt: tiAltText(ans, j)
-    };
-  };
+  var onlyLeftBtn = document.getElementById("cl-only-left");
+  onlyLeftBtn.addEventListener("click", function(){
+    onlyLeft = !onlyLeft;
+    onlyLeftBtn.setAttribute("aria-pressed", String(onlyLeft));
+    render();
+  });
 
-  renderTiQuestion();
+  document.getElementById("cl-reset").addEventListener("click", function(){
+    checked = {};
+    save();
+    render();
+  });
+
+  // 출고 예정일 D-day
+  function updateDday(){
+    if(!dateInput.value){ ddayEl.innerHTML = ""; return; }
+    var parts = dateInput.value.split("-");
+    var target = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((target - today) / 86400000);
+    var label = (target.getMonth() + 1) + "월 " + target.getDate() + "일";
+    var msg;
+    if(diff > 3) msg = "아직 여유가 있어요. 결제 한도와 서류부터 천천히 챙겨 두세요.";
+    else if(diff >= 2) msg = "이제 결제 한도와 보험·서류를 하나씩 마무리할 때예요.";
+    else if(diff === 1) msg = "내일이 출고예요! 오늘 안에 한도·보험·서류만 끝내 두면 내일 웃으면서 차 받으실 수 있어요.";
+    else if(diff === 0) msg = "오늘이 출고일이에요! 설레는 마음으로 차량 확인 항목부터 하나씩 보세요.";
+    else msg = "출고일이 지났어요. '받고 나서 바로' 항목을 확인해 주세요.";
+    ddayEl.innerHTML = "<b>" + label + (diff > 0 ? " · D-" + diff : diff === 0 ? " · 오늘" : " · D+" + (-diff)) + "</b><br>" + msg;
+  }
+
+  dateInput.addEventListener("change", function(){
+    deliveryDate = dateInput.value || "";
+    save();
+    updateDday();
+  });
+
+  // 남은 항목 복사
+  var copyBtn = document.getElementById("cl-copy-btn");
+  copyBtn.addEventListener("click", function(){
+    var items = visibleItems();
+    var leftItems = items.filter(function(i){ return !checked[i.id]; });
+    var lines;
+    if(leftItems.length === 0){
+      lines = ["[출고 전 체크리스트]", "전부 확인했어요. 출고 준비 완료!"];
+    } else {
+      lines = ["[출고 전 체크리스트] 남은 항목 " + leftItems.length + "개"];
+      PHASES.forEach(function(phase){
+        var phaseLeft = leftItems.filter(function(i){ return i.phase === phase.id; });
+        if(!phaseLeft.length) return;
+        lines.push("");
+        lines.push("■ " + phase.title + " (" + phase.when + ")");
+        phaseLeft.forEach(function(i){ lines.push("□ " + i.title); });
+      });
+    }
+    var text = lines.join("\n");
+    function done(){
+      copyBtn.textContent = "복사됐어요";
+      copyBtn.classList.add("copied");
+      setTimeout(function(){
+        copyBtn.textContent = "남은 항목 복사";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  loadSaved();
+  syncChips();
+  dateInput.value = deliveryDate;
+  updateDday();
+  render();
 })();
 </script>
 </body>
