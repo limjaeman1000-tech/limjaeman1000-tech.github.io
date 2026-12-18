@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="내 생활패턴에 맞는 현대·제네시스 차종 10초 추천과 신차 구매방식 10초 진단을 한 페이지에서.">
-<title>맞춤 차종 10초 추천기 · 신차 구매방식 10초 진단기</title>
+<meta name="description" content="내 생활패턴에 맞는 현대·제네시스 차종 10초 추천, 신차 구매방식 10초 진단, 내 차 팔고 살 때 트레이드-인 vs 일반 매각 체크기까지 한 페이지에서.">
+<title>맞춤 차종 10초 추천기 · 신차 구매방식 10초 진단기 · 트레이드-인 vs 매각 체크기</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -352,6 +352,83 @@
     background: var(--accent);
     color: #ffffff;
   }
+  .tab-btn { min-width: 0; }
+  @media (max-width: 430px) {
+    .tab-btn {
+      font-size: 11.5px;
+      padding: 10px 3px;
+    }
+  }
+  .ti-detail {
+    margin-top: 4px;
+    padding: 12px 12px 10px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1.5px dashed var(--accent);
+  }
+  .ti-detail-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .opt-btn.small {
+    padding: 11px 13px;
+    background: var(--surface);
+  }
+  .opt-btn.small .opt-main { font-size: 14.5px; }
+  .opt-btn.small .opt-desc { font-size: 12.5px; }
+  .calc-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13.5px;
+    padding: 4px 0;
+  }
+  .calc-row span { color: var(--muted); }
+  .calc-row strong { white-space: nowrap; font-size: 14.5px; }
+  .calc-row strong.plus { color: #0f8a5f; }
+  .calc-row strong.minus { color: #c2410c; }
+  .calc-row.total {
+    border-top: 1px dashed var(--border);
+    margin-top: 4px;
+    padding-top: 9px;
+  }
+  .calc-row.total span { color: var(--text); font-weight: 700; }
+  .calc-row.total strong { font-size: 16px; }
+  @media (prefers-color-scheme: dark) {
+    .calc-row strong.plus { color: #34d399; }
+    .calc-row strong.minus { color: #fb923c; }
+  }
+  .check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-list li {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .check-list li strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
   .spec-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -411,6 +488,7 @@
   <div class="tab-bar" role="tablist" aria-label="10초 진단 선택">
     <button id="tab-car" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="car-panel">🚗 맞춤 차종 10초 추천</button>
     <button id="tab-buy" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="buy-panel">💳 구매방식 10초 진단</button>
+    <button id="tab-tradein" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tradein-panel">🔄 트레이드-인 체크기</button>
   </div>
 
   <div id="car-panel" role="tabpanel" aria-labelledby="tab-car">
@@ -543,6 +621,76 @@
       </div>
     </div>
   </div>
+  </div>
+
+  <div id="tradein-panel" class="hidden" role="tabpanel" aria-labelledby="tab-tradein">
+    <div class="header">
+      <div class="badge">2026년 12월 공식 조건 기준 · 현대·제네시스</div>
+      <h1>내 차 팔고 살 때 트레이드-인 vs 매각 체크기</h1>
+      <p>타던 차를 인증중고차에 넘기고 신차 지원금 받을까, 경매·직거래로 최고가 받을까? 4가지만 찍으면 실익을 계산해 드려요.</p>
+    </div>
+
+    <div id="ti-quiz-area">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="ti-step-label">1 / 4 질문</span>
+          <span id="ti-pct-label">25%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="ti-progress-fill" style="width:25%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-num" id="ti-q-num">QUESTION 01</div>
+        <h2 class="q-title" id="ti-q-title"></h2>
+        <p class="q-sub" id="ti-q-sub"></p>
+        <div class="options" id="ti-options"></div>
+        <div class="nav-row">
+          <button class="btn-sub" id="ti-prev-btn" type="button">이전</button>
+          <button class="btn-main" id="ti-next-btn" type="button" disabled>다음</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ti-result-area" class="hidden">
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-tag" id="ti-r-tag">내 조건 판정</div>
+          <h2 class="result-title" id="ti-r-title"></h2>
+          <p class="result-sub" id="ti-r-sub"></p>
+        </div>
+
+        <div class="sec-title">한눈에 계산서</div>
+        <div class="calc-box" id="ti-r-calc"></div>
+
+        <div class="sec-title">왜 이 결론이 나왔나요?</div>
+        <ul class="reason-list" id="ti-r-reasons"></ul>
+
+        <div class="sec-title">끝나고 꼬옥 챙길 체크리스트 3가지</div>
+        <ul class="check-list" id="ti-r-checklist"></ul>
+
+        <div class="alt-box" id="ti-r-alt"></div>
+
+        <div class="sec-title">내가 선택한 조건</div>
+        <div class="summary-grid" id="ti-r-summary"></div>
+
+        <button class="cta-switch" data-goto-tab="buy" type="button">이 차, 나한테 맞는 구매방식도 바로 진단해 보기 →</button>
+
+        <div class="contact-box">
+          <h3>내 차 견적 · 트레이드-인 상담</h3>
+          <p>서울·인천·경기 출고 문의 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
+          <div class="contact-actions">
+            <a class="contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
+            <a class="contact-link sub" href="https://www.threads.com/@limjaeman999" target="_blank" rel="noopener">🧵 스레드 보기</a>
+          </div>
+        </div>
+
+        <p class="price-note">2026년 12월 공식 판매조건 기준이에요. 차종·재고·출고 시점·카드 조건에 따라 금액이 달라질 수 있으니 최종 조건은 상담으로 확인하세요.</p>
+
+        <div class="nav-row">
+          <button class="btn-main" id="ti-restart-btn" type="button">조건 바꿔서 다시 체크하기</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1033,26 +1181,40 @@
 
   const tabCar = document.getElementById('tab-car');
   const tabBuy = document.getElementById('tab-buy');
+  const tabTradein = document.getElementById('tab-tradein');
   const carPanel = document.getElementById('car-panel');
   const buyPanel = document.getElementById('buy-panel');
+  const tradeinPanel = document.getElementById('tradein-panel');
 
   function selectTab(name) {
-    const showCar = name !== 'buy';
-    carPanel.classList.toggle('hidden', !showCar);
-    buyPanel.classList.toggle('hidden', showCar);
-    tabCar.classList.toggle('active', showCar);
-    tabBuy.classList.toggle('active', !showCar);
-    tabCar.setAttribute('aria-selected', showCar ? 'true' : 'false');
-    tabBuy.setAttribute('aria-selected', !showCar ? 'true' : 'false');
-    try { history.replaceState(null, '', showCar ? '#car' : '#buy'); } catch (e) {}
+    if (name !== 'car' && name !== 'buy' && name !== 'tradein') name = 'car';
+    carPanel.classList.toggle('hidden', name !== 'car');
+    buyPanel.classList.toggle('hidden', name !== 'buy');
+    tradeinPanel.classList.toggle('hidden', name !== 'tradein');
+    tabCar.classList.toggle('active', name === 'car');
+    tabBuy.classList.toggle('active', name === 'buy');
+    tabTradein.classList.toggle('active', name === 'tradein');
+    tabCar.setAttribute('aria-selected', name === 'car' ? 'true' : 'false');
+    tabBuy.setAttribute('aria-selected', name === 'buy' ? 'true' : 'false');
+    tabTradein.setAttribute('aria-selected', name === 'tradein' ? 'true' : 'false');
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
     window.scrollTo(0, 0);
   }
 
   tabCar.addEventListener('click', () => selectTab('car'));
   tabBuy.addEventListener('click', () => selectTab('buy'));
+  tabTradein.addEventListener('click', () => selectTab('tradein'));
   document.getElementById('car-go-buy-btn').addEventListener('click', () => selectTab('buy'));
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-goto-tab]');
+    if (el) selectTab(el.getAttribute('data-goto-tab'));
+  });
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '');
+    if (h === 'car' || h === 'buy' || h === 'tradein') selectTab(h);
+  });
 
-  selectTab(location.hash === '#buy' ? 'buy' : 'car');
+  selectTab(location.hash === '#buy' ? 'buy' : location.hash === '#tradein' ? 'tradein' : 'car');
   renderCarQuestion();
 })();
 </script>
@@ -1439,6 +1601,444 @@ document.getElementById('restart-btn').addEventListener('click', () => {
 });
 
 renderQuestion();
+</script>
+
+<script>
+(function () {
+  const won = function (n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만 원'; };
+
+  const TI_CAR_LABEL = {
+    domestic: '현대·제네시스 차 (10년·15만km 이내)',
+    other: '타사 브랜드 차 (10년·15만km 이내)',
+    old: '10년 이상 노후차 (10~15년·15~25만km)'
+  };
+  const TI_NEWCAR_LABEL = {
+    hyundai_ice: '현대 일반 승용·RV',
+    hyundai_ev: '현대 전기차',
+    genesis: '제네시스',
+    undecided: '아직 고민 중'
+  };
+  const TI_PRIORITY_LABEL = {
+    maxprice: '10만 원이라도 최고가 받기',
+    easy: '한 번에 깔끔하게 + 신차 할인'
+  };
+  const TI_GAP_LABEL = {
+    similar: '일반 매각과 비슷함',
+    g50: '일반 매각이 +50만 원↑',
+    g100: '일반 매각이 +100만 원↑',
+    unknown: '아직 견적 전'
+  };
+
+  const TI_CHECKLIST = [
+    ['1. 명의이전 타이밍', '트레이드-인은 내 차를 먼저 넘기고 신차를 나중에 받는 순서예요. 인증중고차 매각 계약(전자서명) 전에 신차 출고 예정일을 먼저 잡고, 매각·명의이전 날짜를 그 앞에 두세요. 명의이전이 끝나야 내 차의 책임과 보험도 깔끔하게 정리돼요.'],
+    ['2. 신차 출고일 맞추기', '매각 계약(전자서명 완료)일부터 15일 이내(주말·공휴일 포함 자연일)에 신차 출고가 돼야 지원금이 유지돼요. 출고가 아슬아슬하면 신차 출고 전에 중고차를 먼저 탁송해 30일 이내로 여유를 늘리세요. 차량 입고·등록·번호판 일정을 상담할 때 캘린더에 미리 못 박아 두면 안전해요.'],
+    ['3. 자동차세·보험 환급 팁', '보유차 보험은 명의이전(매각)일 기준으로 해지하면 남은 기간 보험료를 돌려받아요. 자동차세는 보유 기간만큼 일할 계산되는데, 1년치를 미리 냈으면 넘긴 날 이후 기간만큼 환급 신청을 하세요. 신차 보험으로 갈아탈 때 무사고·연령·경력 할인은 그대로 이어받으니 보험사에 “경력 유지”를 한 번 확인하면 좋아요.']
+  ];
+
+  const TI_QUESTIONS = [
+    {
+      key: 'car',
+      title: '지금 타는 차, 어느 쪽인가요?',
+      sub: '현대·제네시스 인증중고차에 매각하면 신차 지원금이 붙어요. 기준은 10년·15만km 이내!',
+      options: [
+        { value: 'domestic', label: '현대·제네시스 차 · 10년·15만km 이내', desc: '인증중고차에 넘기면 신차 지원금을 가장 두둑하게 받아요' },
+        { value: 'other', label: '타사 브랜드 차 · 10년·15만km 이내', desc: '매각은 되지만 지원금은 현대·제네시스 차보다 작아요' },
+        { value: 'old', label: '10년 이상 노후차 (10~15년·15~25만km)', desc: '노후차 트레이드-인 특별조건으로 20만~100만 원' }
+      ]
+    },
+    {
+      key: 'newcar',
+      title: '새로 사려는 차는요?',
+      sub: '신차 종류에 따라 지원금이 30만 원부터 200만 원까지 차이 나요.',
+      options: [
+        { value: 'hyundai_ice', label: '현대 일반 승용·RV', desc: '가솔린·디젤·LPG·하이브리드 (캐스퍼·신형 투싼·더 뉴 싼타페 제외)' },
+        { value: 'hyundai_ev', label: '현대 전기차', desc: '아이오닉 5·6·9, 코나 일렉트릭 등 (캐스퍼 EV·스타리아 EV 제외)' },
+        { value: 'genesis', label: '제네시스 (넥쏘 포함)', desc: 'G70·G80·GV70·GV80·G90 등 (GV80 HEV·G80 HEV·GV90 제외)' },
+        { value: 'undecided', label: '아직 고민 중', desc: '현대 일반 승용·RV 기준으로 먼저 계산해 드릴게요' }
+      ],
+      detail: {
+        when: 'hyundai_ice',
+        key: 'powertrain',
+        title: '하이브리드라면 한 번만 더 체크!',
+        options: [
+          { value: 'ice', label: '내연(가솔린·디젤·LPG) · 기타 하이브리드', desc: '아반떼·쏘나타·코나·투싼 하이브리드 등' },
+          { value: 'hev', label: '그랜저 · 싼타페(26MY) · 팰리세이드 · 스타리아 하이브리드', desc: '12월 한정 하이브리드 트레이드-인 혜택' }
+        ]
+      }
+    },
+    {
+      key: 'priority',
+      title: '중고차 넘길 때, 어떤 쪽이 더 중요한가요?',
+      sub: '10만 원 더 받는 것과, 응대·이동 없이 한 번에 끝내는 것 중 뭐가 더 끌리나요?',
+      options: [
+        { value: 'maxprice', label: '10만 원이라도 최고가 받기', desc: '경매·직거래로 여러 곳 비교해 볼게요. 좀 번거로워도 괜찮아요' },
+        { value: 'easy', label: '한 번에 깔끔하게 넘기고 신차 할인까지', desc: '매각·출고를 한 번에 끝내는 원스톱이 좋아요' }
+      ]
+    },
+    {
+      key: 'gap',
+      title: '일반 매각 시세, 인증중고차 견적보다 얼마나 더 나와요?',
+      sub: '아직 견적 전이어도 괜찮아요. 감으로 골라도 판정되고, 견적 전이면 내 조건의 기준선을 알려드려요.',
+      options: [
+        { value: 'similar', label: '비슷해요 (차이 거의 없음)', desc: '인증중고차 견적이 일반 시세와 비슷한 수준' },
+        { value: 'g50', label: '일반 매각이 50만 원가량 더 나와요', desc: '경매·직거래로 받으면 50만 원 이상 앞서는 경우' },
+        { value: 'g100', label: '일반 매각이 100만 원 이상 더 나와요', desc: '시세 차이가 꽤 큰 편' },
+        { value: 'unknown', label: '아직 견적 전 · 잘 모르겠어요', desc: '내 조건의 기준선을 계산해 드릴게요' }
+      ]
+    }
+  ];
+
+  function tiSupport(a) {
+    const isDom = a.car === 'domestic';
+    const n = a.newcar;
+    if (a.car === 'old') {
+      if (n === 'hyundai_ev') {
+        return { amount: 400000, name: '노후차 트레이드-인 (전기차)', desc: '10년 이상 노후차를 인증중고차에 매각하면 아이오닉 5·6·코나 EV는 40만 원, 그 외 차종은 20만 원(1톤 화물 100만 원)이에요.' };
+      }
+      if (n === 'undecided') {
+        return { amount: 200000, name: '노후차 트레이드-인 (기본)', estimated: true, desc: '노후차 트레이드-인은 보통 20만 원, 아이오닉 5·6·코나 EV는 40만 원, 1톤 화물은 100만 원이에요. 아직 고민 중이라 가장 보수적인 20만 원으로 계산했어요.' };
+      }
+      return { amount: 200000, name: '노후차 트레이드-인', desc: '10년 이상 노후차를 인증중고차에 매각하면 대상 차종 기준 20만 원이 붙어요. (아이오닉 5·6·코나 EV 40만 원 · 1톤 화물 100만 원)' };
+    }
+    if (n === 'genesis') {
+      return {
+        amount: isDom ? 2000000 : 1000000,
+        name: '제네시스·넥쏘 트레이드-인',
+        desc: '제네시스·넥쏘는 현대·제네시스 차를 매각하면 200만 원, 타사 차를 매각하면 100만 원이에요. (GV80 HEV·G80 HEV·GV90 제외)'
+      };
+    }
+    if (n === 'hyundai_ev') {
+      return {
+        amount: isDom ? 1000000 : 500000,
+        name: '현대 전기차 트레이드-인',
+        desc: '현대 전기차는 현대·제네시스 차를 매각하면 100만 원, 타사 차를 매각하면 50만 원이에요. (캐스퍼 EV·스타리아 EV 제외)'
+      };
+    }
+    if (n === 'hyundai_ice') {
+      if (a.powertrain === 'hev') {
+        return {
+          amount: isDom ? 1000000 : 500000,
+          name: '하이브리드 트레이드-인 (12월 한정)',
+          desc: '그랜저·싼타페(26MY)·팰리세이드·스타리아 하이브리드는 12월 한정으로 현대·제네시스 차를 매각하면 100만 원, 타사 차를 매각하면 50만 원이에요.'
+        };
+      }
+      return {
+        amount: isDom ? 500000 : 300000,
+        name: '현대 일반 승용·RV 트레이드-인',
+        desc: '현대 일반 승용·RV(내연·기타 하이브리드)는 현대·제네시스 차를 매각하면 50만 원, 타사 차를 매각하면 30만 원이에요. (캐스퍼·신형 투싼·더 뉴 싼타페 제외)'
+      };
+    }
+    return {
+      amount: isDom ? 500000 : 300000,
+      name: '현대 일반 승용·RV 기준 (아직 고민 중)',
+      estimated: true,
+      desc: '아직 고민 중이라 가장 보수적인 현대 일반 승용·RV 기준(현대·제네시스 차 매각 시 50만 원, 타사 차 매각 시 30만 원)으로 계산했어요. 하이브리드·전기차는 100만 원, 제네시스는 200만 원까지 지원금이 커져요.'
+    };
+  }
+
+  function tiJudge(a) {
+    const sup = tiSupport(a);
+    const support = sup.amount;
+    const hassle = a.priority === 'easy' ? 300000 : 150000;
+    const gap = a.gap === 'similar' ? 0 : a.gap === 'g50' ? 500000 : a.gap === 'g100' ? 1000000 : null;
+    const threshold = support + hassle;
+    if (gap === null) {
+      return { verdict: 'unknown', support: support, hassle: hassle, gap: null, threshold: threshold, net: null, sup: sup };
+    }
+    const net = threshold - gap;
+    let verdict = 'close';
+    if (net >= 300000) verdict = 'trade';
+    else if (net <= -300000) verdict = 'direct';
+    return { verdict: verdict, support: support, hassle: hassle, gap: gap, threshold: threshold, net: net, sup: sup };
+  }
+
+  function tiResultCopy(a, j) {
+    if (j.verdict === 'trade') {
+      return {
+        tag: '결론 · 트레이드-인 쪽 실익',
+        title: '트레이드-인 타는 게 깔끔하게 이득!',
+        sub: j.gap === 0
+          ? '일반 매각이 시세에서 앞서지 못하는 상황! 신차 지원금 ' + won(j.support) + '에 번거로움 절약 ' + won(j.hassle) + '까지, 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요.'
+          : '일반 매각이 ' + won(j.gap) + ' 더 받아도, 지원금 ' + won(j.support) + ' + 번거로움 절약 ' + won(j.hassle) + ' = ' + won(j.threshold) + '. 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요!'
+      };
+    }
+    if (j.verdict === 'direct') {
+      return {
+        tag: '결론 · 일반 매각 쪽 실익',
+        title: '이 차이는 일반 매각 + 현금할인이 더 남아요!',
+        sub: '일반 매각이 ' + won(j.gap) + ' 더 받는다면, 신차 지원금 ' + won(j.support) + '과 번거로움 절약 ' + won(j.hassle) + '을 다 합쳐도 일반 매각이 ' + won(-j.net) + ' 앞서요.'
+      };
+    }
+    if (j.verdict === 'close') {
+      const side = j.net > 0
+        ? '트레이드-인 쪽이 ' + won(j.net) + ' 앞서는'
+        : j.net < 0
+          ? '일반 매각 쪽이 ' + won(-j.net) + ' 앞서는'
+          : '정확히 팽팽한';
+      return {
+        tag: '결론 · 박빙, 견적 두 곳만 더',
+        title: '견적 두 군데만 딱 받아보고, ' + won(j.threshold) + ' 기준선 넘으면 매각 · 안 넘으면 트레이드-인!',
+        sub: '지금 입력값에선 ' + side + ' 아주 살짝 차이예요. 인증중고차 견적과 일반 매각 견적을 나란히 놓고 기준선만 확인하면 끝!'
+      };
+    }
+    return {
+      tag: '결론 · 견적 전 기준선',
+      title: '견적 두 군데만 딱 받아보고, ' + won(j.threshold) + ' 기준선 넘으면 매각 · 안 넘으면 트레이드-인!',
+      sub: '아직 견적 전이라면, 내 조건의 기준선은 ' + won(j.threshold) + '이에요. 일반 매각이 이보다 많이 나오면 매각, 비슷하거나 적으면 트레이드-인이 실익이에요.'
+    };
+  }
+
+  function tiCalcRows(j) {
+    const rows = [];
+    rows.push(['트레이드-인 신차 지원금', '+ ' + won(j.support), 'plus']);
+    rows.push(['번거로움 비용 절약', '+ ' + won(j.hassle), 'plus']);
+    if (j.gap === null) {
+      rows.push(['내 조건 기준선 (이 이상 차이면 일반 매각)', won(j.threshold), 'total']);
+    } else {
+      rows.push(['일반 매각이 더 받는 시세 차이', (j.gap > 0 ? '− ' : '') + won(j.gap), '']);
+      const sign = j.net > 0 ? '+ ' : j.net < 0 ? '− ' : '';
+      const netCls = j.net > 0 ? 'total plus' : j.net < 0 ? 'total minus' : 'total';
+      rows.push(['트레이드-인 vs 일반 매각 순차이', sign + won(Math.abs(j.net)), netCls]);
+    }
+    return rows;
+  }
+
+  function tiBuildReasons(a, j) {
+    const out = [];
+    out.push(j.sup.desc);
+    if (a.priority === 'easy') {
+      out.push('일반 매각은 사진·글 작성부터 문의 응대, 시운전, 협상, 명의이전까지 내가 직접 뛰어야 해요. “한 번에 깔끔하게”를 고르셨으니 그 시간·수고를 번거로움 비용 ' + won(j.hassle) + '으로 넉넉히 쳤어요.');
+    } else {
+      out.push('일반 매각은 사진·글 작성부터 문의 응대, 시운전, 협상, 명의이전까지 내가 직접 뛰어야 해요. “최고가”를 고르셨으니 수고는 최소한 ' + won(j.hassle) + '만 반영했어요.');
+    }
+    if (j.gap === null) {
+      out.push('그래서 내 조건의 기준선은 신차 지원금 ' + won(j.support) + ' + 번거로움 절약 ' + won(j.hassle) + ' = ' + won(j.threshold) + '이에요. 일반 매각 견적이 인증중고차 견적보다 이 금액 이상 높으면 매각, 낮으면 트레이드-인이 실익이에요.');
+    } else if (j.net >= 0) {
+      out.push('기준선 ' + won(j.threshold) + ' 대비 일반 매각이 더 받는 금액은 ' + won(j.gap) + '. 트레이드-인 쪽이 ' + won(j.net) + ' 앞서요.');
+    } else {
+      out.push('기준선 ' + won(j.threshold) + ' 대비 일반 매각이 ' + won(j.gap) + ' 더 받으니, 일반 매각 쪽이 ' + won(-j.net) + ' 앞서요.');
+    }
+    if (a.car === 'old') {
+      out.push('노후차 기준은 10년 또는 15만km 초과 ~ 15년·25만km 이내예요. 연식은 방문평가 신청일, 주행거리는 방문평가 완료일 기준이에요. (1톤 트럭 디젤은 15년·25만km가 넘어도 노후차 트레이드-인이 가능해요)');
+    } else {
+      out.push('보유차 기준은 10년·15만km 이내예요. 이 기준을 넘으면 이번 트레이드-인 대상에서 빠지고, 노후차 특별조건(15년·25만km 이내)으로 넘어가요.');
+    }
+    if (a.car === 'other') {
+      out.push('타사 브랜드 차도 현대·제네시스 인증중고차에 매각하면 대상이 되지만, 지원금은 현대·제네시스 차를 매각할 때보다 작아요.');
+    }
+    if (a.newcar === 'genesis' && a.car !== 'old') {
+      out.push('제네시스는 전용카드(모빌리티·EV카드)로 1,000만 원 이상 결제하고 세이브오토를 이용하면 25만 원 할인 + 25만 원 캐시백(총 50만 원)이 한 번 더 붙어요. 노후차 트레이드-인에는 이 카드 혜택이 빠져요.');
+    }
+    out.push('신차는 인증중고차 매각 계약(전자서명 완료)일부터 15일 이내에 출고해야 지원금이 유지돼요. 신차 출고 전에 미리 탁송하면 30일 이내 출고까지 인정돼요.');
+    return out;
+  }
+
+  function tiAltText(a, j) {
+    const bits = [];
+    if (a.newcar === 'undecided') {
+      bits.push('차종별 지원금: 현대 일반 승용·RV 50만 · 하이브리드(그랜저·싼타페 26MY·팰리세이드·스타리아)·전기차 100만 · 제네시스 200만 원 (타사 차 매각 시 30·50·100만 원).');
+    }
+    if (j.verdict === 'trade') {
+      bits.push('일반 매각 견적이 기준선 ' + won(j.threshold) + '을 넘지 않는지만 한 번 더 확인하면 돼요.');
+    } else if (j.verdict === 'direct') {
+      bits.push('일반 매각으로 방향을 정했다면 신차 현금할인·무이자 조건도 함께 비교해 보세요. 일반 매각 시세와 신차 할인은 따로 놀기 때문이죠.');
+    } else {
+      bits.push('인증중고차 견적과 일반 매각(경매·직거래) 견적을 나란히 받아 차이만 보면 기준선 ' + won(j.threshold) + '과 바로 비교할 수 있어요.');
+    }
+    bits.push('최종 확인 포인트는 세 가지 — 보유차 연식·주행거리 기준, 인증중고차·일반 매각 견적 차이, 신차 출고 가능일이에요.');
+    return bits.join(' ');
+  }
+
+  let tiStep = 0;
+  const tiAnswers = {};
+  try {
+    const raw = localStorage.getItem('car_tradein_quiz_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.answers) Object.assign(tiAnswers, parsed.answers);
+    }
+  } catch (e) {}
+
+  const tiQuizArea = document.getElementById('ti-quiz-area');
+  const tiResultArea = document.getElementById('ti-result-area');
+  const tiQNum = document.getElementById('ti-q-num');
+  const tiQTitle = document.getElementById('ti-q-title');
+  const tiQSub = document.getElementById('ti-q-sub');
+  const tiOptionsEl = document.getElementById('ti-options');
+  const tiPrevBtn = document.getElementById('ti-prev-btn');
+  const tiNextBtn = document.getElementById('ti-next-btn');
+  const tiStepLabel = document.getElementById('ti-step-label');
+  const tiPctLabel = document.getElementById('ti-pct-label');
+  const tiProgressFill = document.getElementById('ti-progress-fill');
+
+  function tiSave() {
+    try { localStorage.setItem('car_tradein_quiz_v1', JSON.stringify({ answers: tiAnswers })); } catch (e) {}
+  }
+
+  function renderTiQuestion() {
+    const q = TI_QUESTIONS[tiStep];
+    const total = TI_QUESTIONS.length;
+    const pct = Math.round(((tiStep + 1) / total) * 100);
+    tiStepLabel.textContent = (tiStep + 1) + ' / ' + total + ' 질문';
+    tiPctLabel.textContent = pct + '%';
+    tiProgressFill.style.width = pct + '%';
+    tiQNum.textContent = 'QUESTION 0' + (tiStep + 1);
+    tiQTitle.textContent = q.title;
+    tiQSub.textContent = q.sub;
+    tiPrevBtn.style.visibility = tiStep === 0 ? 'hidden' : 'visible';
+    tiNextBtn.textContent = tiStep === total - 1 ? '결과 보기' : '다음';
+    tiNextBtn.disabled = !tiAnswers[q.key];
+
+    tiOptionsEl.innerHTML = '';
+    q.options.forEach(function (opt) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (tiAnswers[q.key] === opt.value ? ' selected' : '');
+      btn.innerHTML = '<span class="opt-main">' + opt.label + '</span><span class="opt-desc">' + opt.desc + '</span>';
+      btn.addEventListener('click', function () {
+        tiAnswers[q.key] = opt.value;
+        const hasDetail = q.detail && opt.value === q.detail.when;
+        if (hasDetail && !tiAnswers[q.detail.key]) tiAnswers[q.detail.key] = 'ice';
+        tiSave();
+        renderTiQuestion();
+        if (!hasDetail) {
+          setTimeout(function () {
+            if (tiStep < TI_QUESTIONS.length - 1) {
+              tiStep++;
+              renderTiQuestion();
+            } else {
+              showTiResult();
+            }
+          }, 160);
+        }
+      });
+      tiOptionsEl.appendChild(btn);
+    });
+
+    if (q.detail && tiAnswers[q.key] === q.detail.when) {
+      const box = document.createElement('div');
+      box.className = 'ti-detail';
+      const ttl = document.createElement('p');
+      ttl.className = 'ti-detail-title';
+      ttl.textContent = '↳ ' + q.detail.title;
+      box.appendChild(ttl);
+      const wrap = document.createElement('div');
+      wrap.className = 'options';
+      q.detail.options.forEach(function (opt) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const cur = tiAnswers[q.detail.key] || 'ice';
+        b.className = 'opt-btn small' + (cur === opt.value ? ' selected' : '');
+        b.innerHTML = '<span class="opt-main">' + opt.label + '</span><span class="opt-desc">' + opt.desc + '</span>';
+        b.addEventListener('click', function () {
+          tiAnswers[q.detail.key] = opt.value;
+          tiSave();
+          renderTiQuestion();
+        });
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+      tiOptionsEl.appendChild(box);
+    }
+  }
+
+  function showTiResult() {
+    const a = tiAnswers;
+    if (!a.car || !a.newcar || !a.priority || !a.gap) return;
+    const j = tiJudge(a);
+    const copy = tiResultCopy(a, j);
+
+    document.getElementById('ti-r-tag').textContent = copy.tag;
+    document.getElementById('ti-r-title').textContent = copy.title;
+    document.getElementById('ti-r-sub').textContent = copy.sub;
+
+    const calcEl = document.getElementById('ti-r-calc');
+    calcEl.innerHTML = tiCalcRows(j).map(function (r) {
+      return '<div class="calc-row ' + r[2] + '"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+    }).join('');
+
+    const rList = document.getElementById('ti-r-reasons');
+    rList.innerHTML = '';
+    tiBuildReasons(a, j).forEach(function (txt) {
+      const li = document.createElement('li');
+      li.textContent = '✓ ' + txt;
+      rList.appendChild(li);
+    });
+
+    const cList = document.getElementById('ti-r-checklist');
+    cList.innerHTML = '';
+    TI_CHECKLIST.forEach(function (item) {
+      const li = document.createElement('li');
+      const st = document.createElement('strong');
+      st.textContent = item[0];
+      li.appendChild(st);
+      li.appendChild(document.createTextNode(item[1]));
+      cList.appendChild(li);
+    });
+
+    document.getElementById('ti-r-alt').innerHTML = '<strong>한 번 더 확인:</strong> ' + tiAltText(a, j);
+
+    const newLabel = TI_NEWCAR_LABEL[a.newcar] + (a.newcar === 'hyundai_ice' && a.powertrain === 'hev' ? ' · 하이브리드' : '');
+    const sumItems = [
+      ['보유차', TI_CAR_LABEL[a.car]],
+      ['새로 살 차', newLabel],
+      ['거래 우선순위', TI_PRIORITY_LABEL[a.priority]],
+      ['일반 매각 시세 차이', TI_GAP_LABEL[a.gap]]
+    ];
+    document.getElementById('ti-r-summary').innerHTML = sumItems.map(function (item) {
+      const div = document.createElement('div');
+      div.className = 'sum-item';
+      const sp = document.createElement('span');
+      sp.textContent = item[0];
+      div.appendChild(sp);
+      div.appendChild(document.createTextNode(item[1]));
+      return div.outerHTML;
+    }).join('');
+
+    tiQuizArea.classList.add('hidden');
+    tiResultArea.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  tiPrevBtn.addEventListener('click', function () {
+    if (tiStep > 0) {
+      tiStep--;
+      renderTiQuestion();
+    }
+  });
+
+  tiNextBtn.addEventListener('click', function () {
+    const q = TI_QUESTIONS[tiStep];
+    if (!tiAnswers[q.key]) return;
+    if (tiStep < TI_QUESTIONS.length - 1) {
+      tiStep++;
+      renderTiQuestion();
+    } else {
+      showTiResult();
+    }
+  });
+
+  document.getElementById('ti-restart-btn').addEventListener('click', function () {
+    tiStep = 0;
+    tiResultArea.classList.add('hidden');
+    tiQuizArea.classList.remove('hidden');
+    renderTiQuestion();
+    window.scrollTo(0, 0);
+  });
+
+  window.__tradeinTest = function (a) {
+    const ans = Object.assign({ powertrain: 'ice' }, a);
+    const j = tiJudge(ans);
+    const copy = tiResultCopy(ans, j);
+    return {
+      support: j.support, hassle: j.hassle, gap: j.gap, threshold: j.threshold, net: j.net,
+      verdict: j.verdict, tag: copy.tag, title: copy.title, sub: copy.sub,
+      reasons: tiBuildReasons(ans, j), alt: tiAltText(ans, j)
+    };
+  };
+
+  renderTiQuestion();
+})();
 </script>
 </body>
 </html>
