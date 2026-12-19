@@ -288,9 +288,10 @@
     text-align: center;
   }
   .contact-box h3 {
-    margin: 0 0 4px;
+    margin: 0 0 6px;
     font-size: 15px;
     font-weight: 700;
+    line-height: 1.4;
   }
   .contact-box p {
     margin: 0 0 12px;
@@ -299,10 +300,11 @@
   }
   .contact-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
   .contact-link {
-    flex: 1;
+    flex: 1 1 150px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -493,7 +495,9 @@
   #checklist-panel .cl-contact{margin-top:18px;padding:16px;border-radius:16px;background:linear-gradient(135deg, rgba(15,61,117,.08), rgba(14,165,160,.1));border:1px solid var(--cl-line);text-align:center}
   #checklist-panel .cl-contact h3{margin:0 0 4px;font-size:15px;font-weight:700}
   #checklist-panel .cl-contact p{margin:0 0 12px;font-size:13px;color:var(--cl-muted);line-height:1.6}
-  #checklist-panel .cl-contact-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;color:#ffffff;background:var(--accent);min-height:44px}
+  #checklist-panel .cl-contact-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  #checklist-panel .cl-contact-link{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;color:#ffffff;background:var(--accent);min-height:44px}
+  #checklist-panel .cl-contact-link.sub{background:var(--cl-surface);color:var(--cl-ink);border:1px solid var(--cl-line)}
   #checklist-panel .cl-bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cl-surface);border-top:1px solid var(--cl-line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   #checklist-panel .cl-bottombar .inner{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
   #checklist-panel .cl-bottombar .remain{font-size:14px;color:var(--cl-muted);flex:1;min-width:0}
@@ -566,10 +570,11 @@
         <button class="cta-switch" id="car-go-buy-btn" type="button">이 차, 나한테 맞는 구매방식도 바로 진단해 보기 →</button>
 
         <div class="contact-box">
-          <h3>부담 없는 출고 상담</h3>
-          <p>서울·인천·경기 출고 문의 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
+          <h3 id="car-cta-title">이 차 지금 미배정 즉시출고 재고·숨은 할인만 딱 확인해 보기</h3>
+          <p id="car-cta-desc">서울·인천·경기 출고<br>서울 광진구 중곡동 현대자동차 능동대리점 임재만 카마스터 · 사업용 번호 010-6344-4451</p>
           <div class="contact-actions">
-            <a class="contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
+            <a class="contact-link" id="car-cta-sms" href="sms:010-6344-4451">✉️ 문자로 재고·할인 확인</a>
+            <a class="contact-link sub" id="car-cta-tel" href="tel:010-6344-4451">📞 010-6344-4451 전화</a>
           </div>
         </div>
 
@@ -630,11 +635,11 @@
       <div class="summary-grid" id="r-summary"></div>
 
       <div class="contact-box">
-        <h3>내 조건에 맞는 실제 견적·조건재고 확인</h3>
-        <p>현대자동차 능동대리점 임재만 카마스터 · 010-6344-4451</p>
+        <h3 id="buy-cta-title">안 사도 괜찮아요 · 내 조건 기준 실제 월 납입금·견적만 비교해 보기</h3>
+        <p id="buy-cta-desc">서울·인천·경기 출고<br>서울 광진구 중곡동 현대자동차 능동대리점 임재만 카마스터 · 사업용 번호 010-6344-4451</p>
         <div class="contact-actions">
-          <a class="contact-link" href="tel:010-6344-4451">📞 바로 전화 · 문자</a>
-          <a class="contact-link sub" href="https://www.threads.com/@limjaeman999" target="_blank" rel="noopener">🧵 스레드 보기</a>
+          <a class="contact-link" id="buy-cta-sms" href="sms:010-6344-4451">✉️ 문자로 월납·견적 확인</a>
+          <a class="contact-link sub" id="buy-cta-tel" href="tel:010-6344-4451">📞 010-6344-4451 전화</a>
         </div>
       </div>
 
@@ -715,9 +720,12 @@
           <p>카드 한도와 이체 한도는 출고 당일에 올리려 하면 늦는 경우가 많아요. 하루 전에 미리 확인해 두면 출고 당일이 한결 마음 편해요.</p>
         </footer>
         <div class="cl-contact">
-          <h3>출고 전 궁금한 점, 편하게 물어보세요</h3>
+          <h3>출고 전 조건·재고·할인 겹치는지 무료 점검해 보기 (계약 강요 X)</h3>
           <p>서울·인천·경기 출고<br>서울 광진구 중곡동 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
-          <a class="cl-contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
+          <div class="cl-contact-actions">
+            <a class="cl-contact-link" id="cl-cta-sms" href="sms:010-6344-4451?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%21%20%EC%B6%9C%EA%B3%A0%20%EC%A0%84%20%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A5%BC%20%EB%B3%B4%EB%8B%A4%EA%B0%80%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%EC%9D%B4%20%EC%9E%88%EC%96%B4%EC%9A%94.%20%EC%B6%9C%EA%B3%A0%20%EC%A0%84%20%EC%A1%B0%EA%B1%B4%C2%B7%EC%9E%AC%EA%B3%A0%C2%B7%ED%95%A0%EC%9D%B8%EC%9D%B4%20%EA%B2%B9%EC%B9%98%EB%8A%94%EC%A7%80%20%EB%AC%B4%EB%A3%8C%20%EC%A0%90%EA%B2%80%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A0%A4%EC%9A%94.">✉️ 문자로 무료 점검</a>
+            <a class="cl-contact-link sub" href="tel:010-6344-4451">📞 010-6344-4451 전화</a>
+          </div>
         </div>
       </main>
     </div>
@@ -1185,6 +1193,17 @@
     const sumEl = document.getElementById('car-r-summary');
     sumEl.innerHTML = sumItems.map(item => '<div class="sum-item"><span>' + item[0] + '</span>' + item[1] + '</div>').join('');
 
+    const carCtaTitle = document.getElementById('car-cta-title');
+    if (carCtaTitle) carCtaTitle.textContent = m.name + ' · 지금 미배정 즉시출고 재고·숨은 할인만 딱 확인해 보기';
+    const carCtaDesc = document.getElementById('car-cta-desc');
+    if (carCtaDesc) carCtaDesc.innerHTML = m.name + ' ' + pw.name + ' 기준 · 서울·인천·경기 출고<br>서울 광진구 중곡동 현대자동차 능동대리점 임재만 카마스터 · 사업용 번호 010-6344-4451';
+    const carCtaSms = document.getElementById('car-cta-sms');
+    if (carCtaSms) {
+      carCtaSms.href = 'sms:010-6344-4451?body=' + encodeURIComponent(
+        '안녕하세요! 맞춤 차종 10초 추천에서 \'' + m.name + ' · ' + pw.name + '\' 추천을 받았어요. 지금 미배정 즉시출고 재고와 숨은 할인만 딱 확인해 보고 싶습니다.'
+      );
+    }
+
     carQuizArea.classList.add('hidden');
     carResultArea.classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -1610,6 +1629,19 @@ function showResult() {
 
   quizArea.classList.add('hidden');
   resultArea.classList.remove('hidden');
+
+  const buyCtaLabel = { install: '저금리 할부', cash: '현금 일시불', rent: '장기렌트', lease: '운용리스' };
+  const buyCtaTarget = { install: '실제 월 납입금·견적', cash: '할인·실구매가', rent: '실제 월 납입금', lease: '실제 월 납입금' };
+  const buyLabel = buyCtaLabel[top] || info.name;
+  const buyTarget = buyCtaTarget[top] || '월 납입금·견적';
+  const buyCtaTitle = document.getElementById('buy-cta-title');
+  if (buyCtaTitle) buyCtaTitle.textContent = '안 사도 괜찮아요 · ' + buyLabel + ' 기준 ' + buyTarget + '만 비교해 보기';
+  const buyCtaSms = document.getElementById('buy-cta-sms');
+  if (buyCtaSms) {
+    buyCtaSms.href = 'sms:010-6344-4451?body=' + encodeURIComponent(
+      '안녕하세요! 구매방식 10초 진단 1순위는 \'' + buyLabel + '\'였어요. 내 조건 기준 ' + buyTarget + '만 비교해 보고 싶습니다.'
+    );
+  }
 }
 
 prevBtn.addEventListener('click', () => {

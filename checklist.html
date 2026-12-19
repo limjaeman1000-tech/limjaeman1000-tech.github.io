@@ -128,13 +128,16 @@
     background:linear-gradient(135deg, rgba(15,61,117,.08), rgba(14,165,160,.1));
     border:1px solid var(--line);text-align:center;
   }
-  .contact-box h2{margin:0 0 6px;font-size:16px}
+  .contact-box h2{margin:0 0 6px;font-size:16px;line-height:1.4}
   .contact-box p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.65}
+  .contact-box .contact-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .contact-box .contact-link{
+    flex:1 1 150px;
     display:inline-flex;align-items:center;justify-content:center;
-    padding:12px 22px;border-radius:12px;font-size:14.5px;font-weight:700;
+    padding:12px 18px;border-radius:12px;font-size:14.5px;font-weight:700;
     text-decoration:none;color:var(--brand-ink);background:var(--brand);min-height:46px;
   }
+  .contact-box .contact-link.sub{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 
   .bottombar{
     position:fixed;left:0;right:0;bottom:0;z-index:20;
@@ -239,9 +242,12 @@
   </div>
 
   <div class="contact-box">
-    <h2>출고 전 궁금한 점, 편하게 물어보세요</h2>
+    <h2>출고 전 조건·재고·할인 겹치는지 무료 점검해 보기 (계약 강요 X)</h2>
     <p>서울·인천·경기 출고<br>서울 광진구 중곡동 · 현대자동차 능동대리점 임재만 카마스터<br>사업용 번호 010-6344-4451</p>
-    <a class="contact-link" href="tel:010-6344-4451">📞 010-6344-4451 전화·문자</a>
+    <div class="contact-actions">
+      <a class="contact-link" href="sms:010-6344-4451?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%21%20%EC%B6%9C%EA%B3%A0%20%EC%A0%84%20%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A5%BC%20%EB%B3%B4%EB%8B%A4%EA%B0%80%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%EC%9D%B4%20%EC%9E%88%EC%96%B4%EC%9A%94.%20%EC%B6%9C%EA%B3%A0%20%EC%A0%84%20%EC%A1%B0%EA%B1%B4%C2%B7%EC%9E%AC%EA%B3%A0%C2%B7%ED%95%A0%EC%9D%B8%EC%9D%B4%20%EA%B2%B9%EC%B9%98%EB%8A%94%EC%A7%80%20%EB%AC%B4%EB%A3%8C%20%EC%A0%90%EA%B2%80%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A0%A4%EC%9A%94.">✉️ 문자로 무료 점검</a>
+      <a class="contact-link sub" href="tel:010-6344-4451">📞 010-6344-4451 전화</a>
+    </div>
   </div>
 
   <nav class="quicknav bottom" aria-label="다른 진단 도구 바로가기">
