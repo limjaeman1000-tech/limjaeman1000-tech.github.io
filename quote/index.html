@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="저신용 장기렌트 간편 견적 — 현대·제네시스·기아·르노코리아 신차를 보험료·자동차세 포함 월 렌트료로 비교하고, 기간·보증금·주행거리·반납형/인수형 조건별 예상 월 렌트료를 확인하는 저신용 장기렌트 견적기.">
+<meta name="description" content="저신용 장기렌트 간편 견적 — 현대·제네시스·기아·르노코리아 신차를 보험료·자동차세 포함 월 렌트료로 비교하고, 무보증·출고 시 2개월분 초기 납입(1회차 선납 + 보증금 1개월분) 조건으로 기간·주행거리·반납형/인수형별 예상 월 렌트료를 확인하는 저신용 장기렌트 견적기.">
 <meta name="theme-color" content="#0b2447">
 <title>저신용 장기렌트 간편 견적 | 현대·제네시스·기아·르노코리아</title>
 <style>
@@ -302,7 +302,9 @@
   .hero-badges span.base { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
   .hero-badges a { text-decoration: none; }
   .hero-badges a span { display: inline-block; }
-  .card-deposit { font-size: 11.5px; font-weight: 700; color: var(--blue); }
+  .card-initial { align-self: flex-start; display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 7px; padding: 2px 7px; line-height: 1.45; }
+  .sum-cell.initial { border-color: var(--blue); }
+  .sum-cell.initial .v { color: var(--blue); }
   .seg button small.m-sub { font-size: 10.5px; }
 
   /* ---------- 모달 ---------- */
@@ -521,9 +523,10 @@
     <section class="hero">
       <span class="hero-kicker">저신용 장기렌트 간편 견적 · 현대 · 제네시스 · 기아 · 르노코리아</span>
       <h1>신용 걱정 없이, 조건만 고르면 예상 월 렌트료</h1>
-      <p>신용점수 조회 없이 자체심사 기준으로 상담합니다. 차종을 고르고 <b>기간 · 보증금 · 주행거리 · 반납/인수형</b>만 선택하면 <b>보험료·자동차세 포함</b> 예상 월 렌트료를 바로 확인할 수 있어요.</p>
+      <p>신용점수 조회 없이 자체심사 기준으로 상담합니다. 차종을 고르고 <b>기간 · 주행거리 · 반납/인수형</b>만 선택하면 <b>보험료·자동차세 포함</b> 예상 월 렌트료를 바로 확인할 수 있어요. 수백만 원 목돈 보증금 없이, 출고 시 1회차 선납 + 보증금(1개월분) 총 2개월분만 납입합니다.</p>
       <div class="hero-badges">
-        <span class="base">기본 60개월 · 연 2만km · 보증금 0% · 반납형 기준</span>
+        <span class="base">기본 60개월 · 연 2만km · 무보증 · 반납형 기준</span>
+        <span>출고 시 2개월분만 납입 (1회차 선납 + 보증금 1개월분)</span>
         <span>보험료 · 자동차세 포함 월 렌트료</span>
         <span>만기 시 반납형 / 인수형 선택</span>
         <span>1:1 자체심사 상담 연결</span>
@@ -533,7 +536,7 @@
 
     <div class="notice" role="note">
       <span class="ico" aria-hidden="true">ℹ️</span>
-      <span><strong>안내</strong> · 신용점수 조회 없이 자체심사 기준 상담 가능(본인 명의 휴대폰 · 운전면허증) · 보험료·자동차세 포함 월 렌트료 · 만기 시 반납형/인수형 선택 가능</span>
+      <span><strong>안내</strong> · 신용점수 조회 없이 자체심사 기준 상담 가능(본인 명의 휴대폰 · 운전면허증) · 보험료·자동차세 포함 월 렌트료 · 수백만 원 목돈 보증금 없이, 출고 시 1회차 선납 + 보증금(1개월분) 총 2개월분만 납입 · 만기 시 반납형/인수형 선택 가능</span>
     </div>
 
     <section class="filters" aria-label="차종 필터">
@@ -554,7 +557,7 @@
 
     <div class="result-bar">
       <strong id="result-count">25개 차종</strong>
-      <span class="result-basis">카드의 월 렌트료는 <b>기본 60개월 · 연 2만km · 보증금 0% · 반납형</b> 기준 (르노코리아는 단독 특가 <b>48개월</b> 기준) · 보험료·자동차세 포함 예상치입니다.</span>
+      <span class="result-basis">카드의 월 렌트료는 <b>기본 60개월 · 연 2만km · 무보증 · 반납형</b> 기준 (르노코리아는 단독 특가 <b>48개월</b> 기준) · 보험료·자동차세 포함 예상치입니다.</span>
       <button type="button" class="reset-btn" id="reset-filters">필터 초기화</button>
     </div>
 
@@ -578,7 +581,7 @@
           <a href="./renault.html">르노 단독 특가</a>
         </div>
       </div>
-      <p class="lowcredit-line">만 21세 이상 · 면허 취득 1년 이상 기준 · 보증금/조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</p>
+      <p class="lowcredit-line">만 21세 이상 · 면허 취득 1년 이상 기준 · 무보증(출고 시 1회차 선납 + 보증금 1개월분, 총 2개월분만 납입) · 조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</p>
       <p style="margin:10px 0 0; font-size:11.5px;">차량가는 제조사 공식 가격표(르노코리아는 아마존카 등록 차량가)의 대표 시작 트림 기준이며, 옵션·색상·세율·지역에 따라 달라질 수 있습니다. 월 렌트료에는 보험료·자동차세가 포함된 예상치입니다.</p>
     </footer>
   </div>
@@ -609,11 +612,6 @@
           <div class="seg cols-4" id="m-terms" role="group" aria-label="기간 선택"></div>
         </section>
 
-        <section class="opt-group" id="m-up-sec">
-          <h3>보증금 <span class="sub">만기 시 전액 반환 · 높을수록 월 렌트료 인하</span></h3>
-          <div class="seg cols-4" id="m-ups" role="group" aria-label="보증금 비율 선택"></div>
-        </section>
-
         <section class="opt-group" id="m-mileage-sec">
           <h3>연간 주행거리</h3>
           <div class="seg cols-3" id="m-mileages" role="group" aria-label="연간 주행거리 선택"></div>
@@ -625,7 +623,7 @@
             <li>차량가는 2026년 12월 각 제조사 공식 가격표의 대표 시작 트림 기준(르노코리아는 아마존카 등록 차량가 기준)이며, 옵션·색상·세율에 따라 달라질 수 있습니다.</li>
             <li>월 렌트료는 보험료·자동차세·취득세(차량가의 7% 가정)가 포함된 예상치입니다. 전기차·하이브리드·경차 등 세제혜택은 반영하지 않았습니다.</li>
             <li>표준 금리 연 8.0% 가정에 기간별 잔가율(36개월 55% · 48개월 46% · 60개월 38% · 72개월 32%, 연 2만km 기준 · 1만km +6%p · 3만km -6%p)을 적용한 단순 시뮬레이션입니다.</li>
-            <li>보험료는 월 6만 원 + 차량가의 0.18%로 가정해 월 렌트료에 포함했습니다. 보증금은 만기 시 전액 반환되며, 연 11% 수준의 대여료 할인 효과를 반영했습니다.</li>
+            <li>보험료는 월 6만 원 + 차량가의 0.18%로 가정해 월 렌트료에 포함했습니다. 무보증 조건이며, 출고 시 1회차 선납 + 보증금(1개월분) 총 2개월분만 납입합니다(초기 비용 = 월 대여료 × 2).</li>
             <li>저신용 자체심사·채권 리스크 마진을 반영해 아마존카·롯데렌터카 공시 수준보다 다소 높게 산정했습니다. 르노코리아는 아마존카 표준 장기렌트 기준 요율 참고(아마존카 실제 공시 대여료에 자체심사 마진 반영).</li>
             <li>인수형은 만기 인수 약정 조건으로 월 렌트료가 약 10% 낮게 계산됩니다(만기 인수 대금·조건은 상담 시 안내).</li>
             <li>탁송료·등록비·번호판·썬팅 등 부대비용과 개별 금융 조건·세제혜택은 반영하지 않았습니다. 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.</li>
@@ -633,7 +631,7 @@
         </details>
 
         <p class="modal-disclaimer js-disclaimer">공식 차량가 및 아마존카·롯데렌터카 공시 기준을 참고한 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.</p>
-        <p class="lowcredit-line">만 21세 이상 · 면허 취득 1년 이상 기준 · 보증금/조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</p>
+        <p class="lowcredit-line">만 21세 이상 · 면허 취득 1년 이상 기준 · 무보증(출고 시 1회차 선납 + 보증금 1개월분, 총 2개월분만 납입) · 조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</p>
       </div>
 
       <aside class="modal-summary" aria-label="예상 견적 요약">
@@ -649,8 +647,8 @@
         </div>
 
         <div class="sum-grid">
-          <div class="sum-cell">
-            <div class="k">보증금 <span style="font-weight:600">(초기 비용)</span></div>
+          <div class="sum-cell initial">
+            <div class="k">초기 비용 <span style="font-weight:600">(출고 시 2개월분)</span></div>
             <div class="v" id="m-initial">—</div>
             <div class="s" id="m-initial-sub">—</div>
           </div>
@@ -710,11 +708,10 @@
     mileageAdj: { 10000: 0.06, 20000: 0, 30000: -0.06 },
     insBase: 6,        /* 만원 */
     insPct: 0.0018,    /* 차량가의 0.18% */
-    depositRate: 0.11, /* 보증금 연 11% 수준의 대여료 할인 효과 */
     buyFactor: 0.90    /* 인수형(만기 인수 약정) 월 렌트료 약 10% 인하 */
   };
 
-  var BASE_TERM = 60, BASE_UP = 0, BASE_MILEAGE = 20000, BASE_MATURITY = 'return';
+  var BASE_TERM = 60, BASE_MILEAGE = 20000, BASE_MATURITY = 'return';
   var RENAULT_TERMS = [36, 48];
 
   var BRANDS = {
@@ -906,9 +903,10 @@
   function termsFor(m) { return isRenault(m) ? RENAULT_TERMS.slice() : [36, 48, 60, 72]; }
 
   /* 장기렌트 예상 월 렌트료 (보험료·자동차세 포함)
-     - 일반 차종: 공식 차량가 × 잔가율 × 표준금리 + 보험료 가정, 보증금 할인 반영
-     - 르노코리아: 아마존카 실제 공시 대여료(보증금 0%) × 저신용 자체심사 마진(1.20) + 보증금 할인 반영 */
-  function calcRent(pw, term, upPct, mileage, maturity) {
+     - 일반 차종: 공식 차량가 × 잔가율 × 표준금리 + 보험료 가정
+     - 르노코리아: 아마존카 실제 공시 대여료(무보증) × 저신용 자체심사 마진(1.20)
+     - 무보증 조건: 초기 비용 = 출고 시 1회차 선납 + 보증금(1개월분) = 월 대여료 × 2 */
+  function calcRent(pw, term, mileage, maturity) {
     var price = pw.price;
     var rr = Math.max(0.24, Math.min(0.70, FIN.residual[term] + FIN.mileageAdj[mileage]));
     var monthly;
@@ -917,13 +915,12 @@
     } else {
       monthly = pmt(price * (1 + FIN.taxRate) - price * rr, FIN.rentRate, term) + FIN.insBase + price * FIN.insPct;
     }
-    var deposit = price * (upPct / 100);
-    monthly -= deposit * FIN.depositRate / 12;
     if (maturity === 'buy') monthly *= FIN.buyFactor;
     monthly = roundHundredMan(Math.max(monthly, 0));
     return {
-      term: term, upPct: upPct, mileage: mileage, maturity: maturity,
-      monthly: monthly, deposit: deposit, total: roundHundredMan(monthly * term), residualRate: rr
+      term: term, mileage: mileage, maturity: maturity,
+      monthly: monthly, initial: roundHundredMan(monthly * 2),
+      total: roundHundredMan(monthly * term), residualRate: rr
     };
   }
 
@@ -1043,12 +1040,11 @@
       var pw = repPw(m, state);
       var rn = isRenault(m);
       var term = rn ? 48 : BASE_TERM;
-      var q = calcRent(pw, term, BASE_UP, BASE_MILEAGE, BASE_MATURITY);
-      var q30 = calcRent(pw, term, 30, BASE_MILEAGE, BASE_MATURITY);
+      var q = calcRent(pw, term, BASE_MILEAGE, BASE_MATURITY);
       var tags = m.pws.map(function (p) { return '<span class="tag ' + p.type + '">' + FUELS[p.type].label + '</span>'; }).join('');
       var baseSub = rn
-        ? '르노 단독 특가 48개월 · 연 2만km · 보증금 0% · 반납형 전용'
-        : '기본 60개월 · 연 2만km · 보증금 0% · 반납형';
+        ? '르노 단독 특가 48개월 · 연 2만km · 무보증 · 반납형 전용'
+        : '기본 60개월 · 연 2만km · 무보증 · 반납형';
       return '<button type="button" class="car-card" data-id="' + m.id + '" aria-label="' + esc(m.name) + ' 조건별 견적 계산하기">' +
         '<span class="thumb b-' + m.brand + '">' +
           '<span class="brand-badge">' + BRANDS[m.brand].label + '</span>' +
@@ -1061,7 +1057,7 @@
           '<span class="card-monthly">' +
             '<span class="m-val">월 ' + fmtMan(q.monthly) + '~</span>' +
             '<span class="m-sub">' + baseSub + '</span>' +
-            '<span class="card-deposit">보증금 30% 선택 시 월 ' + fmtMan(q30.monthly) + '</span>' +
+            '<span class="card-initial">초기 비용 ' + fmtMan(q.initial) + ' (2개월분)</span>' +
           '</span>' +
           '<span class="card-price"><span class="pw-name">차량가 · ' + esc(pw.name) + '</span><strong>' + fmtMan(pw.price) + '~</strong></span>' +
           '<span class="car-more">내 조건으로 계산하기 →</span>' +
@@ -1073,7 +1069,7 @@
   /* ============================================================
      상세 견적 모달
      ============================================================ */
-  var modal = { open: false, modelId: null, pwIndex: 0, term: 60, upPct: 0, mileage: 20000, maturity: 'return' };
+  var modal = { open: false, modelId: null, pwIndex: 0, term: 60, mileage: 20000, maturity: 'return' };
   var lastFocused = null;
 
   function currentModel() {
@@ -1092,7 +1088,6 @@
     modal.pwIndex = Math.max(0, m.pws.indexOf(rp));
     modal.maturity = 'return';
     modal.term = isRenault(m) ? 48 : 60;
-    modal.upPct = 0;
     modal.mileage = 20000;
 
     $('m-kicker').innerHTML = '<span>' + BRANDS[m.brand].label + '</span><span>' + esc(m.bodyLabel) + '</span>' +
@@ -1114,7 +1109,6 @@
 
     buildMaturitySeg(m);
     buildTermSeg(m);
-    buildUpSeg(m);
     buildMileageSeg();
 
     updateModal();
@@ -1161,20 +1155,6 @@
     $('m-term-sub').textContent = isRenault(m) ? '르노 단독 특가 · 36·48개월' : '';
   }
 
-  function buildUpSeg(m) {
-    var wrap = $('m-ups');
-    wrap.innerHTML = '';
-    [0, 10, 20, 30].forEach(function (p) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('data-value', String(p));
-      b.innerHTML = esc(p + '%') + '<small class="m-sub">' + (p === 0 ? '없음' : fmtMan(m.pws[modal.pwIndex].price * p / 100)) + '</small>';
-      b.addEventListener('click', function () { modal.upPct = p; updateModal(); });
-      wrap.appendChild(b);
-    });
-    wrap._getActive = function () { return modal.upPct; };
-  }
-
   function buildMileageSeg() {
     var wrap = $('m-mileages');
     wrap.innerHTML = '';
@@ -1211,24 +1191,16 @@
     if (!m) return;
     var pw = m.pws[modal.pwIndex];
     var rn = isRenault(m);
-    var q = calcRent(pw, modal.term, modal.upPct, modal.mileage, modal.maturity);
-    var qRet = calcRent(pw, modal.term, modal.upPct, modal.mileage, 'return');
-    var qBuy = calcRent(pw, modal.term, modal.upPct, modal.mileage, 'buy');
+    var q = calcRent(pw, modal.term, modal.mileage, modal.maturity);
+    var qRet = calcRent(pw, modal.term, modal.mileage, 'return');
+    var qBuy = calcRent(pw, modal.term, modal.mileage, 'buy');
 
     /* 트림/연료 칩 상태 */
     var pwBtns = $('m-pw').querySelectorAll('.pw-chip');
     for (var i = 0; i < pwBtns.length; i++) pwBtns[i].setAttribute('aria-pressed', i === modal.pwIndex ? 'true' : 'false');
 
     /* 칩 상태 */
-    syncSeg('m-maturity'); syncSeg('m-terms'); syncSeg('m-ups'); syncSeg('m-mileages');
-
-    /* 보증금 옵션 금액 갱신 (트림 변경 대비) */
-    var upBtns = $('m-ups').querySelectorAll('button');
-    for (var u = 0; u < upBtns.length; u++) {
-      var pct = Number(upBtns[u].getAttribute('data-value'));
-      var sub = upBtns[u].querySelector('small');
-      if (sub) sub.textContent = pct === 0 ? '없음' : fmtMan(pw.price * pct / 100);
-    }
+    syncSeg('m-maturity'); syncSeg('m-terms'); syncSeg('m-mileages');
 
     /* 만기 선택 버튼에 예상 월 렌트료 표시 (차이 바로 보이게) */
     var mmBtns = $('m-maturity').querySelectorAll('button');
@@ -1245,26 +1217,27 @@
     $('m-monthly-label').textContent = '예상 월 렌트료';
     $('m-monthly').textContent = '월 ' + fmtMan(q.monthly);
     var matLabel = rn ? '반납형 전용' : (modal.maturity === 'buy' ? '인수형' : '반납형');
-    $('m-cond').textContent = pw.name + ' · 장기렌트 ' + modal.term + '개월 · 보증금 ' + modal.upPct + '% · 연 ' + (modal.mileage / 10000) + '만km · ' + matLabel;
+    $('m-cond').textContent = pw.name + ' · 장기렌트 ' + modal.term + '개월 · 무보증 · 연 ' + (modal.mileage / 10000) + '만km · ' + matLabel;
 
-    /* 보증금(초기 비용) */
-    $('m-initial').textContent = q.upPct === 0 ? '0원' : fmtMan(q.deposit);
-    $('m-initial-sub').textContent = q.upPct === 0 ? '보증금 없음 (0%)' : '차량가의 ' + q.upPct + '% · 만기 전액 반환';
+    /* 초기 비용: 무보증 · 출고 시 1회차 선납 + 보증금 1개월분 = 월 대여료 × 2 */
+    $('m-initial').textContent = fmtMan(q.initial);
+    $('m-initial-sub').textContent = '1회차 선납 + 보증금 1개월분 (월 ' + fmtMan(q.monthly) + ' × 2)';
 
     /* 기간 총 대여료 */
     $('m-total').textContent = fmtMan(q.total);
-    $('m-total-sub').textContent = '월 ' + fmtMan(q.monthly) + ' × ' + modal.term + '개월 (보증금 제외)';
+    $('m-total-sub').textContent = '월 ' + fmtMan(q.monthly) + ' × ' + modal.term + '개월 (초기 2개월분 별도)';
 
     /* 안내 */
     var note;
+    var twoMonths = '수백만 원 목돈 보증금 없이, 출고 시 1회차 선납 + 보증금(1개월분) 총 2개월분만 납입합니다.';
     if (modal.maturity === 'buy') {
-      note = '보험료·자동차세 포함 예상 월 렌트료 · 인수형은 만기 인수 약정 조건으로 약 10% 낮게 계산되며, 만기 인수 대금·조건은 상담 시 안내합니다.';
+      note = '보험료·자동차세 포함 예상 월 렌트료 · ' + twoMonths + ' 인수형은 만기 인수 약정 조건으로 약 10% 낮게 계산되며, 만기 인수 대금·조건은 상담 시 안내합니다.';
     } else {
-      note = '보험료·자동차세 포함 예상 월 렌트료 · 보증금은 만기 시 전액 반환됩니다.' +
+      note = '보험료·자동차세 포함 예상 월 렌트료 · ' + twoMonths +
         (rn ? ' 르노코리아는 아마존카 표준 장기렌트 기준 요율을 참고했습니다.' : '');
     }
     $('m-note').textContent = note;
-    $('m-live').textContent = '예상 월 렌트료 월 ' + fmtMan(q.monthly) + ', 기간 총 대여료 ' + fmtMan(q.total);
+    $('m-live').textContent = '예상 월 렌트료 월 ' + fmtMan(q.monthly) + ', 초기 비용 ' + fmtMan(q.initial) + ', 기간 총 대여료 ' + fmtMan(q.total);
 
     /* 문자 링크 */
     var smsBody = buildSmsBody(m, pw, q);
@@ -1278,11 +1251,12 @@
     lines.push('차종: ' + BRANDS[m.brand].label + ' ' + m.name + ' / ' + pw.name);
     lines.push('상품: 장기렌트 · ' + (q.maturity === 'buy' ? '인수형' : (isRenault(m) ? '반납형 전용' : '반납형')));
     lines.push('기간: ' + q.term + '개월');
-    lines.push('보증금: ' + q.upPct + '% (' + (q.upPct === 0 ? '0원' : fmtMan(q.deposit)) + ')');
+    lines.push('보증금: 무보증');
+    lines.push('초기 비용: ' + fmtMan(q.initial) + ' (1회차 선납 + 보증금 1개월분 · 월 대여료 × 2)');
     lines.push('연간 주행거리: ' + (q.mileage / 10000) + '만km');
     lines.push('차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
     lines.push('예상 월 렌트료: ' + fmtMan(q.monthly) + ' (보험료·자동차세 포함)');
-    lines.push('기간 총 대여료: ' + fmtMan(q.total));
+    lines.push('기간 총 대여료: ' + fmtMan(q.total) + ' (초기 2개월분 별도)');
     lines.push('※ 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.');
     return lines.join('\n');
   }
