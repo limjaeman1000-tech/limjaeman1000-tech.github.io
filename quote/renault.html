@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="RENAULT 단독 특가 — 르노코리아 필랑트 & 그랑 콜레오스 저신용 장기렌트. 36·48개월 반납형 전용, 보험료·자동차세 포함 예상 월 렌트료를 바로 확인하세요.">
+<meta name="theme-color" content="#0b2447">
+<title>RENAULT 단독 특가 · 필랑트 & 그랑 콜레오스 저신용 장기렌트 | 저신용 장기렌트 간편 견적</title>
+<style>
+  :root {
+    --bg: #f2f5fa;
+    --surface: #ffffff;
+    --surface-2: #f6f8fc;
+    --text: #111827;
+    --muted: #5a6578;
+    --line: #dfe6f0;
+    --navy: #0b2447;
+    --navy-2: #16406f;
+    --blue: #1d4ed8;
+    --blue-soft: #e7eefc;
+    --teal: #0e9f9a;
+    --teal-soft: #e4f6f5;
+    --monthly: #0b6b66;
+    --gold: #f5b301;
+    --gold-soft: #fff4d1;
+    --warn-bg: #fff8e6;
+    --warn-border: #f1d48a;
+    --warn-text: #7a5200;
+    --shadow: 0 10px 30px rgba(15, 30, 60, 0.08);
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1120;
+      --surface: #121b2d;
+      --surface-2: #19243a;
+      --text: #eef3fb;
+      --muted: #9ba9c1;
+      --line: #26334c;
+      --navy: #1a3760;
+      --navy-2: #23508a;
+      --blue: #6aa7ff;
+      --blue-soft: rgba(106, 167, 255, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --monthly: #5eead4;
+      --gold: #f5b301;
+      --gold-soft: rgba(245, 179, 1, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) { .topbar { background: rgba(12, 19, 34, 0.9); } }
+  .topbar-in {
+    max-width: 1180px; margin: 0 auto; padding: 0 20px;
+    height: 60px; display: flex; align-items: center; gap: 10px;
+  }
+  .logo { display: flex; align-items: center; gap: 9px; min-width: 0; text-decoration: none; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 11px; flex: none;
+    background: linear-gradient(135deg, #0b2447 0%, #175a7c 100%);
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.25);
+  }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .logo-text { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge {
+    flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.2px;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--gold-soft); color: #7a5200;
+  }
+  @media (prefers-color-scheme: dark) { .badge { color: var(--gold); } }
+  .top-nav { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+  .nav-link {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 11px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted);
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-link:hover { background: var(--surface-2); color: var(--text); }
+  .phone-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    background: var(--navy); color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.22);
+  }
+  .phone-btn:hover { background: var(--navy-2); }
+  .phone-short { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .phone-btn { background: #2f6bb8; }
+    .phone-btn:hover { background: #3c7fce; }
+  }
+
+  /* ---------- 레이아웃 ---------- */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 프로모션 히어로 ---------- */
+  .promo-hero {
+    position: relative; overflow: hidden;
+    margin: 18px 0 12px; padding: 28px 28px 26px;
+    border-radius: 24px; color: #fff;
+    background:
+      radial-gradient(620px 260px at 94% -30%, rgba(245, 179, 1, 0.5), transparent 65%),
+      radial-gradient(520px 240px at 4% 120%, rgba(45, 212, 191, 0.4), transparent 70%),
+      linear-gradient(135deg, #060f22 0%, #0c2b57 52%, #0b3f66 100%);
+    box-shadow: var(--shadow);
+  }
+  .promo-hero::after {
+    content: 'RENAULT'; position: absolute; right: -10px; bottom: -30px;
+    font-size: clamp(70px, 13vw, 150px); font-weight: 900; letter-spacing: 6px;
+    color: rgba(255, 255, 255, 0.06); pointer-events: none; line-height: 1;
+  }
+  .promo-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 900; letter-spacing: 0.6px;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    background: var(--gold); color: #2a1c00;
+  }
+  .promo-hero h1 {
+    margin: 0 0 8px; font-size: clamp(23px, 3.6vw, 36px); font-weight: 900;
+    letter-spacing: -1px; line-height: 1.22; position: relative; z-index: 1;
+  }
+  .promo-hero h1 em { font-style: normal; color: #ffd75e; }
+  .promo-hero p {
+    margin: 0; max-width: 700px; font-size: 14.5px; line-height: 1.62;
+    color: rgba(255, 255, 255, 0.9); position: relative; z-index: 1;
+  }
+  .promo-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; position: relative; z-index: 1; }
+  .promo-badges span {
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.96);
+  }
+  .promo-badges span.base { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+
+  /* ---------- 안내 ---------- */
+  .notice {
+    display: flex; gap: 9px; align-items: flex-start;
+    padding: 12px 14px; margin-bottom: 14px; border-radius: 14px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    font-size: 12.5px; line-height: 1.6;
+  }
+  .notice .ico { flex: none; font-size: 14px; line-height: 1.3; }
+  .notice strong { font-weight: 800; }
+
+  /* ---------- 비교 카드 ---------- */
+  .rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .rcard {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .rcard-top {
+    position: relative; padding: 20px 20px 16px; color: #fff;
+    background:
+      radial-gradient(320px 140px at 100% -20%, rgba(245, 179, 1, 0.45), transparent 70%),
+      linear-gradient(135deg, #101a30 0%, #1d3968 60%, #0d4f66 100%);
+  }
+  .rcard-top.koleos {
+    background:
+      radial-gradient(320px 140px at 100% -20%, rgba(45, 212, 191, 0.45), transparent 70%),
+      linear-gradient(135deg, #101a30 0%, #1c3f66 60%, #164a80 100%);
+  }
+  .rkicker { font-size: 11.5px; font-weight: 800; color: rgba(255, 255, 255, 0.75); letter-spacing: 0.2px; }
+  .rcard-top h2 { margin: 3px 0 2px; font-size: 25px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; }
+  .rsub { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+  .rprice { position: absolute; right: 20px; top: 20px; text-align: right; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+  .rprice small { display: block; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.7); letter-spacing: 0; }
+  .rtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .rtags span {
+    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+  }
+  .rtags span.gold { background: var(--gold); border-color: var(--gold); color: #2a1c00; }
+
+  .rcard-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 13px; }
+
+  .pw-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pw-tabs button {
+    flex: 1 1 150px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    padding: 9px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.3; text-align: center;
+  }
+  .pw-tabs button small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .pw-tabs button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .pw-tabs button[aria-pressed="true"] small { color: var(--blue); }
+
+  .rgroup { display: flex; flex-direction: column; gap: 6px; }
+  .rgroup h3 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .rgroup h3 .sub { font-size: 11px; font-weight: 600; margin-left: 5px; }
+  .seg { display: grid; gap: 6px; }
+  .seg.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .seg.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg.cols-1 { grid-template-columns: 1fr; }
+  .seg button {
+    border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    padding: 9px 4px; font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    text-align: center; transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .seg button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .seg button:hover { border-color: var(--blue); }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .seg button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .seg button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.8); }
+  @media (prefers-color-scheme: dark) {
+    .seg button[aria-pressed="true"] { background: #3d7bd0; border-color: #3d7bd0; color: #071120; }
+    .seg button[aria-pressed="true"] small { color: rgba(7, 17, 32, 0.75); }
+  }
+  .seg button.locked { cursor: default; }
+  .seg button.locked small { color: inherit; }
+
+  .rresult {
+    background: linear-gradient(135deg, #0b2447 0%, #144271 65%, #0d5668 100%);
+    color: #fff; border-radius: 18px; padding: 14px 16px 15px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .rresult .lab { font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.78); }
+  .rresult .val { font-size: clamp(28px, 3.6vw, 36px); font-weight: 900; letter-spacing: -1px; line-height: 1.2; color: #7ff3e6; }
+  .rresult .cond { font-size: 11.5px; color: rgba(255, 255, 255, 0.82); line-height: 1.5; }
+  .rmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .rmeta div {
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px; padding: 8px 10px;
+  }
+  .rmeta .k { font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.72); }
+  .rmeta .v { font-size: 14.5px; font-weight: 800; margin-top: 1px; }
+  .rmeta .s { font-size: 10px; color: rgba(255, 255, 255, 0.65); margin-top: 1px; }
+
+  .rcta { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    text-decoration: none; border-radius: 14px; padding: 13px 10px;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; border: 1px solid transparent; line-height: 1.3;
+  }
+  .btn.primary { background: linear-gradient(135deg, #0b2447 0%, #14507a 100%); color: #fff; box-shadow: 0 8px 20px rgba(11, 36, 71, 0.25); }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
+  @media (prefers-color-scheme: dark) { .btn.primary { background: linear-gradient(135deg, #2c63a8 0%, #1a4672 100%); } }
+
+  .sms-preview {
+    font-size: 11.5px; color: var(--muted); background: var(--surface-2);
+    border: 1px dashed var(--line); border-radius: 12px; padding: 9px 11px;
+  }
+  .sms-preview summary { cursor: pointer; font-weight: 800; color: var(--text); }
+  .sms-preview pre { margin: 7px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ---------- 한눈에 비교 ---------- */
+  .compare {
+    margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 16px 18px 18px; box-shadow: var(--shadow);
+  }
+  .compare h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; }
+  .compare p.csub { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ctable th, .ctable td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+  .ctable th:first-child, .ctable td:first-child { text-align: left; font-weight: 800; }
+  .ctable thead th { font-size: 11.5px; color: var(--muted); font-weight: 800; white-space: nowrap; }
+  .ctable td.big { font-weight: 800; color: var(--monthly); white-space: nowrap; }
+  .ctable tr:last-child td { border-bottom: 0; }
+  .ctable small { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; }
+  .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ---------- 상세 기준 ---------- */
+  .basis {
+    margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    background: var(--surface); font-size: 12px; color: var(--muted);
+  }
+  .basis summary { cursor: pointer; font-weight: 800; color: var(--text); }
+  .basis ul { margin: 8px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
+
+  /* ---------- 하단 상담 ---------- */
+  .contact {
+    margin-top: 16px; border-radius: 20px; padding: 18px 20px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; justify-content: space-between;
+  }
+  .contact h3 { margin: 0 0 3px; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+  .contact p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .contact-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact-btns .btn { min-width: 150px; }
+
+  .site-footer { margin: 26px 0 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+  .footer-disclaimer {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; line-height: 1.65; margin-bottom: 14px;
+  }
+  .footer-disclaimer strong { color: var(--text); }
+  .lowcredit-line {
+    margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
+    background: var(--teal-soft); color: var(--monthly); border: 1px solid rgba(14, 159, 154, 0.28);
+    font-size: 12px; font-weight: 700; line-height: 1.55;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; }
+  .footer-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-links a:hover { color: var(--blue); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: #111827; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s; z-index: 200; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    .rgrid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .nav-link { display: none; }
+    .topbar-in { height: 56px; padding: 0 14px; gap: 8px; }
+    .logo-text { font-size: 14px; }
+    .phone-btn { padding: 0 11px; font-size: 12.5px; }
+    .phone-num { display: none; }
+    .phone-short { display: inline; }
+    .wrap { padding: 0 14px; }
+    .promo-hero { margin-top: 12px; padding: 20px 16px 18px; border-radius: 20px; }
+    .promo-hero p { font-size: 13.5px; }
+    .promo-badges span { font-size: 11.5px; padding: 4px 9px; }
+    .notice { font-size: 12px; padding: 10px 12px; }
+    .rcard-top { padding: 16px 16px 14px; }
+    .rcard-top h2 { font-size: 22px; }
+    .rprice { right: 16px; top: 16px; font-size: 18px; }
+    .rcard-body { padding: 14px 14px 16px; }
+    .contact { padding: 16px; }
+    .contact-btns { width: 100%; }
+    .contact-btns .btn { flex: 1 1 140px; min-width: 0; }
+  }
+  @media (max-width: 380px) {
+    .rmeta { grid-template-columns: 1fr 1fr; }
+    .rcta { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top" aria-label="맨 위로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15l1.6-4.4A2 2 0 0 1 7.5 9h9a2 2 0 0 1 1.9 1.6L20 15"/>
+          <path d="M4 15h16v3H4z"/>
+          <circle cx="7.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+          <circle cx="16.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="logo-text">르노코리아 단독 특가 · 저신용 장기렌트</span>
+      <span class="badge">36·48개월</span>
+    </a>
+    <nav class="top-nav" aria-label="바로가기">
+      <a class="nav-link" href="./index.html">전체 차종 견적 →</a>
+      <a class="phone-btn" href="tel:01063444451">
+        <span aria-hidden="true">☎</span>
+        <span class="phone-short">전화</span>
+        <span class="phone-num">010-6344-4451</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="promo-hero">
+      <span class="promo-kicker">RENAULT 단독 특가</span>
+      <h1>필랑트 &amp; 그랑 콜레오스 <em>저신용 장기렌트</em></h1>
+      <p>신용점수 조회 없이 자체심사로 상담합니다. <b>36·48개월 반납형 전용</b> 단독 특가 상품으로, 보험료·자동차세 포함 예상 월 렌트료를 조건만 고르고 바로 확인하세요.</p>
+      <div class="promo-badges">
+        <span class="base">기본 48개월 · 연 2만km · 보증금 0% · 반납형 기준</span>
+        <span>보험료 · 자동차세 포함</span>
+        <span>만기 반납형 전용 (36·48개월)</span>
+        <span>신용점수 조회 없이 자체심사</span>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="ico" aria-hidden="true">ℹ️</span>
+      <span><strong>안내</strong> · 만 21세 이상 · 면허 취득 1년 이상 기준 · 보증금/조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</span>
+    </div>
+
+    <section class="rgrid" aria-label="르노코리아 단독 특가 차종 비교">
+      <!-- 필랑트 카드 -->
+      <article class="rcard" data-car="filante">
+        <div class="rcard-top">
+          <div class="rkicker">르노코리아 · 준대형 크로스오버</div>
+          <h2>르노 필랑트</h2>
+          <div class="rsub" data-pwlabel>하이브리드 E-Tech 1.5 터보 · 아이코닉</div>
+          <div class="rprice"><span data-price>4,864만</span><small>아마존카 등록 차량가</small></div>
+          <div class="rtags">
+            <span class="gold">단독 특가</span>
+            <span>보험료·자동차세 포함</span>
+            <span>반납형 전용</span>
+          </div>
+        </div>
+        <div class="rcard-body">
+          <div class="rresult">
+            <div class="lab">예상 월 렌트료</div>
+            <div class="val" data-monthly>—</div>
+            <div class="cond" data-cond>—</div>
+            <div class="rmeta">
+              <div>
+                <div class="k">보증금 (초기 비용 · 만기 반환)</div>
+                <div class="v" data-deposit>—</div>
+                <div class="s" data-deposit-sub>—</div>
+              </div>
+              <div>
+                <div class="k">기간 총 대여료</div>
+                <div class="v" data-total>—</div>
+                <div class="s" data-total-sub>—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rgroup">
+            <h3>기간 <span class="sub">단독 특가 · 36·48개월만 가능</span></h3>
+            <div class="seg cols-2" data-terms role="group" aria-label="기간 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>보증금 <span class="sub">만기 시 전액 반환 · 높을수록 월 렌트료 인하</span></h3>
+            <div class="seg cols-4" data-ups role="group" aria-label="보증금 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>연간 주행거리</h3>
+            <div class="seg cols-3" data-mileages role="group" aria-label="연간 주행거리 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>만기 선택</h3>
+            <div class="seg cols-1" data-maturity role="group" aria-label="만기 선택">
+              <button type="button" class="locked" aria-pressed="true">반납형 전용 (36·48개월)</button>
+            </div>
+          </div>
+
+          <div class="rcta">
+            <a class="btn primary" data-sms href="#">이 조건으로 문자 상담</a>
+            <a class="btn ghost" href="tel:01063444451">전화 상담</a>
+          </div>
+          <details class="sms-preview">
+            <summary>문자에 자동 입력될 내용 보기</summary>
+            <pre data-smsbody></pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 그랑 콜레오스 카드 -->
+      <article class="rcard" data-car="koleos">
+        <div class="rcard-top koleos">
+          <div class="rkicker">르노코리아 · 중형 SUV</div>
+          <h2>르노 그랑 콜레오스</h2>
+          <div class="rsub" data-pwlabel>가솔린 2.0 터보 · 아이코닉</div>
+          <div class="rprice"><span data-price>3,891만</span><small>아마존카 등록 차량가</small></div>
+          <div class="rtags">
+            <span class="gold">단독 특가</span>
+            <span>보험료·자동차세 포함</span>
+            <span>반납형 전용</span>
+          </div>
+        </div>
+        <div class="rcard-body">
+          <div class="pw-tabs" data-pws role="group" aria-label="연료 선택"></div>
+
+          <div class="rresult">
+            <div class="lab">예상 월 렌트료</div>
+            <div class="val" data-monthly>—</div>
+            <div class="cond" data-cond>—</div>
+            <div class="rmeta">
+              <div>
+                <div class="k">보증금 (초기 비용 · 만기 반환)</div>
+                <div class="v" data-deposit>—</div>
+                <div class="s" data-deposit-sub>—</div>
+              </div>
+              <div>
+                <div class="k">기간 총 대여료</div>
+                <div class="v" data-total>—</div>
+                <div class="s" data-total-sub>—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rgroup">
+            <h3>기간 <span class="sub">단독 특가 · 36·48개월만 가능</span></h3>
+            <div class="seg cols-2" data-terms role="group" aria-label="기간 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>보증금 <span class="sub">만기 시 전액 반환 · 높을수록 월 렌트료 인하</span></h3>
+            <div class="seg cols-4" data-ups role="group" aria-label="보증금 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>연간 주행거리</h3>
+            <div class="seg cols-3" data-mileages role="group" aria-label="연간 주행거리 선택"></div>
+          </div>
+          <div class="rgroup">
+            <h3>만기 선택</h3>
+            <div class="seg cols-1" data-maturity role="group" aria-label="만기 선택">
+              <button type="button" class="locked" aria-pressed="true">반납형 전용 (36·48개월)</button>
+            </div>
+          </div>
+
+          <div class="rcta">
+            <a class="btn primary" data-sms href="#">이 조건으로 문자 상담</a>
+            <a class="btn ghost" href="tel:01063444451">전화 상담</a>
+          </div>
+          <details class="sms-preview">
+            <summary>문자에 자동 입력될 내용 보기</summary>
+            <pre data-smsbody></pre>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="compare" aria-label="르노코리아 단독 특가 한눈에 비교">
+      <h2>한눈에 비교</h2>
+      <p class="csub">보험료·자동차세 포함 · 36·48개월 반납형 전용 · 연 2만km 기준 예상 월 렌트료</p>
+      <div class="tscroll">
+        <table class="ctable">
+          <thead>
+            <tr>
+              <th>차종</th>
+              <th>차량가</th>
+              <th>36개월<small>보증금 0%</small></th>
+              <th>48개월<small>보증금 0%</small></th>
+              <th>48개월<small>보증금 30%</small></th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="basis">
+      <summary>계산 기준 자세히 보기</summary>
+      <ul>
+        <li>차량가는 아마존카 등록 차량가(르노코리아 아이코닉 기준, 2026년 12월 확인)이며, 옵션·색상·세율에 따라 달라질 수 있습니다.</li>
+        <li>르노코리아 단독 특가 상품은 36개월·48개월, 만기 반납형 전용입니다. 60개월·72개월 및 인수형은 운영하지 않습니다.</li>
+        <li>월 렌트료는 보험료·자동차세·취득세가 포함된 예상치입니다. 르노코리아는 아마존카 표준 장기렌트 기준 요율(아마존카 실제 공시 대여료, 보증금 0%·연 2만km·만 26세 기준)에 저신용 자체심사·채권 리스크 마진(1.20)을 반영했습니다.</li>
+        <li>보증금은 만기 시 전액 반환되며, 연 11% 수준의 대여료 할인 효과를 반영했습니다. 보증금이 높을수록 월 렌트료가 내려갑니다.</li>
+        <li>탁송료·등록비·번호판·썬팅 등 부대비용과 개별 금융 조건·세제혜택은 반영하지 않았습니다.</li>
+        <li>만 21세 이상 · 면허 취득 1년 이상 기준 · 보증금/조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.</li>
+      </ul>
+    </details>
+
+    <section class="contact" aria-label="르노 단독 특가 상담">
+      <div>
+        <h3>르노 단독 특가 상담 연결</h3>
+        <p>원하는 조건을 고른 뒤 문자 상담을 누르면 조건이 자동으로 입력됩니다.<br>전화 상담 <a href="tel:01063444451" style="font-weight:800;text-decoration:none;">010-6344-4451</a> · 문자 본문에 “르노 단독 특가”가 포함됩니다.</p>
+      </div>
+      <div class="contact-btns">
+        <a class="btn primary" id="contact-sms" href="#">르노 단독 특가 문자 상담</a>
+        <a class="btn ghost" href="tel:01063444451">전화 상담 010-6344-4451</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-disclaimer">
+        <strong>유의 안내</strong> · 아마존카·롯데렌터카 공시 기준을 참고한 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.
+      </div>
+      <p class="lowcredit-line">만 21세 이상 · 면허 취득 1년 이상 기준 · 보증금/조건에 따라 무심사·자체심사 조율 가능 · 실제 심사 및 최종 월 대여료는 상담 시 확정</p>
+      <div class="footer-links">
+        <a href="./index.html">전체 차종 저신용 장기렌트 간편 견적 →</a>
+      </div>
+      <p style="margin:10px 0 0; font-size:11.5px;">르노 단독 특가 · 필랑트 &amp; 그랑 콜레오스 저신용 장기렌트 · 상담 문의 <a href="tel:01063444451" style="text-decoration:none;font-weight:700;">010-6344-4451</a></p>
+    </footer>
+  </div>
+</main>
+
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PHONE_RAW = '01063444451';
+  var PHONE_DISPLAY = '010-6344-4451';
+  var SMS_PREFIX = '[르노 단독 특가 · 저신용 장기렌트 상담]';
+
+  /* 장기렌트 가정 (전체 견적 페이지와 동일) */
+  var FIN = {
+    depositRate: 0.11,  /* 보증금 연 11% 수준의 대여료 할인 효과 */
+    renaultFactor: 1.20  /* 아마존카 공시 대여료 × 저신용 자체심사 마진 */
+  };
+  var TERMS = [36, 48];
+  var MILEAGES = [10000, 20000, 30000];
+  var UPS = [0, 10, 20, 30];
+  var BASE_TERM = 48, BASE_MILEAGE = 20000, BASE_UP = 0;
+
+  /* 르노코리아 차종 데이터
+     table[기간][연간 주행거리] = 2026-12-20 아마존카 공시 기준(아이코닉, 보증금 0%, 만 26세, 원) */
+  var CARS = [
+    {
+      id: 'filante', name: '르노 필랑트', bodyLabel: '준대형 크로스오버',
+      pws: [
+        { label: '하이브리드 E-Tech 1.5 터보', short: '하이브리드 E-Tech 1.5 터보', price: 4864, note: '아이코닉 · 아마존카 등록 차량가',
+          table: {
+            36: { 10000: 812350, 20000: 872960, 30000: 936980 },
+            48: { 10000: 734360, 20000: 784410, 30000: 838750 }
+          } }
+      ]
+    },
+    {
+      id: 'koleos', name: '르노 그랑 콜레오스', bodyLabel: '중형 SUV',
+      pws: [
+        { label: '가솔린 2.0 터보', short: '가솔린 2.0 터보', price: 3891, note: '아이코닉 · 아마존카 등록 차량가',
+          table: {
+            36: { 10000: 634480, 20000: 680790, 30000: 729740 },
+            48: { 10000: 574420, 20000: 612590, 30000: 654170 }
+          } },
+        { label: '하이브리드 E-Tech 1.5 터보', short: '하이브리드 E-Tech', price: 4325, note: '아이코닉 · 아마존카 등록 차량가',
+          table: {
+            36: { 10000: 681230, 20000: 732160, 30000: 787930 },
+            48: { 10000: 616660, 20000: 660110, 30000: 706530 }
+          } }
+      ]
+    }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtMan(mans) {
+    var won = Math.round(mans * 10000);
+    if (won >= 10000) {
+      var man = Math.floor(won / 10000);
+      var rem = won % 10000;
+      if (rem === 0) return man.toLocaleString('ko-KR') + '만 원';
+      return man.toLocaleString('ko-KR') + '만 ' + rem.toLocaleString('ko-KR') + '원';
+    }
+    return won.toLocaleString('ko-KR') + '원';
+  }
+  function fmtManShort(mans) {
+    var won = Math.round(mans * 10000);
+    var man = Math.round(won / 10000);
+    return man.toLocaleString('ko-KR') + '만';
+  }
+  function roundHundredMan(m) { return Math.round(m * 100) / 100; } /* 만원 단위 → 100원 단위 반올림 */
+
+  /* 르노 단독 특가 월 렌트료: 아마존카 공시 대여료(보증금 0%) × 마진 − 보증금 할인 */
+  function calcRent(pw, term, upPct, mileage) {
+    var base = (pw.table[term][mileage] / 10000) * FIN.renaultFactor;
+    var deposit = pw.price * (upPct / 100);
+    var monthly = roundHundredMan(Math.max(base - deposit * FIN.depositRate / 12, 0));
+    return { monthly: monthly, deposit: deposit, total: roundHundredMan(monthly * term), term: term, upPct: upPct, mileage: mileage };
+  }
+
+  function qs(root, sel) { return root.querySelector(sel); }
+
+  var cards = [];
+
+  function buildCard(cardEl, car) {
+    var st = { car: car, pwIndex: 0, term: BASE_TERM, upPct: BASE_UP, mileage: BASE_MILEAGE };
+
+    /* 연료/트림 탭 (2개 이상일 때만) */
+    var pwsEl = qs(cardEl, '[data-pws]');
+    if (car.pws.length > 1) {
+      pwsEl.innerHTML = '';
+      car.pws.forEach(function (pw, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = esc(pw.label) + '<small>' + fmtMan(pw.price) + '</small>';
+        b.addEventListener('click', function () { st.pwIndex = idx; update(); });
+        pwsEl.appendChild(b);
+      });
+    } else if (pwsEl) {
+      pwsEl.remove();
+    }
+
+    /* 기간 */
+    var termsEl = qs(cardEl, '[data-terms]');
+    TERMS.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-value', String(t));
+      b.textContent = t + '개월';
+      b.addEventListener('click', function () { st.term = t; update(); });
+      termsEl.appendChild(b);
+    });
+
+    /* 보증금 */
+    var upsEl = qs(cardEl, '[data-ups]');
+    UPS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-value', String(p));
+      b.innerHTML = esc(p + '%') + '<small>' + (p === 0 ? '없음' : '') + '</small>';
+      b.addEventListener('click', function () { st.upPct = p; update(); });
+      upsEl.appendChild(b);
+    });
+
+    /* 주행거리 */
+    var milesEl = qs(cardEl, '[data-mileages]');
+    MILEAGES.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-value', String(k));
+      b.textContent = (k / 10000) + '만km';
+      b.addEventListener('click', function () { st.mileage = k; update(); });
+      milesEl.appendChild(b);
+    });
+
+    function update() {
+      var pw = car.pws[st.pwIndex];
+      var q = calcRent(pw, st.term, st.upPct, st.mileage);
+
+      if (car.pws.length > 1) {
+        var pwBtns = pwsEl.querySelectorAll('button');
+        for (var p = 0; p < pwBtns.length; p++) pwBtns[p].setAttribute('aria-pressed', p === st.pwIndex ? 'true' : 'false');
+      }
+      var tBtns = termsEl.querySelectorAll('button');
+      for (var t = 0; t < tBtns.length; t++) tBtns[t].setAttribute('aria-pressed', tBtns[t].getAttribute('data-value') === String(st.term) ? 'true' : 'false');
+      var uBtns = upsEl.querySelectorAll('button');
+      for (var u = 0; u < uBtns.length; u++) {
+        var isOn = uBtns[u].getAttribute('data-value') === String(st.upPct);
+        uBtns[u].setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        var sub = uBtns[u].querySelector('small');
+        var pct = Number(uBtns[u].getAttribute('data-value'));
+        if (sub) sub.textContent = pct === 0 ? '없음' : fmtMan(pw.price * pct / 100);
+      }
+      var mBtns = milesEl.querySelectorAll('button');
+      for (var m = 0; m < mBtns.length; m++) mBtns[m].setAttribute('aria-pressed', mBtns[m].getAttribute('data-value') === String(st.mileage) ? 'true' : 'false');
+
+      qs(cardEl, '[data-pwlabel]').textContent = pw.label + ' · 아이코닉';
+      qs(cardEl, '[data-price]').textContent = fmtManShort(pw.price) + '원';
+      qs(cardEl, '[data-monthly]').textContent = '월 ' + fmtMan(q.monthly);
+      qs(cardEl, '[data-cond]').textContent = pw.label + ' · 장기렌트 ' + st.term + '개월 · 보증금 ' + st.upPct + '% · 연 ' + (st.mileage / 10000) + '만km · 반납형 전용';
+      qs(cardEl, '[data-deposit]').textContent = st.upPct === 0 ? '0원' : fmtMan(q.deposit);
+      qs(cardEl, '[data-deposit-sub]').textContent = st.upPct === 0 ? '보증금 없음 (0%)' : '차량가의 ' + st.upPct + '% · 만기 전액 반환';
+      qs(cardEl, '[data-total]').textContent = fmtMan(q.total);
+      qs(cardEl, '[data-total-sub]').textContent = '월 ' + fmtMan(q.monthly) + ' × ' + st.term + '개월 (보증금 제외)';
+
+      var smsBody = buildSms(car, pw, q);
+      qs(cardEl, '[data-smsbody]').textContent = smsBody;
+      qs(cardEl, '[data-sms]').setAttribute('href', 'sms:' + PHONE_RAW + '?body=' + encodeURIComponent(smsBody));
+      cardEl._smsBody = smsBody;
+    }
+
+    cardEl._state = st;
+    cardEl._update = update;
+    cards.push(cardEl);
+    update();
+  }
+
+  function buildSms(car, pw, q) {
+    var lines = [];
+    lines.push(SMS_PREFIX);
+    lines.push('차종: 르노코리아 ' + car.name + ' / ' + pw.label);
+    lines.push('상품: 장기렌트 · 반납형 전용 (' + q.term + '개월)');
+    lines.push('기간: ' + q.term + '개월');
+    lines.push('보증금: ' + q.upPct + '% (' + (q.upPct === 0 ? '0원' : fmtMan(q.deposit)) + ')');
+    lines.push('연간 주행거리: ' + (q.mileage / 10000) + '만km');
+    lines.push('차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
+    lines.push('예상 월 렌트료: ' + fmtMan(q.monthly) + ' (보험료·자동차세 포함)');
+    lines.push('기간 총 대여료: ' + fmtMan(q.total));
+    lines.push('※ 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.');
+    return lines.join('\n');
+  }
+
+  /* 카드 빌드 */
+  var cardEls = document.querySelectorAll('.rcard');
+  for (var i = 0; i < cardEls.length; i++) {
+    var id = cardEls[i].getAttribute('data-car');
+    var car = null;
+    for (var c = 0; c < CARS.length; c++) if (CARS[c].id === id) car = CARS[c];
+    if (car) buildCard(cardEls[i], car);
+  }
+
+  /* 한눈에 비교 표 */
+  var tbody = document.getElementById('compare-body');
+  if (tbody) {
+    var html = '';
+    CARS.forEach(function (car) {
+      car.pws.forEach(function (pw) {
+        var m36 = calcRent(pw, 36, 0, 20000).monthly;
+        var m48 = calcRent(pw, 48, 0, 20000).monthly;
+        var m48u30 = calcRent(pw, 48, 30, 20000).monthly;
+        html += '<tr>' +
+          '<td>' + esc(car.name) + '<small>' + esc(pw.label) + '</small></td>' +
+          '<td>' + fmtMan(pw.price) + '</td>' +
+          '<td class="big">월 ' + fmtMan(m36) + '</td>' +
+          '<td class="big">월 ' + fmtMan(m48) + '</td>' +
+          '<td class="big">월 ' + fmtMan(m48u30) + '</td>' +
+          '</tr>';
+      });
+    });
+    tbody.innerHTML = html;
+  }
+
+  /* 하단 상담 문자 링크: 첫 번째 카드 조건 기준 */
+  var contactSms = document.getElementById('contact-sms');
+  if (contactSms && cards.length) {
+    contactSms.setAttribute('href', 'sms:' + PHONE_RAW + '?body=' + encodeURIComponent(cards[0]._smsBody));
+  }
+})();
+</script>
+</body>
+</html>
