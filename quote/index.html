@@ -390,7 +390,7 @@
   .sum-monthly .label { font-size: 12px; font-weight: 800; color: var(--muted); }
   .sum-monthly .value { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.8px; color: var(--monthly); line-height: 1.25; margin-top: 1px; }
   .sum-monthly .cond { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-  .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sum-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .sum-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; min-width: 0; }
   .sum-cell .k { font-size: 11.5px; font-weight: 800; color: var(--muted); }
   .sum-cell .v { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; margin-top: 2px; line-height: 1.3; }
@@ -651,11 +651,6 @@
             <div class="k">초기 비용 <span style="font-weight:600">(출고 시 2개월분)</span></div>
             <div class="v" id="m-initial">—</div>
             <div class="s" id="m-initial-sub">—</div>
-          </div>
-          <div class="sum-cell">
-            <div class="k">기간 총 대여료</div>
-            <div class="v" id="m-total">—</div>
-            <div class="s" id="m-total-sub">—</div>
           </div>
         </div>
 
@@ -920,7 +915,7 @@
     return {
       term: term, mileage: mileage, maturity: maturity,
       monthly: monthly, initial: roundHundredMan(monthly * 2),
-      total: roundHundredMan(monthly * term), residualRate: rr
+      residualRate: rr
     };
   }
 
@@ -1223,10 +1218,6 @@
     $('m-initial').textContent = fmtMan(q.initial);
     $('m-initial-sub').textContent = '1회차 선납 + 보증금 1개월분 (월 ' + fmtMan(q.monthly) + ' × 2)';
 
-    /* 기간 총 대여료 */
-    $('m-total').textContent = fmtMan(q.total);
-    $('m-total-sub').textContent = '월 ' + fmtMan(q.monthly) + ' × ' + modal.term + '개월 (초기 2개월분 별도)';
-
     /* 안내 */
     var note;
     var twoMonths = '수백만 원 목돈 보증금 없이, 출고 시 1회차 선납 + 보증금(1개월분) 총 2개월분만 납입합니다.';
@@ -1237,7 +1228,7 @@
         (rn ? ' 르노코리아는 아마존카 표준 장기렌트 기준 요율을 참고했습니다.' : '');
     }
     $('m-note').textContent = note;
-    $('m-live').textContent = '예상 월 렌트료 월 ' + fmtMan(q.monthly) + ', 초기 비용 ' + fmtMan(q.initial) + ', 기간 총 대여료 ' + fmtMan(q.total);
+    $('m-live').textContent = '예상 월 렌트료 월 ' + fmtMan(q.monthly) + ', 초기 비용 ' + fmtMan(q.initial);
 
     /* 문자 링크 */
     var smsBody = buildSmsBody(m, pw, q);
@@ -1256,7 +1247,6 @@
     lines.push('연간 주행거리: ' + (q.mileage / 10000) + '만km');
     lines.push('차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
     lines.push('예상 월 렌트료: ' + fmtMan(q.monthly) + ' (보험료·자동차세 포함)');
-    lines.push('기간 총 대여료: ' + fmtMan(q.total) + ' (초기 2개월분 별도)');
     lines.push('※ 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.');
     return lines.join('\n');
   }

@@ -275,7 +275,7 @@
   .rresult .lab { font-size: 12px; font-weight: 800; color: #c9ced8; }
   .rresult .val { font-size: clamp(28px, 3.6vw, 36px); font-weight: 900; letter-spacing: -1px; line-height: 1.2; color: var(--yellow); }
   .rresult .cond { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
-  .rmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .rmeta { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
   .rmeta div {
     background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px; padding: 8px 10px;
@@ -404,7 +404,7 @@
     .contact-btns .btn { flex: 1 1 140px; min-width: 0; }
   }
   @media (max-width: 380px) {
-    .rmeta { grid-template-columns: 1fr 1fr; }
+    .rmeta { grid-template-columns: 1fr; }
     .rcta { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -513,11 +513,6 @@
                 <div class="v" data-initial>—</div>
                 <div class="s" data-initial-sub>—</div>
               </div>
-              <div>
-                <div class="k">기간 총 대여료</div>
-                <div class="v" data-total>—</div>
-                <div class="s" data-total-sub>—</div>
-              </div>
             </div>
           </div>
 
@@ -584,11 +579,6 @@
                 <div class="k">초기 비용 (출고 시 2개월분)</div>
                 <div class="v" data-initial>—</div>
                 <div class="s" data-initial-sub>—</div>
-              </div>
-              <div>
-                <div class="k">기간 총 대여료</div>
-                <div class="v" data-total>—</div>
-                <div class="s" data-total-sub>—</div>
               </div>
             </div>
           </div>
@@ -751,7 +741,7 @@
     var monthly = roundHundredMan((pw.table[term][mileage] / 10000) * FIN.renaultFactor);
     return {
       monthly: monthly, initial: roundHundredMan(monthly * 2),
-      total: roundHundredMan(monthly * term), term: term, mileage: mileage
+      term: term, mileage: mileage
     };
   }
 
@@ -818,8 +808,6 @@
       qs(cardEl, '[data-cond]').textContent = pw.label + ' · 장기렌트 ' + st.term + '개월 · 무보증 · 연 ' + (st.mileage / 10000) + '만km · 반납형 전용';
       qs(cardEl, '[data-initial]').textContent = fmtMan(q.initial);
       qs(cardEl, '[data-initial-sub]').textContent = '1회차 선납 + 보증금 1개월분 (월 ' + fmtMan(q.monthly) + ' × 2)';
-      qs(cardEl, '[data-total]').textContent = fmtMan(q.total);
-      qs(cardEl, '[data-total-sub]').textContent = '월 ' + fmtMan(q.monthly) + ' × ' + st.term + '개월 (초기 2개월분 별도)';
 
       var smsBody = buildSms(car, pw, q);
       qs(cardEl, '[data-smsbody]').textContent = smsBody;
@@ -845,7 +833,6 @@
     lines.push('연간 주행거리: ' + (q.mileage / 10000) + '만km');
     lines.push('차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
     lines.push('예상 월 렌트료: ' + fmtMan(q.monthly) + ' (보험료·자동차세 포함)');
-    lines.push('기간 총 대여료: ' + fmtMan(q.total) + ' (초기 2개월분 별도)');
     lines.push('※ 실제 심사 및 최종 월 대여료는 상담 시 확정됩니다.');
     return lines.join('\n');
   }
