@@ -3,60 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="RENAULT 단독 특가 — 르노코리아 필랑트 & 그랑 콜레오스 저신용 장기렌트. 36·48개월 반납형 전용, 보험료·자동차세 포함 예상 월 렌트료를 바로 확인하세요.">
-<meta name="theme-color" content="#0b2447">
-<title>RENAULT 단독 특가 · 필랑트 & 그랑 콜레오스 저신용 장기렌트 | 저신용 장기렌트 간편 견적</title>
+<meta name="description" content="RENAULT 단독 특가 — 르노코리아 필랑트 &amp; 그랑 콜레오스 저신용 장기렌트. 송정열 부장(010-2074-4484)이 단점까지 솔직하게 전국 상담합니다. 36·48개월 반납형 전용, 보험료·자동차세 포함 예상 월 렌트료를 바로 확인하세요.">
+<meta name="theme-color" content="#111317">
+<title>르노 단독 특가 · 필랑트 &amp; 그랑 콜레오스 저신용 장기렌트 | 송정열 부장</title>
 <style>
+
   :root {
-    --bg: #f2f5fa;
-    --surface: #ffffff;
-    --surface-2: #f6f8fc;
-    --text: #111827;
-    --muted: #5a6578;
-    --line: #dfe6f0;
-    --navy: #0b2447;
-    --navy-2: #16406f;
-    --blue: #1d4ed8;
-    --blue-soft: #e7eefc;
-    --teal: #0e9f9a;
-    --teal-soft: #e4f6f5;
-    --monthly: #0b6b66;
-    --gold: #f5b301;
-    --gold-soft: #fff4d1;
-    --warn-bg: #fff8e6;
-    --warn-border: #f1d48a;
-    --warn-text: #7a5200;
-    --shadow: 0 10px 30px rgba(15, 30, 60, 0.08);
-    --radius: 20px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0a1120;
-      --surface: #121b2d;
-      --surface-2: #19243a;
-      --text: #eef3fb;
-      --muted: #9ba9c1;
-      --line: #26334c;
-      --navy: #1a3760;
-      --navy-2: #23508a;
-      --blue: #6aa7ff;
-      --blue-soft: rgba(106, 167, 255, 0.14);
-      --teal: #2dd4bf;
-      --teal-soft: rgba(45, 212, 191, 0.12);
-      --monthly: #5eead4;
-      --gold: #f5b301;
-      --gold-soft: rgba(245, 179, 1, 0.16);
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --warn-border: rgba(245, 158, 11, 0.35);
-      --warn-text: #fcd34d;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
+    --bg: #111317;
+    --bg-deep: #0b0d10;
+    --surface: #1c1f26;
+    --surface-2: #242833;
+    --surface-3: #2e3340;
+    --text: #f4f5f7;
+    --muted: #9ba3b2;
+    --text-soft: #c7cdd8;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --yellow: #efdf00;
+    --gold: #f4c815;
+    --yellow-soft: rgba(239, 223, 0, 0.12);
+    --yellow-line: rgba(244, 200, 21, 0.42);
+    --ink: #111317;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    --radius: 22px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 420px at 86% -160px, rgba(244, 200, 21, 0.10), transparent 66%),
+      var(--bg);
     color: var(--text);
     font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, 'Segoe UI', sans-serif;
     line-height: 1.5;
@@ -70,50 +47,44 @@
   /* ---------- 상단 바 ---------- */
   .topbar {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: saturate(1.4) blur(10px);
+    background: rgba(15, 17, 21, 0.90);
+    backdrop-filter: saturate(1.3) blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  @media (prefers-color-scheme: dark) { .topbar { background: rgba(12, 19, 34, 0.9); } }
   .topbar-in {
     max-width: 1180px; margin: 0 auto; padding: 0 20px;
     height: 60px; display: flex; align-items: center; gap: 10px;
   }
   .logo { display: flex; align-items: center; gap: 9px; min-width: 0; text-decoration: none; }
   .logo-mark {
-    width: 34px; height: 34px; border-radius: 11px; flex: none;
-    background: linear-gradient(135deg, #0b2447 0%, #175a7c 100%);
-    display: grid; place-items: center; color: #fff;
-    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.25);
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--gold) 100%);
+    display: grid; place-items: center; color: #111317;
+    box-shadow: 0 6px 16px rgba(239, 223, 0, 0.22);
   }
-  .logo-mark svg { width: 20px; height: 20px; }
-  .logo-text { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logo-mark svg { width: 21px; height: 21px; }
+  .logo-text { font-size: 16px; font-weight: 900; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
   .badge {
     flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.2px;
     padding: 2px 8px; border-radius: 999px;
-    background: var(--gold-soft); color: #7a5200;
+    background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(244, 200, 21, 0.35);
   }
-  @media (prefers-color-scheme: dark) { .badge { color: var(--gold); } }
   .top-nav { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
   .nav-link {
     display: inline-flex; align-items: center; height: 36px; padding: 0 11px;
     border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted);
     text-decoration: none; white-space: nowrap;
   }
-  .nav-link:hover { background: var(--surface-2); color: var(--text); }
+  .nav-link:hover { background: rgba(255, 255, 255, 0.06); color: var(--yellow); }
   .phone-btn {
     display: inline-flex; align-items: center; gap: 6px;
-    height: 38px; padding: 0 13px; border-radius: 999px;
-    background: var(--navy); color: #fff; text-decoration: none;
-    font-size: 13px; font-weight: 800; white-space: nowrap;
-    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.22);
+    height: 38px; padding: 0 14px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--gold) 100%); color: #111317; text-decoration: none;
+    font-size: 13px; font-weight: 900; white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(239, 223, 0, 0.20);
   }
-  .phone-btn:hover { background: var(--navy-2); }
+  .phone-btn:hover { filter: brightness(1.06); }
   .phone-short { display: none; }
-  @media (prefers-color-scheme: dark) {
-    .phone-btn { background: #2f6bb8; }
-    .phone-btn:hover { background: #3c7fce; }
-  }
 
   /* ---------- 레이아웃 ---------- */
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
@@ -121,51 +92,90 @@
   /* ---------- 프로모션 히어로 ---------- */
   .promo-hero {
     position: relative; overflow: hidden;
-    margin: 18px 0 12px; padding: 28px 28px 26px;
+    margin: 18px 0 14px; padding: 28px 28px 26px;
     border-radius: 24px; color: #fff;
+    border: 1px solid rgba(244, 200, 21, 0.24);
     background:
-      radial-gradient(620px 260px at 94% -30%, rgba(245, 179, 1, 0.5), transparent 65%),
-      radial-gradient(520px 240px at 4% 120%, rgba(45, 212, 191, 0.4), transparent 70%),
-      linear-gradient(135deg, #060f22 0%, #0c2b57 52%, #0b3f66 100%);
+      radial-gradient(560px 260px at 96% -20%, rgba(244, 200, 21, 0.36), transparent 62%),
+      radial-gradient(460px 240px at 0% 125%, rgba(244, 200, 21, 0.10), transparent 70%),
+      linear-gradient(135deg, #0b0d10 0%, #16181d 55%, #1c1f26 100%);
     box-shadow: var(--shadow);
   }
   .promo-hero::after {
     content: 'RENAULT'; position: absolute; right: -10px; bottom: -30px;
     font-size: clamp(70px, 13vw, 150px); font-weight: 900; letter-spacing: 6px;
-    color: rgba(255, 255, 255, 0.06); pointer-events: none; line-height: 1;
+    color: rgba(239, 223, 0, 0.065); pointer-events: none; line-height: 1;
+  }
+  .hero-losange {
+    position: absolute; right: 3.5%; top: 50%; transform: translateY(-50%);
+    width: clamp(150px, 22vw, 240px); height: auto; opacity: 0.22; pointer-events: none; z-index: 0;
+  }
+  .hero-losange path { fill: none; stroke: var(--gold); stroke-width: 4.5; }
+  .promo-hero > *:not(.hero-losange) { position: relative; z-index: 1; }
+  .hero-byline {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.1px;
+  }
+  .hero-byline::before {
+    content: ''; width: 9px; height: 9px; background: var(--yellow); transform: rotate(45deg); border-radius: 1px; flex: none;
   }
   .promo-kicker {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 12.5px; font-weight: 900; letter-spacing: 0.6px;
     padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
-    background: var(--gold); color: #2a1c00;
+    background: linear-gradient(135deg, var(--yellow), var(--gold)); color: #111317;
   }
   .promo-hero h1 {
     margin: 0 0 8px; font-size: clamp(23px, 3.6vw, 36px); font-weight: 900;
-    letter-spacing: -1px; line-height: 1.22; position: relative; z-index: 1;
+    letter-spacing: -1px; line-height: 1.22; color: #fff;
   }
-  .promo-hero h1 em { font-style: normal; color: #ffd75e; }
+  .promo-hero h1 em { font-style: normal; color: var(--yellow); }
   .promo-hero p {
-    margin: 0; max-width: 700px; font-size: 14.5px; line-height: 1.62;
-    color: rgba(255, 255, 255, 0.9); position: relative; z-index: 1;
+    margin: 0; max-width: 700px; font-size: 14.5px; line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
   }
-  .promo-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; position: relative; z-index: 1; }
+  .promo-hero p b { color: #fff; font-weight: 800; }
+  .promo-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
   .promo-badges span {
     font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.94);
   }
-  .promo-badges span.base { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+  .promo-badges span.base { background: var(--yellow-soft); border-color: rgba(244, 200, 21, 0.42); color: var(--yellow); font-weight: 800; }
+
+  /* ---------- 담당자 안내 ---------- */
+  .advisor {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 16px 18px; border-radius: 18px;
+    background: linear-gradient(120deg, rgba(244, 200, 21, 0.10) 0%, rgba(28, 31, 38, 0.92) 55%);
+    border: 1px solid rgba(244, 200, 21, 0.24);
+  }
+  .advisor-mark {
+    flex: none; width: 46px; height: 46px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--yellow), var(--gold)); color: #111317;
+    display: grid; place-items: center; box-shadow: 0 8px 18px rgba(239, 223, 0, 0.16);
+  }
+  .advisor-mark svg { width: 24px; height: 24px; }
+  .advisor-txt { flex: 1 1 280px; min-width: 0; }
+  .advisor-txt strong { display: block; font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: -0.2px; }
+  .advisor-txt p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--text-soft); }
+  .advisor-txt b { color: var(--yellow); font-weight: 800; }
+  .advisor-link {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 13px; border-radius: 999px; border: 1px solid var(--yellow-line);
+    color: var(--yellow); text-decoration: none; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  }
+  .advisor-link:hover { background: var(--yellow-soft); }
 
   /* ---------- 안내 ---------- */
   .notice {
     display: flex; gap: 9px; align-items: flex-start;
     padding: 12px 14px; margin-bottom: 14px; border-radius: 14px;
-    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    background: rgba(244, 200, 21, 0.07); border: 1px solid rgba(244, 200, 21, 0.26); color: #eadf9f;
     font-size: 12.5px; line-height: 1.6;
   }
   .notice .ico { flex: none; font-size: 14px; line-height: 1.3; }
-  .notice strong { font-weight: 800; }
+  .notice strong { font-weight: 800; color: var(--gold); }
 
   /* ---------- 비교 카드 ---------- */
   .rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
@@ -174,80 +184,105 @@
     box-shadow: var(--shadow); overflow: hidden;
   }
   .rcard-top {
-    position: relative; padding: 20px 20px 16px; color: #fff;
-    background:
-      radial-gradient(320px 140px at 100% -20%, rgba(245, 179, 1, 0.45), transparent 70%),
-      linear-gradient(135deg, #101a30 0%, #1d3968 60%, #0d4f66 100%);
+    position: relative; color: #fff;
+    background: linear-gradient(180deg, #0e1013 0%, #1c1f26 100%);
+    border-bottom: 1px solid var(--line);
   }
-  .rcard-top.koleos {
+  .rcard-stage {
+    position: relative; height: 205px; overflow: hidden;
     background:
-      radial-gradient(320px 140px at 100% -20%, rgba(45, 212, 191, 0.45), transparent 70%),
-      linear-gradient(135deg, #101a30 0%, #1c3f66 60%, #164a80 100%);
+      radial-gradient(70% 120% at 78% 62%, rgba(244, 200, 21, 0.20), transparent 62%),
+      linear-gradient(135deg, #0c0e11 0%, #1c1f26 100%);
   }
-  .rkicker { font-size: 11.5px; font-weight: 800; color: rgba(255, 255, 255, 0.75); letter-spacing: 0.2px; }
-  .rcard-top h2 { margin: 3px 0 2px; font-size: 25px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; }
-  .rsub { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
-  .rprice { position: absolute; right: 20px; top: 20px; text-align: right; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
-  .rprice small { display: block; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.7); letter-spacing: 0; }
+  .rcar-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 62%; display: block;
+  }
+  .rcard-stage.photo::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(12, 14, 17, 0.42) 0%, rgba(12, 14, 17, 0) 28%, rgba(18, 20, 25, 0.04) 55%, rgba(28, 31, 38, 0.98) 100%);
+  }
+  .rcar-cutout {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; object-position: 50% 100%; padding: 8px 8px 0; display: block;
+    filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.55));
+  }
+  .stage-mark {
+    position: absolute; right: 7%; top: 50%; transform: translateY(-50%);
+    width: 170px; height: 170px; opacity: 0.30; pointer-events: none;
+  }
+  .stage-mark path { fill: none; stroke: var(--gold); stroke-width: 3.2; }
+  .stage-chip {
+    position: absolute; left: 14px; top: 12px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 9px 4px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.8px;
+    color: var(--yellow); background: rgba(11, 13, 16, 0.72);
+    border: 1px solid rgba(244, 200, 21, 0.35); backdrop-filter: blur(6px);
+  }
+  .stage-chip::before { content: ''; width: 7px; height: 7px; background: var(--yellow); transform: rotate(45deg); border-radius: 1px; flex: none; }
+  .rcard-head { padding: 14px 20px 16px; position: relative; }
+  .rkicker { font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.2px; }
+  .rtitle-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-top: 3px; }
+  .rcard-head h2 { margin: 0; font-size: 25px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.24; color: #fff; }
+  .rsub { margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+  .rprice { text-align: right; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.1; color: var(--yellow); white-space: nowrap; padding-bottom: 2px; }
+  .rprice small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
   .rtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .rtags span {
     font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong); color: #e9ecf2;
   }
-  .rtags span.gold { background: var(--gold); border-color: var(--gold); color: #2a1c00; }
+  .rtags span.gold { background: linear-gradient(135deg, var(--yellow), var(--gold)); border-color: transparent; color: #111317; }
 
   .rcard-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 13px; }
 
   .pw-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .pw-tabs button {
-    flex: 1 1 150px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    flex: 1 1 150px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 12px;
     padding: 9px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.3; text-align: center;
   }
   .pw-tabs button small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
-  .pw-tabs button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
-  .pw-tabs button[aria-pressed="true"] small { color: var(--blue); }
+  .pw-tabs button[aria-pressed="true"] { border-color: var(--yellow); background: var(--yellow-soft); color: var(--yellow); }
+  .pw-tabs button[aria-pressed="true"] small { color: var(--gold); }
 
   .rgroup { display: flex; flex-direction: column; gap: 6px; }
   .rgroup h3 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-  .rgroup h3 .sub { font-size: 11px; font-weight: 600; margin-left: 5px; }
+  .rgroup h3 .sub { font-size: 11px; font-weight: 600; margin-left: 5px; color: #7f8796; }
   .seg { display: grid; gap: 6px; }
   .seg.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .seg.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seg.cols-1 { grid-template-columns: 1fr; }
   .seg button {
-    border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 12px;
     padding: 9px 4px; font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1.25;
     text-align: center; transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
   .seg button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .seg button:hover { border-color: var(--blue); }
-  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .seg button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .seg button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.8); }
-  @media (prefers-color-scheme: dark) {
-    .seg button[aria-pressed="true"] { background: #3d7bd0; border-color: #3d7bd0; color: #071120; }
-    .seg button[aria-pressed="true"] small { color: rgba(7, 17, 32, 0.75); }
-  }
+  .seg button:hover { border-color: var(--yellow-line); }
+  .seg button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--yellow), var(--gold)); border-color: transparent; color: #111317; }
+  .seg button[aria-pressed="true"] small { color: rgba(17, 19, 23, 0.72); }
   .seg button.locked { cursor: default; }
-  .seg button.locked small { color: inherit; }
 
   .rresult {
-    background: linear-gradient(135deg, #0b2447 0%, #144271 65%, #0d5668 100%);
+    background: linear-gradient(150deg, #0c0e11 0%, #1a1d24 55%, #242018 100%);
+    border: 1px solid var(--yellow-line);
     color: #fff; border-radius: 18px; padding: 14px 16px 15px;
     display: flex; flex-direction: column; gap: 3px;
   }
-  .rresult .lab { font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.78); }
-  .rresult .val { font-size: clamp(28px, 3.6vw, 36px); font-weight: 900; letter-spacing: -1px; line-height: 1.2; color: #7ff3e6; }
-  .rresult .cond { font-size: 11.5px; color: rgba(255, 255, 255, 0.82); line-height: 1.5; }
+  .rresult .lab { font-size: 12px; font-weight: 800; color: #c9ced8; }
+  .rresult .val { font-size: clamp(28px, 3.6vw, 36px); font-weight: 900; letter-spacing: -1px; line-height: 1.2; color: var(--yellow); }
+  .rresult .cond { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
   .rmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .rmeta div {
-    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px; padding: 8px 10px;
   }
   .rmeta .k { font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.72); }
-  .rmeta .v { font-size: 14.5px; font-weight: 800; margin-top: 1px; }
-  .rmeta .s { font-size: 10px; color: rgba(255, 255, 255, 0.65); margin-top: 1px; }
+  .rmeta .v { font-size: 14.5px; font-weight: 800; margin-top: 1px; color: #fff; }
+  .rmeta .s { font-size: 10px; color: rgba(255, 255, 255, 0.62); margin-top: 1px; }
 
   .rcta { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
   .btn {
@@ -255,15 +290,15 @@
     text-decoration: none; border-radius: 14px; padding: 13px 10px;
     font-size: 13.5px; font-weight: 800; cursor: pointer; border: 1px solid transparent; line-height: 1.3;
   }
-  .btn.primary { background: linear-gradient(135deg, #0b2447 0%, #14507a 100%); color: #fff; box-shadow: 0 8px 20px rgba(11, 36, 71, 0.25); }
-  .btn.primary:hover { filter: brightness(1.1); }
-  .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--text); }
-  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
-  @media (prefers-color-scheme: dark) { .btn.primary { background: linear-gradient(135deg, #2c63a8 0%, #1a4672 100%); } }
+  .btn.primary { background: linear-gradient(135deg, var(--yellow) 0%, var(--gold) 100%); color: #111317; box-shadow: 0 10px 22px rgba(239, 223, 0, 0.18); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line-strong); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+  .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 
   .sms-preview {
     font-size: 11.5px; color: var(--muted); background: var(--surface-2);
-    border: 1px dashed var(--line); border-radius: 12px; padding: 9px 11px;
+    border: 1px dashed var(--line-strong); border-radius: 12px; padding: 9px 11px;
   }
   .sms-preview summary { cursor: pointer; font-weight: 800; color: var(--text); }
   .sms-preview pre { margin: 7px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
@@ -273,13 +308,13 @@
     margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
     border-radius: 20px; padding: 16px 18px 18px; box-shadow: var(--shadow);
   }
-  .compare h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; }
+  .compare h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; color: #fff; }
   .compare p.csub { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
   .ctable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .ctable th, .ctable td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
   .ctable th:first-child, .ctable td:first-child { text-align: left; font-weight: 800; }
   .ctable thead th { font-size: 11.5px; color: var(--muted); font-weight: 800; white-space: nowrap; }
-  .ctable td.big { font-weight: 800; color: var(--monthly); white-space: nowrap; }
+  .ctable td.big { font-weight: 800; color: var(--yellow); white-space: nowrap; }
   .ctable tr:last-child td { border-bottom: 0; }
   .ctable small { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; }
   .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -290,16 +325,19 @@
     background: var(--surface); font-size: 12px; color: var(--muted);
   }
   .basis summary { cursor: pointer; font-weight: 800; color: var(--text); }
+  .basis summary::marker { color: var(--yellow); }
   .basis ul { margin: 8px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
 
   /* ---------- 하단 상담 ---------- */
   .contact {
-    margin-top: 16px; border-radius: 20px; padding: 18px 20px;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    margin-top: 16px; border-radius: 20px; padding: 20px;
+    background: linear-gradient(135deg, #1c1f26 0%, #242018 100%);
+    border: 1px solid var(--yellow-line); box-shadow: var(--shadow);
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; justify-content: space-between;
   }
-  .contact h3 { margin: 0 0 3px; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
-  .contact p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .contact h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -0.3px; color: #fff; }
+  .contact p { margin: 0; font-size: 12.5px; color: var(--text-soft); line-height: 1.62; }
+  .contact p a { color: var(--yellow); font-weight: 800; text-decoration: none; }
   .contact-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .contact-btns .btn { min-width: 150px; }
 
@@ -308,23 +346,32 @@
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
     padding: 12px 14px; line-height: 1.65; margin-bottom: 14px;
   }
-  .footer-disclaimer strong { color: var(--text); }
+  .footer-disclaimer strong { color: var(--gold); }
   .lowcredit-line {
     margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
-    background: var(--teal-soft); color: var(--monthly); border: 1px solid rgba(14, 159, 154, 0.28);
+    background: var(--yellow-soft); color: #e9dd8c; border: 1px solid rgba(244, 200, 21, 0.24);
     font-size: 12px; font-weight: 700; line-height: 1.55;
   }
   .footer-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; }
   .footer-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
-  .footer-links a:hover { color: var(--blue); }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-credit { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+  .footer-credit a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+  .footer-credit a:hover { text-decoration: underline; }
 
   .toast {
     position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
-    background: #111827; color: #fff; font-size: 13px; font-weight: 700;
+    background: #242833; color: #fff; border: 1px solid var(--yellow-line);
+    font-size: 13px; font-weight: 700;
     padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
     transition: opacity 0.2s, transform 0.2s; z-index: 200; max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
 
   @media (max-width: 900px) {
     .rgrid { grid-template-columns: 1fr; }
@@ -340,10 +387,15 @@
     .promo-hero { margin-top: 12px; padding: 20px 16px 18px; border-radius: 20px; }
     .promo-hero p { font-size: 13.5px; }
     .promo-badges span { font-size: 11.5px; padding: 4px 9px; }
+    .hero-losange { opacity: 0.16; right: -34px; width: 170px; }
+    .advisor { padding: 14px; gap: 10px; }
+    .advisor-link { width: 100%; justify-content: center; }
     .notice { font-size: 12px; padding: 10px 12px; }
-    .rcard-top { padding: 16px 16px 14px; }
-    .rcard-top h2 { font-size: 22px; }
-    .rprice { right: 16px; top: 16px; font-size: 18px; }
+    .rcard-stage { height: 168px; }
+    .stage-mark { width: 130px; height: 130px; }
+    .rcard-head { padding: 12px 16px 14px; }
+    .rcard-head h2 { font-size: 22px; }
+    .rprice { font-size: 18px; }
     .rcard-body { padding: 14px 14px 16px; }
     .contact { padding: 16px; }
     .contact-btns { width: 100%; }
@@ -356,6 +408,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   }
+
 </style>
 </head>
 <body>
@@ -364,15 +417,13 @@
   <div class="topbar-in">
     <a class="logo" href="#top" aria-label="맨 위로">
       <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 15l1.6-4.4A2 2 0 0 1 7.5 9h9a2 2 0 0 1 1.9 1.6L20 15"/>
-          <path d="M4 15h16v3H4z"/>
-          <circle cx="7.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
-          <circle cx="16.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z"/>
+          <path d="M12 6.8 17.2 12 12 17.2 6.8 12 12 6.8Z"/>
         </svg>
       </span>
-      <span class="logo-text">르노코리아 단독 특가 · 저신용 장기렌트</span>
-      <span class="badge">36·48개월</span>
+      <span class="logo-text">르노 단독 특가</span>
+      <span class="badge">송정열 부장</span>
     </a>
     <nav class="top-nav" aria-label="바로가기">
       <a class="nav-link" href="./index.html">전체 차종 견적 →</a>
@@ -388,16 +439,38 @@
 <main id="top">
   <div class="wrap">
     <section class="promo-hero">
+      <svg class="hero-losange" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100 8 L192 100 L100 192 L8 100 Z"/>
+        <path d="M100 44 L156 100 L100 156 L44 100 Z"/>
+        <path d="M100 80 L120 100 L100 120 L80 100 Z"/>
+      </svg>
+      <div class="hero-byline">르노코리아 광주갤러리 대리점 · 송정열 부장</div>
       <span class="promo-kicker">RENAULT 단독 특가</span>
       <h1>필랑트 &amp; 그랑 콜레오스 <em>저신용 장기렌트</em></h1>
-      <p>신용점수 조회 없이 자체심사로 상담합니다. <b>36·48개월 반납형 전용</b> 단독 특가 상품으로, 보험료·자동차세 포함 예상 월 렌트료를 조건만 고르고 바로 확인하세요.</p>
+      <p>단점까지 솔직하게 짚어드립니다. 신용점수 조회 없이 자체심사로 진행하는 <b>36·48개월 반납형 전용</b> 단독 특가 상품이고, 보험료·자동차세 포함 예상 월 렌트료를 조건만 골라 바로 확인하실 수 있습니다. 전국 어디서나 상담 가능합니다.</p>
       <div class="promo-badges">
         <span class="base">기본 48개월 · 연 2만km · 보증금 0% · 반납형 기준</span>
         <span>보험료 · 자동차세 포함</span>
         <span>만기 반납형 전용 (36·48개월)</span>
         <span>신용점수 조회 없이 자체심사</span>
+        <span>단점까지 솔직하게</span>
+        <span>전국 상담 가능</span>
       </div>
     </section>
+
+    <div class="advisor">
+      <span class="advisor-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z"/>
+          <path d="M12 6.8 17.2 12 12 17.2 6.8 12 12 6.8Z"/>
+        </svg>
+      </span>
+      <div class="advisor-txt">
+        <strong>송정열 부장 · 르노코리아 광주갤러리 대리점</strong>
+        <p>르노 신차·특판·리스·렌트를 <b>전국에서 상담</b>합니다. 장점만 늘어놓기보다 <b>단점과 조건까지 솔직하게</b> 짚어드리고, 할인차·고잔가 조건처럼 손해 덜 보는 길을 같이 찾아드립니다. 편한 동네 형한테 물어보듯 편하게 연락 주세요.</p>
+      </div>
+      <a class="advisor-link" href="https://www.threads.com/@song.jungyeol" target="_blank" rel="noopener">스레드 @song.jungyeol →</a>
+    </div>
 
     <div class="notice" role="note">
       <span class="ico" aria-hidden="true">ℹ️</span>
@@ -408,14 +481,22 @@
       <!-- 필랑트 카드 -->
       <article class="rcard" data-car="filante">
         <div class="rcard-top">
-          <div class="rkicker">르노코리아 · 준대형 크로스오버</div>
-          <h2>르노 필랑트</h2>
-          <div class="rsub" data-pwlabel>하이브리드 E-Tech 1.5 터보 · 아이코닉</div>
-          <div class="rprice"><span data-price>4,864만</span><small>아마존카 등록 차량가</small></div>
-          <div class="rtags">
-            <span class="gold">단독 특가</span>
-            <span>보험료·자동차세 포함</span>
-            <span>반납형 전용</span>
+          <div class="rcard-stage photo">
+            <img class="rcar-photo" src="./assets/renault-filante.webp" alt="르노 필랑트 하이브리드 E-Tech" width="1400" height="709" decoding="async">
+            <span class="stage-chip">RENAULT FILANTE</span>
+          </div>
+          <div class="rcard-head">
+            <div class="rkicker">르노코리아 · 준대형 크로스오버</div>
+            <div class="rtitle-row">
+              <h2>르노 필랑트</h2>
+              <div class="rprice"><span data-price>4,864만원</span><small>아마존카 등록 차량가</small></div>
+            </div>
+            <div class="rsub" data-pwlabel>하이브리드 E-Tech 1.5 터보 · 아이코닉</div>
+            <div class="rtags">
+              <span class="gold">단독 특가</span>
+              <span>보험료·자동차세 포함</span>
+              <span>반납형 전용</span>
+            </div>
           </div>
         </div>
         <div class="rcard-body">
@@ -470,14 +551,26 @@
       <!-- 그랑 콜레오스 카드 -->
       <article class="rcard" data-car="koleos">
         <div class="rcard-top koleos">
-          <div class="rkicker">르노코리아 · 중형 SUV</div>
-          <h2>르노 그랑 콜레오스</h2>
-          <div class="rsub" data-pwlabel>가솔린 2.0 터보 · 아이코닉</div>
-          <div class="rprice"><span data-price>3,891만</span><small>아마존카 등록 차량가</small></div>
-          <div class="rtags">
-            <span class="gold">단독 특가</span>
-            <span>보험료·자동차세 포함</span>
-            <span>반납형 전용</span>
+          <div class="rcard-stage cutout">
+            <svg class="stage-mark" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 6 L94 50 L50 94 L6 50 Z"/>
+              <path d="M50 24 L76 50 L50 76 L24 50 Z"/>
+            </svg>
+            <img class="rcar-cutout" src="./assets/renault-grand-koleos.webp" alt="르노 그랑 콜레오스" width="900" height="363" decoding="async">
+            <span class="stage-chip">RENAULT GRAND KOLEOS</span>
+          </div>
+          <div class="rcard-head">
+            <div class="rkicker">르노코리아 · 중형 SUV</div>
+            <div class="rtitle-row">
+              <h2>르노 그랑 콜레오스</h2>
+              <div class="rprice"><span data-price>3,891만원</span><small>아마존카 등록 차량가</small></div>
+            </div>
+            <div class="rsub" data-pwlabel>가솔린 2.0 터보 · 아이코닉</div>
+            <div class="rtags">
+              <span class="gold">단독 특가</span>
+              <span>보험료·자동차세 포함</span>
+              <span>반납형 전용</span>
+            </div>
           </div>
         </div>
         <div class="rcard-body">
@@ -565,11 +658,11 @@
 
     <section class="contact" aria-label="르노 단독 특가 상담">
       <div>
-        <h3>르노 단독 특가 상담 연결</h3>
-        <p>원하는 조건을 고른 뒤 문자 상담을 누르면 조건이 자동으로 입력됩니다.<br>전화 상담 <a href="tel:01020744484" style="font-weight:800;text-decoration:none;">010-2074-4484</a> · 문자 본문에 “르노 단독 특가”가 포함됩니다.</p>
+        <h3>르노 단독 특가, 송정열 부장에게 직접 문의</h3>
+        <p>원하는 조건을 고른 뒤 문자 상담을 누르면 조건이 자동으로 입력됩니다.<br>전화·문자 <a href="tel:01020744484">010-2074-4484</a> · 송정열 부장 (르노코리아 광주갤러리 대리점)<br>전국 상담 가능 · 단점과 조건까지 솔직하게 안내드립니다. 문자 본문에 “르노 단독 특가”가 포함됩니다.</p>
       </div>
       <div class="contact-btns">
-        <a class="btn primary" id="contact-sms" href="#">르노 단독 특가 문자 상담</a>
+        <a class="btn primary" id="contact-sms" href="#">송정열 부장에게 문자 상담</a>
         <a class="btn ghost" href="tel:01020744484">전화 상담 010-2074-4484</a>
       </div>
     </section>
@@ -582,7 +675,7 @@
       <div class="footer-links">
         <a href="./index.html">전체 차종 저신용 장기렌트 간편 견적 →</a>
       </div>
-      <p style="margin:10px 0 0; font-size:11.5px;">르노 단독 특가 · 필랑트 &amp; 그랑 콜레오스 저신용 장기렌트 · 상담 문의 <a href="tel:01020744484" style="text-decoration:none;font-weight:700;">010-2074-4484</a></p>
+      <p class="footer-credit">르노 단독 특가 · 필랑트 &amp; 그랑 콜레오스 저신용 장기렌트 · 상담 문의 <a href="tel:01020744484">송정열 부장 010-2074-4484</a> · 르노코리아 광주갤러리 대리점 · 전국 상담 · <a href="https://www.threads.com/@song.jungyeol" target="_blank" rel="noopener">스레드 @song.jungyeol</a></p>
     </footer>
   </div>
 </main>
@@ -595,7 +688,7 @@
 
   var PHONE_RAW = '01020744484';
   var PHONE_DISPLAY = '010-2074-4484';
-  var SMS_PREFIX = '[르노 단독 특가 · 저신용 장기렌트 상담]';
+  var SMS_PREFIX = '[르노 단독 특가 · 송정열 부장 상담]';
 
   /* 장기렌트 가정 (전체 견적 페이지와 동일) */
   var FIN = {
@@ -767,6 +860,7 @@
   function buildSms(car, pw, q) {
     var lines = [];
     lines.push(SMS_PREFIX);
+    lines.push('상담: 송정열 부장 (르노코리아 광주갤러리 대리점 · 전국 상담)');
     lines.push('차종: 르노코리아 ' + car.name + ' / ' + pw.label);
     lines.push('상품: 장기렌트 · 반납형 전용 (' + q.term + '개월)');
     lines.push('기간: ' + q.term + '개월');
