@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="현대·제네시스·기아·르노코리아 신차를 공식 차량가 기준으로 비교하고, 일시불·할부·장기렌트·리스 예상 월 납입금을 계산해 보는 신차·장기렌트 예상 견적기 (시안).">
+<meta name="theme-color" content="#0b2447">
+<title>신차·장기렌트 예상 견적기 (시안) | 현대·제네시스·기아·르노코리아</title>
+<style>
+  :root {
+    --bg: #f2f5fa;
+    --surface: #ffffff;
+    --surface-2: #f6f8fc;
+    --text: #111827;
+    --muted: #5a6578;
+    --line: #dfe6f0;
+    --navy: #0b2447;
+    --navy-2: #16406f;
+    --blue: #1d4ed8;
+    --blue-soft: #e7eefc;
+    --teal: #0e9f9a;
+    --teal-soft: #e4f6f5;
+    --monthly: #0b6b66;
+    --warn-bg: #fff8e6;
+    --warn-border: #f1d48a;
+    --warn-text: #7a5200;
+    --shadow: 0 10px 30px rgba(15, 30, 60, 0.08);
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1120;
+      --surface: #121b2d;
+      --surface-2: #19243a;
+      --text: #eef3fb;
+      --muted: #9ba9c1;
+      --line: #26334c;
+      --navy: #1a3760;
+      --navy-2: #23508a;
+      --blue: #6aa7ff;
+      --blue-soft: rgba(106, 167, 255, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --monthly: #5eead4;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .topbar { background: rgba(12, 19, 34, 0.9); }
+  }
+  .topbar-in {
+    max-width: 1240px; margin: 0 auto; padding: 0 20px;
+    height: 60px; display: flex; align-items: center; gap: 10px;
+  }
+  .logo { display: flex; align-items: center; gap: 9px; min-width: 0; text-decoration: none; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 11px; flex: none;
+    background: linear-gradient(135deg, var(--navy) 0%, #175a7c 100%);
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.25);
+  }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .logo-text {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .badge {
+    flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.2px;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .top-nav { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+  .nav-link {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 11px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted);
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-link:hover { background: var(--surface-2); color: var(--text); }
+  .phone-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 38px; padding: 0 13px; border-radius: 999px;
+    background: var(--navy); color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(11, 36, 71, 0.22);
+  }
+  .phone-btn:hover { background: var(--navy-2); }
+  .phone-short { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .phone-btn { background: #2f6bb8; }
+    .phone-btn:hover { background: #3c7fce; }
+  }
+
+  /* ---------- 공통 레이아웃 ---------- */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 히어로 ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    margin: 18px 0 12px; padding: 26px 26px 24px;
+    border-radius: 24px; color: #fff;
+    background:
+      radial-gradient(700px 260px at 92% -30%, rgba(45, 212, 191, 0.5), transparent 65%),
+      radial-gradient(500px 240px at 6% 120%, rgba(65, 130, 230, 0.45), transparent 70%),
+      linear-gradient(135deg, #0b2447 0%, #14396a 55%, #0d4f66 100%);
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -70px; bottom: -90px;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 34px solid rgba(255, 255, 255, 0.06); pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1px;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #d6f5ff;
+  }
+  .hero h1 {
+    margin: 0 0 8px; font-size: clamp(22px, 3.3vw, 32px); font-weight: 800;
+    letter-spacing: -0.8px; line-height: 1.25; position: relative; z-index: 1;
+  }
+  .hero p {
+    margin: 0; max-width: 660px; font-size: 14.5px; line-height: 1.6;
+    color: rgba(255, 255, 255, 0.87); position: relative; z-index: 1;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; position: relative; z-index: 1; }
+  .hero-badges span {
+    font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  /* ---------- 안내 문구 ---------- */
+  .notice {
+    display: flex; gap: 9px; align-items: flex-start;
+    padding: 12px 14px; margin-bottom: 14px; border-radius: 14px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    font-size: 12.5px; line-height: 1.6;
+  }
+  .notice .ico { flex: none; font-size: 14px; line-height: 1.3; }
+  .notice strong { font-weight: 800; }
+
+  /* ---------- 필터 ---------- */
+  .filters {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .filter-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; flex-wrap: wrap; }
+  .filter-row + .filter-row { border-top: 1px dashed var(--line); }
+  .filter-label {
+    flex: 0 0 58px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.1px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+  .chip {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    cursor: pointer; line-height: 1.2; white-space: nowrap; transition: background 0.14s, border-color 0.14s, color 0.14s;
+  }
+  .chip:hover { border-color: var(--blue); }
+  .chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .chip[aria-pressed="true"] { background: #3d7bd0; border-color: #3d7bd0; color: #071120; }
+  }
+  .filter-hint { flex: 1 0 100%; margin: -3px 0 0 68px; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- 결과 바 ---------- */
+  .result-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 6px 2px 10px; font-size: 12.5px; color: var(--muted);
+  }
+  .result-bar strong { color: var(--text); font-size: 15px; font-weight: 800; }
+  .result-basis { flex: 1 1 260px; min-width: 0; line-height: 1.5; }
+  .reset-btn {
+    margin-left: auto; border: 1px solid var(--line); background: var(--surface);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .reset-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ---------- 차종 카드 그리드 ---------- */
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .car-card {
+    display: flex; flex-direction: column; text-align: left; padding: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .car-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(15, 40, 90, 0.13); border-color: #c3d4f0; }
+  .car-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  @media (prefers-color-scheme: dark) {
+    .car-card:hover { border-color: #3d5a8c; }
+  }
+  .thumb {
+    position: relative; height: 104px; overflow: hidden;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .b-hyundai { background: linear-gradient(135deg, #0b2c66 0%, #1b58b4 58%, #2b7bd6 100%); }
+  .b-genesis { background: linear-gradient(135deg, #171824 0%, #33354a 62%, #63688c 100%); }
+  .b-kia { background: linear-gradient(135deg, #16191e 0%, #313843 58%, #4d5a6b 100%); }
+  .b-renault { background: linear-gradient(135deg, #21252c 0%, #3a424e 52%, #b89600 145%); }
+  .brand-badge {
+    position: absolute; left: 12px; top: 12px; z-index: 1;
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.17); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
+    backdrop-filter: blur(4px);
+  }
+  .body-tag {
+    position: absolute; right: 12px; top: 14px; z-index: 1;
+    font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.86);
+  }
+  .car-svg { width: 76%; max-width: 210px; height: auto; display: block; margin-bottom: 2px; filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.28)); }
+  .car-svg .body-fill { fill: #f6faff; }
+  .car-svg .win-fill { fill: #17386b; opacity: 0.55; }
+  .car-svg .wheel-fill { fill: #0b1524; }
+  .car-svg .hub-fill { fill: #cbd5e1; }
+  .card-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 15px; flex: 1; }
+  .car-name { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.3; }
+  .pw-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); line-height: 1.25;
+  }
+  .tag.gas { background: #eef2f8; color: #36445c; border-color: #dbe3ef; }
+  .tag.hev { background: #e6f6ef; color: #0a6a45; border-color: #c1e7d6; }
+  .tag.ev { background: #e8f1ff; color: #1a4fc4; border-color: #c6dafb; }
+  .tag.lpg { background: #fff3df; color: #955600; border-color: #f2dbb0; }
+  @media (prefers-color-scheme: dark) {
+    .tag.gas { background: rgba(148, 163, 184, 0.14); color: #c8d3e4; border-color: rgba(148, 163, 184, 0.25); }
+    .tag.hev { background: rgba(45, 212, 191, 0.13); color: #7de8d6; border-color: rgba(45, 212, 191, 0.28); }
+    .tag.ev { background: rgba(106, 167, 255, 0.14); color: #9cc4ff; border-color: rgba(106, 167, 255, 0.3); }
+    .tag.lpg { background: rgba(245, 158, 11, 0.14); color: #f7c66b; border-color: rgba(245, 158, 11, 0.3); }
+  }
+  .card-monthly { display: flex; flex-direction: column; gap: 2px; }
+  .m-val { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--monthly); line-height: 1.25; }
+  .m-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .card-price {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding-top: 9px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted);
+  }
+  .card-price strong { color: var(--text); font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .card-price .pw-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .car-more {
+    margin-top: auto; padding-top: 4px; display: flex; justify-content: flex-end;
+    font-size: 12.5px; font-weight: 800; color: var(--blue);
+  }
+  .empty {
+    background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+    padding: 34px 18px; text-align: center; color: var(--muted); font-size: 14px;
+  }
+  .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
+  /* ---------- 푸터 ---------- */
+  .site-footer { margin: 28px 0 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+  .footer-disclaimer {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; line-height: 1.65; margin-bottom: 14px;
+  }
+  .footer-disclaimer strong { color: var(--text); }
+  .footer-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .footer-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-links a:hover { color: var(--blue); }
+  .footer-org { font-weight: 700; color: var(--text); }
+
+  /* ---------- 모달 ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; padding: 20px;
+    background: rgba(7, 14, 28, 0.58); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal {
+    width: min(980px, 100%); max-height: min(90vh, 880px);
+    background: var(--surface); border-radius: 24px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 30px 90px rgba(4, 14, 38, 0.4);
+    animation: modalPop 0.18s ease-out;
+  }
+  @keyframes modalPop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+  .modal-head { display: flex; align-items: flex-start; gap: 10px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); flex: none; }
+  .m-kicker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+  .m-kicker span {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+  }
+  .modal-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.25; }
+  .m-close {
+    margin-left: auto; flex: none; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface-2); cursor: pointer;
+    font-size: 17px; line-height: 1; display: grid; place-items: center; color: var(--muted);
+  }
+  .m-close:hover { color: var(--text); border-color: var(--blue); }
+  .m-pw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pw-chip {
+    border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    padding: 7px 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: left; line-height: 1.3;
+  }
+  .pw-chip small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .pw-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .pw-chip[aria-pressed="true"] small { color: var(--blue); }
+  .modal-content { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: 0; flex: 1; }
+  .modal-options { padding: 16px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+  .opt-group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .opt-group h3 .sub { font-size: 11.5px; font-weight: 600; margin-left: 5px; }
+  .seg { display: grid; gap: 6px; }
+  .seg.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .seg.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg button {
+    border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+    padding: 10px 4px; font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    text-align: center; transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .seg button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .seg button:hover { border-color: var(--blue); }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .seg button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .seg button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.8); }
+  @media (prefers-color-scheme: dark) {
+    .seg button[aria-pressed="true"] { background: #3d7bd0; border-color: #3d7bd0; color: #071120; }
+    .seg button[aria-pressed="true"] small { color: rgba(7, 17, 32, 0.75); }
+  }
+  .opt-hint {
+    margin: 0; font-size: 12px; color: var(--muted); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; line-height: 1.55;
+  }
+  .basis {
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    background: var(--surface-2); font-size: 12px; color: var(--muted);
+  }
+  .basis summary { cursor: pointer; font-weight: 800; color: var(--text); }
+  .basis ul { margin: 8px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
+  .modal-disclaimer { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+
+  .modal-summary {
+    background: var(--surface-2); border-left: 1px solid var(--line);
+    padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+  }
+  .sum-price { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; color: var(--muted); }
+  .sum-price strong { color: var(--text); font-size: 15px; font-weight: 800; text-align: right; }
+  .sum-monthly {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 15px; box-shadow: 0 4px 14px rgba(15, 40, 90, 0.06);
+  }
+  .sum-monthly .label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .sum-monthly .value { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.8px; color: var(--monthly); line-height: 1.25; margin-top: 1px; }
+  .sum-monthly .cond { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sum-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; min-width: 0; }
+  .sum-cell .k { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .sum-cell .v { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; margin-top: 2px; line-height: 1.3; }
+  .sum-cell .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .sum-note { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.55; }
+  .cta-group { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    text-decoration: none; border-radius: 14px; padding: 13px 12px;
+    font-size: 14px; font-weight: 800; cursor: pointer; border: 1px solid transparent; line-height: 1.3;
+  }
+  .btn.primary { background: linear-gradient(135deg, #0b2447 0%, #14507a 100%); color: #fff; box-shadow: 0 8px 20px rgba(11, 36, 71, 0.25); }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--text); font-weight: 800; font-size: 12.5px; padding: 11px 8px; }
+  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary { background: linear-gradient(135deg, #2c63a8 0%, #1a4672 100%); }
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sms-preview {
+    font-size: 11.5px; color: var(--muted); background: var(--surface);
+    border: 1px dashed var(--line); border-radius: 12px; padding: 9px 11px;
+  }
+  .sms-preview summary { cursor: pointer; font-weight: 800; color: var(--text); }
+  .sms-preview pre { margin: 7px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: #111827; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s; z-index: 200; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 900px) {
+    .nav-link { display: none; }
+  }
+  @media (max-width: 720px) {
+    .topbar-in { height: 56px; padding: 0 14px; gap: 8px; }
+    .logo-text { font-size: 14px; }
+    .phone-btn { padding: 0 11px; font-size: 12.5px; }
+    .phone-num { display: none; }
+    .phone-short { display: inline; }
+    .wrap { padding: 0 14px; }
+    .hero { margin-top: 12px; padding: 20px 16px 18px; border-radius: 20px; }
+    .hero p { font-size: 13.5px; }
+    .hero-badges span { font-size: 11.5px; padding: 4px 9px; }
+    .notice { font-size: 12px; padding: 10px 12px; }
+    .filters { padding: 8px 13px; border-radius: 18px; }
+    .filter-row { gap: 8px; padding: 8px 0; }
+    .filter-label { flex: 0 0 50px; font-size: 12px; }
+    .chip { padding: 7px 10px; font-size: 12.5px; }
+    .filter-hint { margin-left: 58px; }
+    .grid { gap: 11px; }
+    .result-bar { margin: 4px 0 8px; }
+  }
+  @media (max-width: 820px) {
+    .modal-backdrop { padding: 0; align-items: flex-end; }
+    .modal {
+      width: 100%; height: 94dvh; max-height: 94dvh;
+      border-radius: 22px 22px 0 0;
+      animation: modalSlide 0.22s ease-out;
+    }
+    @keyframes modalSlide { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+    .modal-head { padding: 14px 16px 12px; }
+    .modal-head h2 { font-size: 20px; }
+    .m-pw { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .pw-chip { flex: none; }
+    .modal-content { display: flex; flex-direction: column; min-height: 0; }
+    .modal-options { flex: 1 1 auto; min-height: 0; padding: 12px 16px 16px; gap: 13px; }
+    .modal-summary {
+      flex: none; max-height: 46dvh; overflow-y: auto;
+      border-left: 0; border-top: 1px solid var(--line);
+      padding: 11px 16px calc(12px + env(safe-area-inset-bottom));
+      gap: 7px; box-shadow: 0 -8px 24px rgba(10, 20, 40, 0.09);
+    }
+    .sum-price { font-size: 11.5px; }
+    .sum-price strong { font-size: 13.5px; }
+    .sum-monthly { padding: 9px 12px; }
+    .sum-monthly .value { font-size: 24px; }
+    .sum-monthly .cond { font-size: 11px; margin-top: 2px; }
+    .sum-cell { padding: 7px 9px; }
+    .sum-cell .v { font-size: 13.5px; }
+    .sum-cell .s { display: none; }
+    .sum-note { font-size: 10.5px; }
+    .sms-preview { display: none; }
+    .cta-group { gap: 6px; }
+    .btn.primary { padding: 12px 10px; font-size: 14px; }
+    .btn.ghost { padding: 9px 6px; font-size: 12px; }
+  }
+  @media (max-width: 380px) {
+    .car-name { font-size: 16px; }
+    .m-val { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top" aria-label="맨 위로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15l1.6-4.4A2 2 0 0 1 7.5 9h9a2 2 0 0 1 1.9 1.6L20 15"/>
+          <path d="M4 15h16v3H4z"/>
+          <circle cx="7.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+          <circle cx="16.5" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="logo-text" id="cfg-title">신차·장기렌트 예상 견적기</span>
+      <span class="badge" id="cfg-badge">시안</span>
+    </a>
+    <nav class="top-nav" aria-label="바로가기">
+      <a class="nav-link" href="../index.html#car">차종 추천기</a>
+      <a class="nav-link" href="../index.html#buy">구매방식 진단기</a>
+      <a class="nav-link" href="../checklist.html">출고 전 체크리스트</a>
+      <a class="phone-btn js-phone-link" href="tel:01063444451">
+        <span aria-hidden="true">☎</span>
+        <span class="phone-short">전화</span>
+        <span class="phone-num">010-6344-4451</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <span class="hero-kicker">현대 · 제네시스 · 기아 · 르노코리아</span>
+      <h1>차종 고르고, 조건 바꾸면 예상 견적이 바로</h1>
+      <p>공식 차량가 기준으로 차종을 살펴보고, 일시불 · 할부 · 장기렌트 · 리스 조건별 예상 월 납입금을 비교해 보세요. PC와 모바일에서 같은 조건으로 이어서 확인할 수 있습니다.</p>
+      <div class="hero-badges">
+        <span>2026년 12월 공식 가격표 기준</span>
+        <span id="hero-count">4개 브랜드 · 25개 차종</span>
+        <span>구매방식 4가지 · 기간 · 선납금 · 주행거리</span>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="ico" aria-hidden="true">ℹ️</span>
+      <span><strong>안내</strong> · <span class="js-disclaimer">공식 차량가 및 표준 금융 조건 기준의 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.</span></span>
+    </div>
+
+    <section class="filters" aria-label="차종 필터">
+      <div class="filter-row">
+        <span class="filter-label">제조사</span>
+        <div class="chips" id="brand-chips" role="group" aria-label="제조사 선택"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">차종</span>
+        <div class="chips" id="body-chips" role="group" aria-label="차종 선택"></div>
+        <p class="filter-hint" id="body-hint">‘전기·하이브리드’는 전기 또는 하이브리드 파워트레인이 있는 차종을 모아 보여줍니다.</p>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">연료</span>
+        <div class="chips" id="fuel-chips" role="group" aria-label="연료 선택"></div>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <strong id="result-count">25개 차종</strong>
+      <span class="result-basis">가격은 2026년 12월 공식 가격표 기준 · 카드의 월 납입금은 <b>장기렌트 60개월 · 보증금 0% · 연 2만km</b> 예상치입니다.</span>
+      <button type="button" class="reset-btn" id="reset-filters">필터 초기화</button>
+    </div>
+
+    <section class="grid" id="car-grid" aria-live="polite" aria-label="차종 목록"></section>
+    <div class="empty" id="empty-state" hidden>
+      <strong>조건에 맞는 차종이 없어요</strong>
+      필터를 초기화하거나 다른 조건을 선택해 보세요.
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-disclaimer">
+        <strong>유의 안내</strong> · <span class="js-disclaimer">공식 차량가 및 표준 금융 조건 기준의 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.</span>
+      </div>
+      <div class="footer-row">
+        <div>
+          <span class="footer-org" id="footer-org"></span>
+          신차·장기렌트 예상 견적기 <b id="footer-badge">(시안)</b> · 상담 문의
+          <a class="js-phone-link" href="tel:01063444451">010-6344-4451</a>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html#car">맞춤 차종 추천기</a>
+          <a href="../index.html#buy">구매방식 진단기</a>
+          <a href="../checklist.html">출고 전 체크리스트</a>
+        </div>
+      </div>
+      <p style="margin:10px 0 0; font-size:11.5px;">차량가는 제조사 공식 가격표의 대표 시작 트림 기준이며, 옵션·색상·세율·지역에 따라 달라질 수 있습니다. 취득세·등록비·탁송료·보험료 등은 조건에 따라 별도입니다.</p>
+    </footer>
+  </div>
+</main>
+
+<!-- 상세 견적 모달 -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" id="modal">
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <div class="m-kicker" id="m-kicker"></div>
+        <h2 id="m-title">차종</h2>
+        <div class="m-pw" id="m-pw" role="group" aria-label="파워트레인 선택"></div>
+      </div>
+      <button type="button" class="m-close" id="m-close" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="modal-content">
+      <div class="modal-options">
+        <section class="opt-group">
+          <h3>구매방식</h3>
+          <div class="seg cols-4" id="m-methods" role="group" aria-label="구매방식 선택"></div>
+          <p class="opt-hint" id="m-method-hint" style="margin-top:8px;"></p>
+        </section>
+
+        <section class="opt-group" id="m-term-sec">
+          <h3>기간</h3>
+          <div class="seg cols-4" id="m-terms" role="group" aria-label="기간 선택"></div>
+        </section>
+
+        <section class="opt-group" id="m-up-sec">
+          <h3 id="m-up-label">보증금</h3>
+          <div class="seg cols-4" id="m-ups" role="group" aria-label="선납금 또는 보증금 비율 선택"></div>
+        </section>
+
+        <section class="opt-group" id="m-mileage-sec">
+          <h3>연간 주행거리 <span class="sub">장기렌트 · 리스</span></h3>
+          <div class="seg cols-3" id="m-mileages" role="group" aria-label="연간 주행거리 선택"></div>
+        </section>
+
+        <details class="basis">
+          <summary>계산 기준 자세히 보기</summary>
+          <ul>
+            <li>차량가는 2026년 12월 각 제조사 공식 가격표의 대표 시작 트림 기준이며, 옵션·색상·세율에 따라 달라질 수 있습니다.</li>
+            <li>취득세는 차량가의 7%로 가정했습니다. 전기차·하이브리드·경차 등 세제혜택은 반영하지 않았습니다.</li>
+            <li>할부: 표준 금리 연 5.9% 가정, 원리금균등 상환. 보험료는 별도입니다.</li>
+            <li>장기렌트·리스: 표준 금리 연 5.5% 가정에 기간별 잔가율(36개월 62% · 48개월 54% · 60개월 47% · 72개월 41%, 연 2만km 기준 · 1만km +5%p · 3만km -5%p)을 적용한 단순 시뮬레이션입니다.</li>
+            <li>장기렌트는 취득세와 표준 보험료(월 5만 원 + 차량가의 0.15% 가정)가 월 대여료에 포함된 것으로 가정했습니다. 리스는 보험료가 별도입니다.</li>
+            <li>탁송료·등록비·번호판·썬팅 등 부대비용과 개별 금융 조건·세제혜택은 반영하지 않았습니다.</li>
+          </ul>
+        </details>
+
+        <p class="modal-disclaimer js-disclaimer">공식 차량가 및 표준 금융 조건 기준의 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.</p>
+      </div>
+
+      <aside class="modal-summary" aria-label="예상 견적 요약">
+        <div class="sum-price">
+          <span>공식 차량가</span>
+          <strong id="m-price">—</strong>
+        </div>
+
+        <div class="sum-monthly">
+          <div class="label" id="m-monthly-label">예상 월 납입금</div>
+          <div class="value" id="m-monthly">—</div>
+          <div class="cond" id="m-cond">—</div>
+        </div>
+
+        <div class="sum-grid">
+          <div class="sum-cell">
+            <div class="k">총 납부 예상액</div>
+            <div class="v" id="m-total">—</div>
+            <div class="s" id="m-total-sub">—</div>
+          </div>
+          <div class="sum-cell">
+            <div class="k">초기 비용</div>
+            <div class="v" id="m-initial">—</div>
+            <div class="s" id="m-initial-sub">—</div>
+          </div>
+        </div>
+
+        <p class="sum-note" id="m-note">—</p>
+
+        <details class="sms-preview">
+          <summary>문자에 자동 입력될 내용 보기</summary>
+          <pre id="m-sms-body"></pre>
+        </details>
+
+        <div class="cta-group">
+          <a class="btn primary" id="m-sms" href="#">이 조건으로 정식 상담 신청하기 (문자)</a>
+          <div class="btn-row">
+            <a class="btn ghost js-phone-link" id="m-call" href="tel:01063444451">전화 상담</a>
+            <button type="button" class="btn ghost" id="m-copy">문자 내용 복사</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="m-live" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     설정 CONFIG
+     - 앱 이름·배지·연락처·안내 문구만 바꾸면 다른 사업용(예: 카온컴퍼니 장기렌트)으로
+       그대로 재사용할 수 있도록 한곳에 모아 두었습니다.
+     - orgLine 에 사업자·브랜드명을 넣으면 푸터에 표시됩니다.
+     ============================================================ */
+  var CONFIG = {
+    appTitle: '신차·장기렌트 예상 견적기',
+    badge: '시안',
+    orgLine: '',
+    phoneDisplay: '010-6344-4451',
+    phoneRaw: '01063444451',
+    smsPrefix: '[신차·장기렌트 예상 견적 상담]',
+    priceBasis: '2026년 12월 공식 가격표 기준',
+    disclaimer: '공식 차량가 및 표준 금융 조건 기준의 예상 시뮬레이션이며, 정확한 프로모션·세제혜택·맞춤 견적은 정식 대면/유선 상담 시 안내됩니다.'
+  };
+
+  /* 금융 가정 (모두 '예상 시뮬레이션'용 표준 가정치) */
+  var FIN = {
+    rentRate: 0.055,
+    leaseRate: 0.055,
+    installRate: 0.059,
+    taxRate: 0.07,
+    residual: { 36: 0.62, 48: 0.54, 60: 0.47, 72: 0.41 },
+    mileageAdj: { 10000: 0.05, 20000: 0, 30000: -0.05 }
+  };
+
+  var BRANDS = {
+    hyundai: { label: '현대' },
+    genesis: { label: '제네시스' },
+    kia: { label: '기아' },
+    renault: { label: '르노코리아' }
+  };
+
+  var FUELS = {
+    gas: { label: '가솔린' },
+    hev: { label: '하이브리드' },
+    ev: { label: '전기' },
+    lpg: { label: 'LPG' }
+  };
+
+  var BODY_FILTERS = [
+    { value: 'all', label: '전체' },
+    { value: 'sedan', label: '세단' },
+    { value: 'suv', label: 'SUV·RV' },
+    { value: 'eco', label: '전기·하이브리드' }
+  ];
+
+  var METHOD_LABEL = { cash: '일시불', installment: '할부', rent: '장기렌트', lease: '리스' };
+
+  var METHOD_HINT = {
+    cash: '일시불은 기간·선납금·주행거리 조건 없이 차량가와 취득세 예상액만 계산합니다.',
+    installment: '할부는 표준 금리(연 5.9% 가정) 원리금균등 상환으로 계산하며, 주행거리와는 관계없습니다. 보험료는 별도입니다.',
+    rent: '장기렌트는 취득세와 표준 보험료(대인·대물·자차)가 월 대여료에 포함된 것으로 가정합니다.',
+    lease: '리스는 보험료가 별도이며, 취득세 예상액은 초기 비용에 반영했습니다. 만기 반납·인수 조건은 상담 시 안내합니다.'
+  };
+
+  /* ============================================================
+     차종 데이터
+     - 가격 단위: 만 원 (공식 가격표의 대표 시작 트림)
+     - pw.type: gas(가솔린) / hev(하이브리드) / ev(전기) / lpg(LPG)
+     ============================================================ */
+  var MODELS = [
+    /* ---------- 현대 ---------- */
+    { id: 'santafe', brand: 'hyundai', name: '더 뉴 싼타페', body: 'suv', bodyLabel: '중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.5 터보', price: 3856, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 4314, note: '세제혜택 전 기준' }
+    ]},
+    { id: 'grandeur', brand: 'hyundai', name: '더 뉴 그랜저', body: 'sedan', bodyLabel: '준대형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.5·3.5', price: 4245, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 4833, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'palisade', brand: 'hyundai', name: '2027 팰리세이드', body: 'suv', bodyLabel: '대형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.5 터보', price: 4478, note: '9인승 기준' },
+      { type: 'hev', name: '하이브리드 2.5 터보', price: 5077, note: '9인승 기준' }
+    ]},
+    { id: 'tucson', brand: 'hyundai', name: '디 올 뉴 투싼', body: 'suv', bodyLabel: '준중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 1.6 터보', price: 3140, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 3615, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'sonata', brand: 'hyundai', name: '2027 쏘나타 디 엣지', body: 'sedan', bodyLabel: '중형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.0·1.6 터보', price: 2876, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 2.0', price: 3328, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'avante', brand: 'hyundai', name: '디 올 뉴 아반떼', body: 'sedan', bodyLabel: '준중형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.0', price: 2398, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 1.6', price: 3042, note: '세제혜택 전 기준' }
+    ]},
+    { id: 'kona', brand: 'hyundai', name: '2027 코나', body: 'suv', bodyLabel: '소형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.0·1.6 터보', price: 2360, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 1.6', price: 2896, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'ioniq9', brand: 'hyundai', name: '2027 아이오닉 9', body: 'suv', bodyLabel: '대형 전기 SUV', pws: [
+      { type: 'ev', name: '전기 (110.3kWh)', price: 6759, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'ioniq6', brand: 'hyundai', name: '더 뉴 아이오닉 6', body: 'sedan', bodyLabel: '중형 전기 세단', pws: [
+      { type: 'ev', name: '전기 (스탠다드·롱레인지)', price: 4856, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'staria', brand: 'hyundai', name: '더 뉴 스타리아', body: 'suv', bodyLabel: '대형 MPV(RV)', pws: [
+      { type: 'lpg', name: 'LPG 3.5', price: 3259, note: '카고 3인승 스마트 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 3625, note: '카고 2인승 스마트 기준' }
+    ]},
+    { id: 'casper', brand: 'hyundai', name: '캐스퍼', body: 'suv', bodyLabel: '소형 SUV', pws: [
+      { type: 'gas', name: '가솔린 1.0', price: 1546, note: '스마트 트림 기준' }
+    ]},
+    { id: 'casper-ev', brand: 'hyundai', name: '캐스퍼 일렉트릭', body: 'suv', bodyLabel: '소형 전기 SUV', pws: [
+      { type: 'ev', name: '전기 (42kWh·49kWh)', price: 2847, note: '프리미엄 트림 · 세제혜택 후 기준' }
+    ]},
+
+    /* ---------- 제네시스 ---------- */
+    { id: 'g80', brand: 'genesis', name: '2028 G80', body: 'sedan', bodyLabel: '준대형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.5·3.5 터보', price: 6185, note: '2028년형 기준' },
+      { type: 'hev', name: '하이브리드 2.5 터보', price: 6880, note: '세제혜택 전 기준' }
+    ]},
+    { id: 'gv80', brand: 'genesis', name: '2027 GV80', body: 'suv', bodyLabel: '대형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.5·3.5 터보', price: 6985, note: '2026년 12월 공식 가격표' },
+      { type: 'hev', name: '하이브리드 2.5 터보', price: 7680, note: '2026년 12월 공식 가격표' }
+    ]},
+    { id: 'gv70', brand: 'genesis', name: '2027 GV70', body: 'suv', bodyLabel: '중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.5·3.5 터보', price: 5473, note: '2026년 12월 공식 가격표' },
+      { type: 'ev', name: '일렉트리파이드 (전기)', price: 7580, note: '세제혜택 후 기준' }
+    ]},
+
+    /* ---------- 기아 ---------- */
+    { id: 'carnival', brand: 'kia', name: '더 뉴 카니발', body: 'suv', bodyLabel: '대형 MPV(RV)', pws: [
+      { type: 'gas', name: '가솔린 3.5', price: 3686, note: '2027년형 · 9인승 프레스티지 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 4141, note: '2027년형 · 9인승 · 세제혜택 후 기준' }
+    ]},
+    { id: 'sorento', brand: 'kia', name: '더 뉴 쏘렌토', body: 'suv', bodyLabel: '중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.5 터보', price: 3641, note: '2027년형 · 5인승 프레스티지 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 3963, note: '2027년형 · 세제혜택 후 기준' }
+    ]},
+    { id: 'sportage', brand: 'kia', name: '더 뉴 스포티지', body: 'suv', bodyLabel: '준중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 1.6 터보', price: 2944, note: '2027년형 · 프레스티지 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 3436, note: '2027년형 · 세제혜택 후 기준' }
+    ]},
+    { id: 'k5', brand: 'kia', name: 'K5', body: 'sedan', bodyLabel: '중형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.0', price: 2763, note: '스마트 셀렉션 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 3334, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'k8', brand: 'kia', name: 'K8', body: 'sedan', bodyLabel: '준대형 세단', pws: [
+      { type: 'gas', name: '가솔린 2.5', price: 3731, note: '노블레스 라이트 기준' },
+      { type: 'hev', name: '하이브리드 1.6 터보', price: 4267, note: '세제혜택 후 기준' }
+    ]},
+    { id: 'ev3', brand: 'kia', name: 'EV3', body: 'suv', bodyLabel: '소형 전기 SUV', pws: [
+      { type: 'ev', name: '전기 (58.3kWh)', price: 3995, note: '에어 스탠다드 · 세제혜택 후 기준' }
+    ]},
+    { id: 'ev5', brand: 'kia', name: 'EV5', body: 'suv', bodyLabel: '준중형 전기 SUV', pws: [
+      { type: 'ev', name: '전기 (60.3kWh·롱레인지)', price: 4183, note: '2027년형 에어 스탠다드 · 세제혜택 후 기준' }
+    ]},
+    { id: 'ray', brand: 'kia', name: '레이', body: 'sedan', bodyLabel: '경차', pws: [
+      { type: 'gas', name: '가솔린 1.0', price: 1555, note: '5인승 트렌디 기준' }
+    ]},
+
+    /* ---------- 르노코리아 ---------- */
+    { id: 'filante', brand: 'renault', name: '르노 필랑트', body: 'suv', bodyLabel: '준대형 크로스오버', pws: [
+      { type: 'hev', name: '하이브리드 E-Tech 250ps', price: 4395, note: '테크노 · 세제혜택 후 기준' }
+    ]},
+    { id: 'koleos', brand: 'renault', name: '르노 그랑 콜레오스', body: 'suv', bodyLabel: '중형 SUV', pws: [
+      { type: 'gas', name: '가솔린 2.0 터보', price: 3581, note: '2027년형 테크노 기준' },
+      { type: 'hev', name: '하이브리드 E-Tech 245ps', price: 3906, note: '2027년형 테크노 · 세제혜택 후 기준' }
+    ]}
+  ];
+
+  var CAR_SVG = '<svg class="car-svg" viewBox="0 0 240 92" aria-hidden="true" focusable="false">' +
+    '<path class="body-fill" d="M14 64 C14 56 20 50 32 47 L62 42 L92 25 C104 19 138 18 156 25 L182 41 C202 44 222 49 226 58 C228 61 228 64 226 66 L214 68 L194 68 A22 22 0 0 0 152 68 L88 68 A22 22 0 0 0 46 68 L20 68 C16 68 14 66 14 64 Z"/>' +
+    '<path class="win-fill" d="M96 28 L140 26 L166 41 L70 41 Z"/>' +
+    '<circle class="wheel-fill" cx="67" cy="68" r="15"/><circle class="wheel-fill" cx="173" cy="68" r="15"/>' +
+    '<circle class="hub-fill" cx="67" cy="68" r="6.5"/><circle class="hub-fill" cx="173" cy="68" r="6.5"/>' +
+    '</svg>';
+
+  /* ============================================================
+     유틸 · 계산
+     ============================================================ */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtWon(mans) {
+    var won = Math.round(mans * 10000);
+    return won.toLocaleString('ko-KR') + '원';
+  }
+  function fmtMan(mans) {
+    var won = Math.round(mans * 10000);
+    if (won >= 10000) {
+      var man = Math.floor(won / 10000);
+      var rem = won % 10000;
+      if (rem === 0) return man.toLocaleString('ko-KR') + '만 원';
+      return man.toLocaleString('ko-KR') + '만 ' + rem.toLocaleString('ko-KR') + '원';
+    }
+    return won.toLocaleString('ko-KR') + '원';
+  }
+  function pmt(pv, annualRate, n, fv) {
+    fv = fv || 0;
+    var r = annualRate / 12;
+    var pow = Math.pow(1 + r, n);
+    return (pv - fv / pow) * r / (1 - 1 / pow);
+  }
+  function roundHundredMan(m) { return Math.round(m * 100) / 100; } /* 만원 단위 → 100원 단위 반올림 */
+
+  function calcQuote(price, method, term, upPct, mileage) {
+    var tax = price * FIN.taxRate;
+    var upfront = price * (upPct / 100);
+    if (method === 'cash') {
+      var totalCash = price + tax;
+      return { method: method, term: 0, upPct: 0, mileage: 0, tax: tax, upfront: price, monthly: 0, initial: totalCash, total: totalCash };
+    }
+    if (method === 'installment') {
+      var mInst = roundHundredMan(pmt(price - upfront, FIN.installRate, term, 0));
+      var initInst = upfront + tax;
+      return { method: method, term: term, upPct: upPct, mileage: 0, tax: tax, upfront: upfront, monthly: mInst, initial: initInst, total: initInst + mInst * term };
+    }
+    var residualRate = FIN.residual[term] + FIN.mileageAdj[mileage];
+    residualRate = Math.max(0.30, Math.min(0.70, residualRate));
+    var fv = price * residualRate;
+    var monthly, initial;
+    if (method === 'rent') {
+      /* 장기렌트: 취득세·표준 보험료가 월 대여료에 포함된 것으로 가정 */
+      monthly = pmt((price + tax) - upfront, FIN.rentRate, term, fv) + (5 + price * 0.0015);
+      initial = upfront;
+    } else {
+      /* 리스: 취득세 예상액은 초기 비용, 보험료는 별도 */
+      monthly = pmt(price - upfront, FIN.leaseRate, term, fv);
+      initial = upfront + tax;
+    }
+    monthly = roundHundredMan(monthly);
+    return { method: method, term: term, upPct: upPct, mileage: mileage, tax: tax, upfront: upfront, monthly: monthly, initial: initial, total: initial + monthly * term, residualRate: residualRate };
+  }
+
+  var state = { brand: 'all', body: 'all', fuel: 'all' };
+
+  function matches(m, s) {
+    if (s.brand !== 'all' && m.brand !== s.brand) return false;
+    if (s.body === 'sedan' && m.body !== 'sedan') return false;
+    if (s.body === 'suv' && m.body !== 'suv') return false;
+    if (s.body === 'eco' && !m.pws.some(function (p) { return p.type === 'ev' || p.type === 'hev'; })) return false;
+    if (s.fuel !== 'all' && !m.pws.some(function (p) { return p.type === s.fuel; })) return false;
+    return true;
+  }
+
+  /* 현재 필터에서 카드에 대표로 보여줄 파워트레인 (연료 필터가 있으면 그 연료 중 가장 낮은 가격) */
+  function repPw(m, s) {
+    var list = m.pws;
+    if (s.fuel !== 'all') {
+      var f = list.filter(function (p) { return p.type === s.fuel; });
+      if (f.length) list = f;
+    } else if (s.body === 'eco') {
+      var e = list.filter(function (p) { return p.type === 'ev' || p.type === 'hev'; });
+      if (e.length) list = e;
+    }
+    return list.reduce(function (a, b) { return b.price < a.price ? b : a; }, list[0]);
+  }
+
+  /* ============================================================
+     설정 반영
+     ============================================================ */
+  function applyConfig() {
+    $('cfg-title').textContent = CONFIG.appTitle;
+    $('cfg-badge').textContent = CONFIG.badge;
+    document.title = CONFIG.appTitle + ' (' + CONFIG.badge + ') | 현대·제네시스·기아·르노코리아';
+    var badgeEl = $('footer-badge');
+    if (badgeEl) badgeEl.textContent = CONFIG.badge ? '(' + CONFIG.badge + ')' : '';
+    var orgEl = $('footer-org');
+    if (orgEl) {
+      if (CONFIG.orgLine) { orgEl.textContent = CONFIG.orgLine + ' · '; orgEl.hidden = false; }
+      else { orgEl.textContent = ''; orgEl.hidden = true; }
+    }
+    var links = document.querySelectorAll('.js-phone-link');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('href', 'tel:' + CONFIG.phoneRaw);
+      if (links[i].classList.contains('phone-btn')) {
+        var num = links[i].querySelector('.phone-num');
+        if (num) num.textContent = CONFIG.phoneDisplay;
+      }
+    }
+    var callBtn = $('m-call');
+    if (callBtn) callBtn.textContent = '전화 상담 ' + CONFIG.phoneDisplay;
+    var dis = document.querySelectorAll('.js-disclaimer');
+    for (var j = 0; j < dis.length; j++) dis[j].textContent = CONFIG.disclaimer;
+    var hc = $('hero-count');
+    if (hc) hc.textContent = Object.keys(BRANDS).length + '개 브랜드 · ' + MODELS.length + '개 차종';
+  }
+
+  /* ============================================================
+     필터 렌더 · 이벤트
+     ============================================================ */
+  function renderFilterChips() {
+    var brandWrap = $('brand-chips');
+    brandWrap.innerHTML = '';
+    var brandOpts = [{ value: 'all', label: '전체' }].concat(Object.keys(BRANDS).map(function (k) { return { value: k, label: BRANDS[k].label }; }));
+    brandOpts.forEach(function (o) {
+      brandWrap.appendChild(makeChip(o.label, state.brand === o.value, function () { state.brand = o.value; syncFilters(); renderGrid(); }));
+    });
+
+    var bodyWrap = $('body-chips');
+    bodyWrap.innerHTML = '';
+    BODY_FILTERS.forEach(function (o) {
+      bodyWrap.appendChild(makeChip(o.label, state.body === o.value, function () { state.body = o.value; syncFilters(); renderGrid(); }));
+    });
+
+    var fuelWrap = $('fuel-chips');
+    fuelWrap.innerHTML = '';
+    var fuelOpts = [{ value: 'all', label: '전체' }].concat(Object.keys(FUELS).map(function (k) { return { value: k, label: FUELS[k].label }; }));
+    fuelOpts.forEach(function (o) {
+      fuelWrap.appendChild(makeChip(o.label, state.fuel === o.value, function () { state.fuel = o.value; syncFilters(); renderGrid(); }));
+    });
+    syncFilters();
+  }
+  function makeChip(label, pressed, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function syncFilters() {
+    syncChipGroup($('brand-chips'), ['all'].concat(Object.keys(BRANDS)).indexOf(state.brand));
+    syncChipGroup($('body-chips'), BODY_FILTERS.map(function (o) { return o.value; }).indexOf(state.body));
+    syncChipGroup($('fuel-chips'), ['all'].concat(Object.keys(FUELS)).indexOf(state.fuel));
+  }
+  function syncChipGroup(wrap, activeIndex) {
+    var btns = wrap.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', i === activeIndex ? 'true' : 'false');
+  }
+  function resetFilters() {
+    state = { brand: 'all', body: 'all', fuel: 'all' };
+    syncFilters();
+    renderGrid();
+  }
+
+  function renderGrid() {
+    var list = MODELS.filter(function (m) { return matches(m, state); });
+    var grid = $('car-grid');
+    $('result-count').textContent = list.length + '개 차종';
+    $('empty-state').hidden = list.length > 0;
+    if (!list.length) { grid.innerHTML = ''; return; }
+    grid.innerHTML = list.map(function (m) {
+      var pw = repPw(m, state);
+      var q = calcQuote(pw.price, 'rent', 60, 0, 20000);
+      var tags = m.pws.map(function (p) { return '<span class="tag ' + p.type + '">' + FUELS[p.type].label + '</span>'; }).join('');
+      return '<button type="button" class="car-card" data-id="' + m.id + '" aria-label="' + esc(m.name) + ' 조건별 견적 계산하기">' +
+        '<span class="thumb b-' + m.brand + '">' +
+          '<span class="brand-badge">' + BRANDS[m.brand].label + '</span>' +
+          '<span class="body-tag">' + esc(m.bodyLabel) + '</span>' +
+          CAR_SVG +
+        '</span>' +
+        '<span class="card-body">' +
+          '<span class="car-name">' + esc(m.name) + '</span>' +
+          '<span class="pw-tags">' + tags + '</span>' +
+          '<span class="card-monthly">' +
+            '<span class="m-val">월 ' + fmtMan(q.monthly) + '~</span>' +
+            '<span class="m-sub">장기렌트 60개월 · 보증금 0% · 연 2만km 기준</span>' +
+          '</span>' +
+          '<span class="card-price"><span class="pw-name">차량가 · ' + esc(pw.name) + '</span><strong>' + fmtMan(pw.price) + '~</strong></span>' +
+          '<span class="car-more">내 조건으로 계산하기 →</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* ============================================================
+     상세 견적 모달
+     ============================================================ */
+  var modal = { open: false, modelId: null, pwIndex: 0, method: 'rent', term: 60, upPct: 0, mileage: 20000 };
+  var lastFocused = null;
+
+  function currentModel() {
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === modal.modelId) return MODELS[i];
+    return null;
+  }
+
+  function openModal(modelId) {
+    var m = null;
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === modelId) m = MODELS[i];
+    if (!m) return;
+    lastFocused = document.activeElement;
+    modal.open = true;
+    modal.modelId = modelId;
+    var rp = repPw(m, state);
+    modal.pwIndex = Math.max(0, m.pws.indexOf(rp));
+    modal.method = 'rent';
+    modal.term = 60;
+    modal.upPct = 0;
+    modal.mileage = 20000;
+
+    $('m-kicker').innerHTML = '<span>' + BRANDS[m.brand].label + '</span><span>' + esc(m.bodyLabel) + '</span>';
+    $('m-title').textContent = m.name;
+
+    /* 파워트레인 칩 */
+    var pwWrap = $('m-pw');
+    pwWrap.innerHTML = '';
+    m.pws.forEach(function (p, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pw-chip';
+      b.setAttribute('aria-pressed', idx === modal.pwIndex ? 'true' : 'false');
+      b.innerHTML = esc(p.name) + '<small>' + fmtMan(p.price) + '</small>';
+      b.addEventListener('click', function () { modal.pwIndex = idx; updateModal(); });
+      pwWrap.appendChild(b);
+    });
+
+    /* 구매방식 · 기간 · 선납/보증금 · 주행거리 칩 */
+    buildSeg('m-methods', [
+      { value: 'cash', label: '일시불' },
+      { value: 'installment', label: '할부' },
+      { value: 'rent', label: '장기렌트' },
+      { value: 'lease', label: '리스' }
+    ], function () { return modal.method; }, function (v) { modal.method = v; updateModal(); });
+
+    buildSeg('m-terms', [36, 48, 60, 72].map(function (t) { return { value: t, label: t + '개월' }; }),
+      function () { return modal.term; }, function (v) { modal.term = v; updateModal(); });
+
+    buildSeg('m-ups', [0, 10, 20, 30].map(function (p) { return { value: p, label: p + '%', sub: '' }; }),
+      function () { return modal.upPct; }, function (v) { modal.upPct = v; updateModal(); });
+
+    buildSeg('m-mileages', [10000, 20000, 30000].map(function (k) { return { value: k, label: (k / 10000) + '만km' }; }),
+      function () { return modal.mileage; }, function (v) { modal.mileage = v; updateModal(); });
+
+    updateModal();
+
+    $('modal-backdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('m-close').focus(); }, 20);
+  }
+
+  function buildSeg(wrapId, items, getActive, onChange) {
+    var wrap = $(wrapId);
+    wrap.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-value', String(it.value));
+      b.innerHTML = esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '');
+      b.addEventListener('click', function () { onChange(it.value); });
+      wrap.appendChild(b);
+    });
+    wrap._getActive = getActive;
+  }
+  function syncSeg(wrapId) {
+    var wrap = $(wrapId);
+    var active = String(wrap._getActive());
+    var btns = wrap.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-value') === active ? 'true' : 'false');
+    }
+  }
+
+  function closeModal() {
+    if (!modal.open) return;
+    modal.open = false;
+    $('modal-backdrop').hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  function updateModal() {
+    var m = currentModel();
+    if (!m) return;
+    var pw = m.pws[modal.pwIndex];
+    var method = modal.method;
+    var q = calcQuote(pw.price, method, modal.term, modal.upPct, modal.mileage);
+
+    /* 파워트레인 칩 상태 */
+    var pwBtns = $('m-pw').querySelectorAll('.pw-chip');
+    for (var i = 0; i < pwBtns.length; i++) pwBtns[i].setAttribute('aria-pressed', i === modal.pwIndex ? 'true' : 'false');
+
+    /* 칩 상태 */
+    syncSeg('m-methods'); syncSeg('m-terms'); syncSeg('m-ups'); syncSeg('m-mileages');
+
+    /* 조건 영역 표시 · 라벨 */
+    var isCash = method === 'cash';
+    $('m-term-sec').hidden = isCash;
+    $('m-up-sec').hidden = isCash;
+    $('m-mileage-sec').hidden = !(method === 'rent' || method === 'lease');
+    $('m-up-label').textContent = method === 'installment' ? '선납금' : '보증금';
+    $('m-method-hint').textContent = METHOD_HINT[method];
+
+    /* 차량가 */
+    $('m-price').innerHTML = fmtMan(pw.price) + ' <small style="font-weight:600;color:var(--muted);font-size:11px;">· ' + esc(pw.note) + '</small>';
+
+    /* 월 납입금 / 일시불 */
+    if (method === 'cash') {
+      $('m-monthly-label').textContent = '일시불 예상 결제액';
+      $('m-monthly').textContent = fmtMan(q.total);
+      $('m-cond').textContent = pw.name + ' · 차량가 + 취득세 예상(7%) · 월 납입금 없음';
+    } else {
+      var upLabel = method === 'installment' ? '선납금' : '보증금';
+      var cond = pw.name + ' · ' + METHOD_LABEL[method] + ' ' + modal.term + '개월 · ' + upLabel + ' ' + modal.upPct + '%';
+      if (method === 'rent' || method === 'lease') cond += ' · 연 ' + (modal.mileage / 10000) + '만km';
+      $('m-monthly-label').textContent = '예상 월 납입금';
+      $('m-monthly').textContent = '월 ' + fmtMan(q.monthly);
+      $('m-cond').textContent = cond;
+    }
+
+    /* 총 납부 예상액 · 초기 비용 */
+    $('m-total').textContent = fmtMan(q.total);
+    $('m-initial').textContent = fmtMan(q.initial);
+    if (isCash) {
+      $('m-total-sub').textContent = '차량가 + 취득세 예상(7%)';
+      $('m-initial-sub').textContent = '차량가 + 취득세 예상(7%)';
+    } else if (method === 'installment') {
+      $('m-total-sub').textContent = '초기 비용 + 월 납입금 × ' + modal.term + '개월';
+      $('m-initial-sub').textContent = '선납금 ' + fmtMan(q.upfront) + ' + 취득세 예상';
+    } else if (method === 'rent') {
+      $('m-total-sub').textContent = '보증금 + 월 대여료 × ' + modal.term + '개월';
+      $('m-initial-sub').textContent = '보증금 ' + fmtMan(q.upfront) + ' (취득세·보험료 대여료 포함 가정)';
+    } else {
+      $('m-total-sub').textContent = '초기 비용 + 월 납입금 × ' + modal.term + '개월';
+      $('m-initial-sub').textContent = '보증금 ' + fmtMan(q.upfront) + ' + 취득세 예상';
+    }
+
+    /* 보험·세금 안내 */
+    var note;
+    if (method === 'rent') {
+      note = '보험료: 표준 보험료가 월 대여료에 포함된 것으로 가정 · 보증금은 만료 시 반환(정산)됩니다.';
+    } else if (method === 'lease') {
+      note = '보험료: 별도(개인·법인 보험) · 보증금은 만료 시 반환(정산)되며 만기 인수·반납 조건은 상담 시 안내합니다.';
+    } else {
+      note = '보험료: 별도 · 취득세는 차량가의 7% 예상치입니다.';
+    }
+    var liveText = (method === 'cash')
+      ? '일시불 예상 결제액 ' + fmtMan(q.total)
+      : '예상 월 납입금 월 ' + fmtMan(q.monthly) + ', 총 납부 예상액 ' + fmtMan(q.total);
+    $('m-note').textContent = note;
+    $('m-live').textContent = liveText;
+
+    /* 문자 링크 */
+    var smsBody = buildSmsBody(m, pw, q);
+    $('m-sms-body').textContent = smsBody;
+    $('m-sms').setAttribute('href', 'sms:' + CONFIG.phoneRaw + '?body=' + encodeURIComponent(smsBody));
+  }
+
+  function buildSmsBody(m, pw, q) {
+    var lines = [];
+    lines.push(CONFIG.smsPrefix);
+    lines.push('차종: ' + BRANDS[m.brand].label + ' ' + m.name + ' / ' + pw.name);
+    lines.push('구매방식: ' + METHOD_LABEL[modal.method]);
+    if (modal.method === 'cash') {
+      lines.push('공식 차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
+      lines.push('일시불 예상 결제액(취득세 7% 예상 포함): ' + fmtMan(q.total));
+    } else {
+      lines.push('기간: ' + modal.term + '개월');
+      if (modal.method === 'installment') lines.push('선납금: ' + modal.upPct + '% (' + fmtMan(q.upfront) + ')');
+      else lines.push('보증금: ' + modal.upPct + '% (' + fmtMan(q.upfront) + ')');
+      if (modal.method === 'rent' || modal.method === 'lease') lines.push('연간 주행거리: ' + (modal.mileage / 10000) + '만km');
+      lines.push('공식 차량가: ' + fmtMan(pw.price) + ' (' + pw.note + ')');
+      lines.push('예상 월 납입금: ' + fmtMan(q.monthly));
+      lines.push('총 납부 예상액: ' + fmtMan(q.total));
+      lines.push('초기 비용: ' + fmtMan(q.initial));
+    }
+    lines.push('※ 예상 시뮬레이션 조건이며, 정식 상담을 신청합니다.');
+    return lines.join('\n');
+  }
+
+  /* ============================================================
+     복사 · 토스트
+     ============================================================ */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2000);
+  }
+  function copySmsBody() {
+    var text = $('m-sms-body').textContent;
+    function done() { showToast('문자 내용을 복사했어요. 문자 앱에서 붙여넣어 주세요.'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('복사가 되지 않았어요. 내용을 길게 눌러 복사해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ============================================================
+     초기화 · 이벤트 연결
+     ============================================================ */
+  applyConfig();
+  renderFilterChips();
+  renderGrid();
+
+  $('reset-filters').addEventListener('click', resetFilters);
+
+  $('car-grid').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.car-card') : null;
+    if (card) openModal(card.getAttribute('data-id'));
+  });
+
+  $('m-close').addEventListener('click', closeModal);
+  $('modal-backdrop').addEventListener('click', function (e) {
+    if (e.target === $('modal-backdrop')) closeModal();
+  });
+  $('m-copy').addEventListener('click', copySmsBody);
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal.open) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var focusables = $('modal').querySelectorAll('button, a[href], summary, [tabindex]:not([tabindex="-1"])');
+      var vis = [];
+      for (var i = 0; i < focusables.length; i++) {
+        var el = focusables[i];
+        if (el.offsetParent !== null) vis.push(el);
+      }
+      if (!vis.length) return;
+      var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
