@@ -985,17 +985,6 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     c.beginPath(); c.moveTo(cx - r * 0.95, cy + r * 0.05); c.lineTo(cx - r * 0.25, cy + r * 0.7); c.lineTo(cx + r * 1.0, cy - r * 0.65); c.stroke(); c.restore();
   }
 
-  function secHeaderBlock(title, sub) {
-    return {
-      h: 26, gap: 10, keepNext: true,
-      draw: function (cc, y) {
-        cc.fillStyle = RC.GOLD; rr(cc, RC.PAD, y + 5, 4, 16, 2); cc.fill();
-        txt(cc, title, RC.PAD + 11, y + 13, 800, 14.5, RC.NAVY);
-        if (sub) txt(cc, sub, RC.W - RC.PAD, y + 13, 700, 10.5, RC.SOFT, 'right');
-      }
-    };
-  }
-
   function buildBlocks(c, d) {
     var PAD = RC.PAD, W = RC.W, CW = RC.CW;
     var B = [];
@@ -1004,51 +993,51 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
     /* 히어로 */
     B.push({
-      h: 146, gap: 0,
+      h: 120, gap: 0,
       draw: function (cc, y) {
-        var g = cc.createLinearGradient(0, y, W, y + 146);
+        var g = cc.createLinearGradient(0, y, W, y + 120);
         g.addColorStop(0, '#0B1220'); g.addColorStop(0.5, '#0F172A'); g.addColorStop(1, '#17233B');
-        cc.fillStyle = g; cc.fillRect(0, y, W, 146);
-        var rg = cc.createRadialGradient(W - 80, y + 20, 0, W - 80, y + 20, 190);
+        cc.fillStyle = g; cc.fillRect(0, y, W, 120);
+        var rg = cc.createRadialGradient(W - 80, y + 16, 0, W - 80, y + 16, 170);
         rg.addColorStop(0, 'rgba(212,175,55,0.34)'); rg.addColorStop(1, 'rgba(212,175,55,0)');
-        cc.fillStyle = rg; cc.fillRect(0, y, W, 146);
-        cc.fillStyle = 'rgba(212,175,55,0.75)'; cc.fillRect(0, y + 145, W, 1);
-        txt(cc, '영업 내부용 · 계약 전 체크 기록', PAD, y + 30, 700, 11, '#C7D2E3');
-        txt(cc, '계약 전 고객 리스크 체크', PAD, y + 63, 800, 24, '#FFFFFF');
-        txt(cc, '전화 · 문자·카톡 · 대면 미팅·계약 — 3단계 행동 신호 점검', PAD, y + 93, 500, 12.5, '#C7D2E3');
+        cc.fillStyle = rg; cc.fillRect(0, y, W, 120);
+        cc.fillStyle = 'rgba(212,175,55,0.75)'; cc.fillRect(0, y + 119, W, 1);
+        txt(cc, '영업 내부용 · 계약 전 체크 기록', PAD, y + 24, 700, 10.5, '#C7D2E3');
+        txt(cc, '계약 전 고객 리스크 체크', PAD, y + 52, 800, 23, '#FFFFFF');
+        txt(cc, '전화 · 문자·카톡 · 대면 미팅·계약 — 3단계 행동 신호 점검', PAD, y + 78, 500, 12, '#C7D2E3');
         var meta = (d.alias ? '별칭 ' + d.alias + '  ·  ' : '') + '상담일 ' + d.date;
-        txt(cc, meta, PAD, y + 120, 700, 12, '#E8C65A');
+        txt(cc, meta, PAD, y + 102, 700, 11.5, '#E8C65A');
       }
     });
 
     /* 결과 요약 카드 */
     (function () {
-      var pad = 18;
+      var pad = 14;
       var vLines = wrapText(c, L.verdict, innerW, 700, 13.2);
       var note = ev.weightedClear ? '가중 신호 감지 — 서면 회피 또는 말 뒤집기(DARVO)가 뚜렷함으로 체크되어, 총점과 무관하게 최소 옐로 이상으로 판정했습니다.' : '';
       var nLines = note ? wrapText(c, note, innerW - 22, 600, 11.3) : [];
-      var h = pad + 36 + 8 + vLines.length * 21 + 12 + 30 + 8 + 16 + (nLines.length ? 10 + nLines.length * 16 + 4 : 0) + pad;
+      var h = pad + 32 + 6 + vLines.length * 20 + 8 + 26 + 6 + 14 + (nLines.length ? 8 + nLines.length * 15 + 4 : 0) + pad;
       B.push({
-        h: h, gap: 14,
+        h: h, gap: 12,
         draw: function (cc, y) {
           var x = PAD, w = CW;
           cc.fillStyle = '#FFFFFF'; rr(cc, x, y, w, h, 18); cc.fill();
           cc.strokeStyle = lv.line; cc.lineWidth = 1.6; rr(cc, x + 0.8, y + 0.8, w - 1.6, h - 1.6, 17.4); cc.stroke();
 
-          var ix = x + pad + 17, iy = y + pad + 17;
-          cc.fillStyle = lv.bar; cc.beginPath(); cc.arc(ix, iy, 17, 0, Math.PI * 2); cc.fill();
-          if (lv.ic === 'check') drawCheck(cc, ix, iy, 8.5, '#FFFFFF');
-          else if (lv.ic === 'warn') txt(cc, '!', ix, iy + 1, 800, 22, '#FFFFFF', 'center');
+          var ix = x + pad + 15, iy = y + pad + 16;
+          cc.fillStyle = lv.bar; cc.beginPath(); cc.arc(ix, iy, 15, 0, Math.PI * 2); cc.fill();
+          if (lv.ic === 'check') drawCheck(cc, ix, iy, 7.5, '#FFFFFF');
+          else if (lv.ic === 'warn') txt(cc, '!', ix, iy + 1, 800, 20, '#FFFFFF', 'center');
           else {
-            cc.strokeStyle = '#FFFFFF'; cc.lineWidth = 3.2; cc.lineCap = 'round';
-            cc.beginPath(); cc.moveTo(ix - 7, iy - 7); cc.lineTo(ix + 7, iy + 7); cc.moveTo(ix + 7, iy - 7); cc.lineTo(ix - 7, iy + 7); cc.stroke();
+            cc.strokeStyle = '#FFFFFF'; cc.lineWidth = 3; cc.lineCap = 'round';
+            cc.beginPath(); cc.moveTo(ix - 6, iy - 6); cc.lineTo(ix + 6, iy + 6); cc.moveTo(ix + 6, iy - 6); cc.lineTo(ix - 6, iy + 6); cc.stroke();
           }
-          txt(cc, lv.name, x + pad + 46, y + pad + 17, 800, 18, lv.fg);
-          txt(cc, '총점 ' + ev.total + ' / 32', x + w - pad, y + pad + 17, 800, 12.5, RC.MUTED, 'right');
+          txt(cc, lv.name, x + pad + 42, y + pad + 16, 800, 17.5, lv.fg);
+          txt(cc, '총점 ' + ev.total + ' / 32', x + w - pad, y + pad + 16, 800, 12.5, RC.MUTED, 'right');
 
-          var cy = y + pad + 36 + 8;
-          vLines.forEach(function (ln, i) { txt(cc, ln, x + pad, cy + i * 21 + 10.5, 700, 13.2, RC.NAVY); });
-          cy += vLines.length * 21 + 12;
+          var cy = y + pad + 32 + 6;
+          vLines.forEach(function (ln, i) { txt(cc, ln, x + pad, cy + i * 20 + 10, 700, 13.2, RC.NAVY); });
+          cy += vLines.length * 20 + 8;
 
           var mx = x + pad, mww = innerW;
           cc.fillStyle = '#EEF2F7'; rr(cc, mx, cy, mww, 10, 5); cc.fill();
@@ -1058,19 +1047,19 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           var t1 = mx + Math.round(mww * 5 / 32), t2 = mx + Math.round(mww * 13 / 32);
           cc.fillRect(t1 - 1, cy - 2, 2, 14);
           cc.fillRect(t2 - 1, cy - 2, 2, 14);
-          txt(cc, '주의 5', t1, cy + 22, 700, 10, RC.SOFT);
-          txt(cc, '보류 13', t2, cy + 22, 700, 10, RC.SOFT);
-          txt(cc, '32', mx + mww, cy + 22, 700, 10, RC.SOFT, 'right');
-          cy += 30 + 8;
+          txt(cc, '주의 5', t1, cy + 20, 700, 10, RC.SOFT);
+          txt(cc, '보류 13', t2, cy + 20, 700, 10, RC.SOFT);
+          txt(cc, '32', mx + mww, cy + 20, 700, 10, RC.SOFT, 'right');
+          cy += 26 + 6;
 
           var stat = '뚜렷함 ' + ev.clear + '  ·  애매함 ' + ev.amb + '  ·  가중 신호 ' + (ev.weightedClear ? '감지' : '없음');
-          txt(cc, stat, x + pad, cy + 8, 700, 11.5, RC.MUTED);
-          cy += 16;
+          txt(cc, stat, x + pad, cy + 7, 700, 11.5, RC.MUTED);
+          cy += 14;
           if (nLines.length) {
-            cy += 10;
+            cy += 8;
             cc.fillStyle = ev.level === 'red' ? '#FEECEC' : '#FEF3C7';
-            rr(cc, x + pad, cy, innerW, nLines.length * 16 + 4, 8); cc.fill();
-            nLines.forEach(function (ln, i) { txt(cc, ln, x + pad + 11, cy + 2 + i * 16 + 8, 600, 11.3, ev.level === 'red' ? '#991B1B' : '#92400E'); });
+            rr(cc, x + pad, cy, innerW, nLines.length * 15 + 4, 8); cc.fill();
+            nLines.forEach(function (ln, i) { txt(cc, ln, x + pad + 11, cy + 2 + i * 15 + 7.5, 600, 11.3, ev.level === 'red' ? '#991B1B' : '#92400E'); });
           }
         }
       });
@@ -1079,58 +1068,58 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     /* 판정 근거 */
     B.push(secHeaderBlock('판정 근거', ev.trig.length ? '신호 ' + ev.trig.length + '건' : '없음'));
     if (!ev.trig.length) {
-      B.push({ h: 24, gap: 2, draw: function (cc, y) { txt(cc, '기록된 위험 신호가 없습니다. 응대 흐름을 계속 지켜보세요.', PAD, y + 12, 600, 12.2, RC.MUTED); } });
+      B.push({ h: 22, gap: 2, draw: function (cc, y) { txt(cc, '기록된 위험 신호가 없습니다. 응대 흐름을 계속 지켜보세요.', PAD, y + 11, 600, 12.2, RC.MUTED); } });
     } else {
       ev.trig.forEach(function (t) {
         B.push({
-          h: 25, gap: 0,
+          h: 24, gap: 0,
           draw: function (cc, y) {
             var v = t.v, it = t.it;
             cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
-            cc.beginPath(); cc.arc(PAD + 4, y + 12.5, 3.5, 0, Math.PI * 2); cc.fill();
+            cc.beginPath(); cc.arc(PAD + 4, y + 12, 3.5, 0, Math.PI * 2); cc.fill();
             var right = (v === 2 ? '뚜렷함' : '애매함') + ' · ' + AX_PDF[it.axis].l + ' · ' + it.stage + '단계';
             var rw = mw(cc, right, 700, 10.2);
             var label = it.code + ' · ' + it.title;
-            txt(cc, fitText(cc, label, CW - 18 - rw - 12, 700, 12.2), PAD + 14, y + 12.5, 700, 12.2, RC.NAVY);
-            txt(cc, right, W - PAD, y + 12.5, 700, 10.2, v === 2 ? '#B91C1C' : '#92400E', 'right');
+            txt(cc, fitText(cc, label, CW - 18 - rw - 12, 700, 12.2), PAD + 14, y + 12, 700, 12.2, RC.NAVY);
+            txt(cc, right, W - PAD, y + 12, 700, 10.2, v === 2 ? '#B91C1C' : '#92400E', 'right');
           }
         });
       });
       var axParts = [];
       ['shift', 'manip', 'bound', 'resp'].forEach(function (k) { if (ev.perAxis[k] > 0) axParts.push(AX_PDF[k].l + ' ' + ev.perAxis[k]); });
       if (axParts.length) {
-        B.push({ h: 22, gap: 2, draw: function (cc, y) { txt(cc, '축별 점수 — ' + axParts.join('  ·  '), PAD, y + 11, 600, 11, RC.MUTED); } });
+        B.push({ h: 20, gap: 2, draw: function (cc, y) { txt(cc, '축별 점수 — ' + axParts.join('  ·  '), PAD, y + 10, 600, 11, RC.MUTED); } });
       }
     }
 
     /* 체크 내역 */
     B.push(secHeaderBlock('체크 내역', '16문항 · 3단계'));
     STAGES.forEach(function (st) {
-      var h = 28 + st.items.length * 24 + 10;
+      var h = 26 + st.items.length * 22 + 6;
       B.push({
-        h: h, gap: 6,
+        h: h, gap: 5,
         draw: function (cc, y) {
-          cc.fillStyle = RC.NAVY; rr(cc, PAD, y + 4, 46, 20, 6); cc.fill();
-          txt(cc, st.no + '단계', PAD + 23, y + 14.3, 800, 10.5, '#E8C65A', 'center');
-          txt(cc, st.name + ' — ' + st.sub, PAD + 54, y + 14, 800, 12.2, RC.NAVY);
+          cc.fillStyle = RC.NAVY; rr(cc, PAD, y + 2, 44, 19, 6); cc.fill();
+          txt(cc, st.no + '단계', PAD + 22, y + 12, 800, 10.3, '#E8C65A', 'center');
+          txt(cc, st.name + ' — ' + st.sub, PAD + 52, y + 12, 800, 12.2, RC.NAVY);
           var stTotal = 0;
           st.items.forEach(function (it) { stTotal += (d.state[it.id] || 0); });
-          txt(cc, stTotal > 0 ? stTotal + '점' : '0점', W - PAD, y + 14, 800, 11, stTotal > 0 ? RC.WARN : RC.SOFT, 'right');
+          txt(cc, stTotal > 0 ? stTotal + '점' : '0점', W - PAD, y + 12, 800, 11, stTotal > 0 ? RC.WARN : RC.SOFT, 'right');
           st.items.forEach(function (it, i) {
-            var ry = y + 28 + i * 24, v = d.state[it.id] || 0;
-            cc.fillStyle = AX_PDF[it.axis].c; cc.beginPath(); cc.arc(PAD + 4, ry + 12, 3.2, 0, Math.PI * 2); cc.fill();
-            txt(cc, it.code, PAD + 14, ry + 12, 700, 10.3, RC.SOFT);
-            var chipW = 48;
-            var maxW = CW - 48 - chipW - 10;
-            txt(cc, fitText(cc, it.title, maxW, 700, 12.2), PAD + 48, ry + 12, 700, 12.2, RC.NAVY);
+            var ry = y + 26 + i * 22, v = d.state[it.id] || 0;
+            cc.fillStyle = AX_PDF[it.axis].c; cc.beginPath(); cc.arc(PAD + 4, ry + 11, 3.2, 0, Math.PI * 2); cc.fill();
+            txt(cc, it.code, PAD + 14, ry + 11, 700, 10.3, RC.SOFT);
+            var chipW = 46;
+            var maxW = CW - 46 - chipW - 10;
+            txt(cc, fitText(cc, it.title, maxW, 700, 12.2), PAD + 46, ry + 11, 700, 12.2, RC.NAVY);
             if (v === 0) {
-              txt(cc, '없음', W - PAD, ry + 12, 600, 10.5, RC.SOFT, 'right');
+              txt(cc, '없음', W - PAD, ry + 11, 600, 10.5, RC.SOFT, 'right');
             } else {
               cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
-              rr(cc, W - PAD - chipW, ry + 3, chipW, 18, 9); cc.fill();
-              txt(cc, v === 2 ? '뚜렷함' : '애매함', W - PAD - chipW / 2, ry + 12.3, 800, 10, '#FFFFFF', 'center');
+              rr(cc, W - PAD - chipW, ry + 2, chipW, 17, 8.5); cc.fill();
+              txt(cc, v === 2 ? '뚜렷함' : '애매함', W - PAD - chipW / 2, ry + 11.2, 800, 10, '#FFFFFF', 'center');
             }
-            cc.fillStyle = RC.LINE2; cc.fillRect(PAD + 14, ry + 23, CW - 14, 1);
+            cc.fillStyle = RC.LINE2; cc.fillRect(PAD + 14, ry + 21.5, CW - 14, 1);
           });
         }
       });
@@ -1140,16 +1129,16 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var stepLines = [];
     L.steps.forEach(function (s) { stepLines.push(wrapText(c, s, CW - 24, 600, 12.2)); });
     var guideH = 0;
-    stepLines.forEach(function (ls) { guideH += ls.length * 19 + 7; });
+    stepLines.forEach(function (ls) { guideH += ls.length * 18 + 5; });
     B.push(secHeaderBlock('권장 대응', L.guideTag));
     B.push({
       h: guideH + 2, gap: 2,
       draw: function (cc, y) {
         var cy = y;
         stepLines.forEach(function (ls) {
-          cc.fillStyle = RC.GOLD; cc.beginPath(); cc.arc(PAD + 5, cy + 9.5, 3, 0, Math.PI * 2); cc.fill();
-          ls.forEach(function (ln, i) { txt(cc, ln, PAD + 16, cy + i * 19 + 9.5, 600, 12.2, RC.NAVY3); });
-          cy += ls.length * 19 + 7;
+          cc.fillStyle = RC.GOLD; cc.beginPath(); cc.arc(PAD + 5, cy + 9, 3, 0, Math.PI * 2); cc.fill();
+          ls.forEach(function (ln, i) { txt(cc, ln, PAD + 16, cy + i * 18 + 9, 600, 12.2, RC.NAVY3); });
+          cy += ls.length * 18 + 5;
         });
       }
     });
@@ -1194,11 +1183,22 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var noteTxt = '판단 기준은 말투(DISC 유형)가 아니라 존중의 유무와 기록·책임 태도입니다. 이 리포트는 이 기기 안에서만 생성되었습니다.';
     var nL = wrapText(c, noteTxt, CW, 500, 10.5);
     B.push({
-      h: nL.length * 15 + 8, gap: 14, tail: true,
-      draw: function (cc, y) { nL.forEach(function (ln, i) { txt(cc, ln, PAD, y + i * 15 + 7.5, 500, 10.5, RC.SOFT); }); }
+      h: nL.length * 15 + 6, gap: 10, tail: true,
+      draw: function (cc, y) { nL.forEach(function (ln, i) { txt(cc, ln, PAD, y + i * 15 + 6.5, 500, 10.5, RC.SOFT); }); }
     });
 
     return B;
+  }
+
+  function secHeaderBlock(title, sub) {
+    return {
+      h: 24, gap: 8, keepNext: true,
+      draw: function (cc, y) {
+        cc.fillStyle = RC.GOLD; rr(cc, RC.PAD, y + 4, 4, 15, 2); cc.fill();
+        txt(cc, title, RC.PAD + 11, y + 12, 800, 14.5, RC.NAVY);
+        if (sub) txt(cc, sub, RC.W - RC.PAD, y + 12, 700, 10.5, RC.SOFT, 'right');
+      }
+    };
   }
 
   function paginateBlocks(blocks) {
