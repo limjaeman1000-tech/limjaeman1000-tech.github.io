@@ -8,7 +8,7 @@
 <title>신차 정밀 검수 리포트 · 현장 입력 도구</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/report.css">
+<link rel="stylesheet" href="assets/report.css?v=20261223">
 <style>
   /* ===== 현장 입력 도구 전용 ===== */
   [hidden] { display: none !important; }
@@ -124,8 +124,8 @@
   .f-label {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 4px;
     margin-bottom: 5px;
     font-size: 12.5px;
     font-weight: 800;
@@ -1061,6 +1061,9 @@
           '본 리포트는 인도 전 차량 상태를 점검한 기록이며, 실제 차량 상태는 인도 시점에 최종 확인됩니다.' +
         '</footer>' +
       '</main>';
+
+    // PDF로 저장했을 때 파일 이름이 리포트 제목이 되도록
+    document.title = '신차 정밀 검수 리포트 · ' + d.car + ' · ' + d.customer + ' 님';
   }
 
   /* 전체 펼치기(미리보기) */
@@ -1094,6 +1097,7 @@
     $('btn-preview-label').textContent = '리포트 미리보기';
     $('btn-preview').classList.add('t-btn-gold');
     $('btn-preview').classList.remove('t-btn-ghost');
+    document.title = '신차 정밀 검수 리포트 · 현장 입력 도구';
     window.scrollTo(0, 0);
   }
   $('btn-preview').addEventListener('click', function () {
