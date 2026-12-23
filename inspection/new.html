@@ -1432,7 +1432,7 @@
     /* ----- 섹션 헤드 ----- */
     function secHead(title, sub, gap) {
       return {
-        gap: gap == null ? 18 : gap, h: 30,
+        gap: gap == null ? 18 : gap, h: 30, keepNext: true,
         draw: function (c, y) {
           var mid = y + 15;
           var bg = c.createLinearGradient(0, mid - 8, 0, mid + 8);
@@ -1658,10 +1658,15 @@
     var y = 0;
     var CONT_TOP = 54;
     var BOTTOM = RC.PAGE_H - 40;
-    blocks.forEach(function (b) {
+    blocks.forEach(function (b, bi) {
       var pageTop = pIdx === 0 ? 0 : CONT_TOP;
       var gap = (y === pageTop) ? 0 : (b.gap || 0);
-      if (y + gap + b.h > BOTTOM && y > pageTop) {
+      var need = gap + b.h;
+      if (b.keepNext && bi + 1 < blocks.length) {
+        var nb = blocks[bi + 1];
+        need += (nb.gap || 0) + nb.h;
+      }
+      if (y + need > BOTTOM && y > pageTop) {
         pIdx++;
         pages.push([]);
         pageTop = CONT_TOP;
