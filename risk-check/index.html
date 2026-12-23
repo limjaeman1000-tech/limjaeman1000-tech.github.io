@@ -635,21 +635,21 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '정성 설명엔 무반응, 필요할 때만 툭 호출',
           desc: '시간을 들여 자세히 정리해 보내도 감사·수고 인사 없이 묵묵부답이다가, 본인이 궁금한 게 생길 때만 짧은 질문 하나를 툭 던집니다.',
           concept: '비대칭 존중 · Asymmetric Respect',
-          why: '상대의 노력을 당연한 기본 기능(자동응답)처럼 소비하는 신호입니다. 이런 관계는 문제가 생겼을 때 배려 없이 차갑게 돌변하기 쉽습니다.' }
-      ]
-    },
-    {
-      no: 3, name: '대면 미팅 · 계약', sub: '장소 · 동행 · 실제 행동 중심',
-      items: [
-        { id: '3-1', code: '3-1', group: 'respect', weight: true,
+          why: '상대의 노력을 당연한 기본 기능(자동응답)처럼 소비하는 신호입니다. 이런 관계는 문제가 생겼을 때 배려 없이 차갑게 돌변하기 쉽습니다.' },
+        { id: '2-6', code: '2-6', group: 'respect', weight: true,
           axis: '상호성 결여',
           short: '장소·시간 배려 0%',
           title: '장소 배려 0% · 시간/장소 잦은 변경',
           desc: '커피 한 잔 사기는 싫고 자존심은 있어 편의점·야외·차 근처처럼 대충 장소를 잡거나, 약속 시간·장소를 수시로 바꿉니다.',
           tip: '뚜렷함 시 최소 옐로!',
           concept: '저상호성 · 시간 존중 결여 (Low Reciprocity)',
-          why: '시간과 공간을 나누는 기본 배려가 없는 태도는 계약·출고 과정에서도 그대로 ‘내 편의만’ 챙기는 행동으로 이어지기 쉽습니다.' },
-        { id: '3-2', code: '3-2', group: 'account', weight: true,
+          why: '시간과 공간을 나누는 기본 배려가 없는 태도는 계약·출고 과정에서도 그대로 ‘내 편의만’ 챙기는 행동으로 이어지기 쉽습니다.' }
+      ]
+    },
+    {
+      no: 3, name: '대면 미팅 · 계약', sub: '장소 · 동행 · 실제 행동 중심',
+      items: [
+        { id: '3-1', code: '3-1', group: 'account', weight: true,
           axis: '책임 분산',
           short: '다수 동행 위험 신호',
           title: '부부·가족·지인 등 다수 동행 (다수 동행 자체가 위험)',
@@ -657,12 +657,12 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           tip: '뚜렷함 시 최소 옐로!',
           concept: '다수 동행 · 결정권 분산 (Diffusion of Responsibility)',
           why: '다수 동행 자체가 위험 신호입니다. 계약자와 실제 결정권자가 다르면 합의가 쉽게 뒤집히고, 출고 때 동반자 한마디로 예상치 못한 추가 요구가 터집니다.' },
-        { id: '3-3', code: '3-3', group: 'control', weight: false,
+        { id: '3-2', code: '3-2', group: 'control', weight: false,
           axis: '우회 특권',
-          title: '미팅 중 하나 들어주면 계속 얹기 (살라미 전술 · 요구 에스컬레이션)',
-          desc: '처음에 “이거 하나만” 하고 받아내면 끝이 아니라, “아 그리고 이것도… 하나만 더…”라며 미팅 내내 야금야금 추가 혜택을 계속 얹어 달라고 요구합니다.',
+          title: '미팅에서 추가 요구를 하나 얹어 달라고 함 (살라미 전술 · 첫 양보 위험)',
+          desc: '처음 합의된 조건 외에 “매트 해주세요”, “이거 하나만 해주세요”라고 얹기 시작합니다. 한 번이라도 들어주는 순간 기준선이 무너져 그 뒤 요구가 눈덩이처럼 커지기 쉽습니다. 일어나서 나가기 직전에 “아 맞다, 이것도…” 하고 툭 얹는 막판 요구(문고리 효과)도 같은 패턴입니다.',
           concept: '살라미 전술 · 요구 에스컬레이션 (Salami Slicing / Incremental Demands)',
-          why: '한 번 선을 양보하면 기준이 사라져 출고 직전까지 요구가 눈덩이처럼 불어납니다. 처음부터 ‘되는 것 / 안 되는 것’의 선을 단단히 그어야 하는 대표 유형입니다.' }
+          why: '‘계속’ 얹을 때가 아니라 첫 하나를 양보하는 바로 그 순간 주도권이 넘어갑니다. 처음부터 ‘되는 것 / 안 되는 것’의 선을 단단히 그어야 합니다.' }
       ]
     }
   ];
@@ -756,7 +756,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       level = 'yellow';
       if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
       if (clear >= 2) reasons.push('뚜렷함 2개 이상');
-      if (anyW) reasons.push('가중 신호(3-1·3-2) 뚜렷함');
+      if (anyW) reasons.push('가중 신호(2-6·3-1) 뚜렷함');
     } else {
       level = 'green';
     }
@@ -868,7 +868,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     /* 판정 기준 */
     html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ALL.length + '문항 · ' + MAX + '점</em></h3><ul class="rule-list">' +
       '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 7 이상)</li>' +
-      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 3-1/3-2 중 1개라도 뚜렷</li>' +
+      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 2-6/3-1 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
 
