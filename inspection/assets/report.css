@@ -726,7 +726,13 @@ details.sec[open] .chev { transform: rotate(180deg); }
   .hero::before { display: none; }
   .lift { margin-top: 14px !important; }
   .wrap { max-width: none; padding: 0 2mm 0; }
-  .card, .list, .principles { box-shadow: none !important; break-inside: avoid; }
+  .card, .principles { box-shadow: none !important; break-inside: avoid; }
+  .list { box-shadow: none !important; break-inside: auto; }
+  .sec-head { break-after: avoid; }
+  .gallery { break-inside: avoid; }
+  .keep-note { display: none !important; }
+  .site-footer { break-inside: avoid; }
+  details.sec + details.sec { break-before: auto; }
   .verdict, .pill, .sec-no, .badge-main, .badge-sample, .hero-emblem, .principle-no, .keep-note, .sec-note {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
