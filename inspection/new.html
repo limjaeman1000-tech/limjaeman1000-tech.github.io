@@ -534,7 +534,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">복사되었어요 ✓</div>
+<div class="toast" id="toast" role="status" aria-live="polite">PDF 저장 완료 ✓</div>
 
 <!-- 라이트박스 -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="검수 사진 크게 보기" hidden>
@@ -979,14 +979,19 @@
     var dx = t.clientX - lbGesture.sx, dy = t.clientY - lbGesture.sy;
     var moved = lbGesture.moved;
     lbGesture = null;
-    if (LBZ.s > 1) { lbClamp(); lbApply(); return; }
     if (moved) {
+      if (LBZ.s > 1) { lbClamp(); lbApply(); return; }
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) renderLb(cur + (dx < 0 ? 1 : -1));
       return;
     }
     var now = Date.now();
-    if (now - lbLastTap < 320) { lbLastTap = 0; lbZoomAt(t.clientX, t.clientY, 2.5); return; }
+    if (now - lbLastTap < 320) {
+      lbLastTap = 0;
+      if (LBZ.s > 1) lbResetZoom(); else lbZoomAt(t.clientX, t.clientY, 2.5);
+      return;
+    }
     lbLastTap = now;
+    if (LBZ.s > 1) { lbClamp(); lbApply(); }
   }, { passive: true });
   lbStage.addEventListener('click', function (e) { if (e.target === lbStage) closeLb(); });
   lbStage.addEventListener('dblclick', function (e) {

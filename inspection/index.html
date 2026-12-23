@@ -234,7 +234,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">링크가 복사되었어요 ✓</div>
+<div class="toast" id="toast" role="status" aria-live="polite">PDF 저장 완료 ✓</div>
 
 <!-- 라이트박스 -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="검수 사진 크게 보기" hidden>
@@ -246,7 +246,7 @@
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
-<script type="application/json" id="report-data">{"kind": "newcar-inspection-report", "shop": "라온샵", "sample": true, "slug": "sample", "customer": "김*수", "car": "투싼 가솔린 인스퍼레이션", "color": "에코트로닉 그레이 / 블랙", "vin": "K********* ******", "date": "2026-12-23", "verdict": {"exceptions": 0, "text": "전 항목 양호 · 특이사항 0건"}, "items": [{"no": 1, "title": "기본 정보 및 서류·지급품", "status": "ok", "ok_label": "일치", "memo": ""}, {"no": 2, "title": "외부 상태 (전면·측면·후면)", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 3, "title": "휠 / 타이어", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 4, "title": "트렁크 및 주유구·충전구", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 5, "title": "실내 가죽·시트 및 트림·구조물", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 6, "title": "시동 후 편의 기능 및 전장 시스템", "status": "ok", "ok_label": "정상", "memo": ""}], "photos": [], "built_at": "2026-12-23T12:15:23+09:00"}</script>
+<script type="application/json" id="report-data">{"kind": "newcar-inspection-report", "shop": "라온샵", "sample": true, "slug": "sample", "customer": "김*수", "car": "투싼 가솔린 인스퍼레이션", "color": "에코트로닉 그레이 / 블랙", "vin": "K********* ******", "date": "2026-12-23", "verdict": {"exceptions": 0, "text": "전 항목 양호 · 특이사항 0건"}, "items": [{"no": 1, "title": "기본 정보 및 서류·지급품", "status": "ok", "ok_label": "일치", "memo": ""}, {"no": 2, "title": "외부 상태 (전면·측면·후면)", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 3, "title": "휠 / 타이어", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 4, "title": "트렁크 및 주유구·충전구", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 5, "title": "실내 가죽·시트 및 트림·구조물", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 6, "title": "시동 후 편의 기능 및 전장 시스템", "status": "ok", "ok_label": "정상", "memo": ""}], "photos": [], "built_at": "2026-12-23T12:19:28+09:00"}</script>
 <script>
 (function () {
   'use strict';
@@ -446,14 +446,19 @@
       var dx = t.clientX - lbGesture.sx, dy = t.clientY - lbGesture.sy;
       var moved = lbGesture.moved;
       lbGesture = null;
-      if (LBZ.s > 1) { lbClamp(); lbApply(); return; }
       if (moved) {
+        if (LBZ.s > 1) { lbClamp(); lbApply(); return; }
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) renderLb(cur + (dx < 0 ? 1 : -1));
         return;
       }
       var now = Date.now();
-      if (now - lbLastTap < 320) { lbLastTap = 0; lbZoomAt(t.clientX, t.clientY, 2.5); return; }
+      if (now - lbLastTap < 320) {
+        lbLastTap = 0;
+        if (LBZ.s > 1) lbResetZoom(); else lbZoomAt(t.clientX, t.clientY, 2.5);
+        return;
+      }
       lbLastTap = now;
+      if (LBZ.s > 1) { lbClamp(); lbApply(); }
     }, { passive: true });
     lbStage.addEventListener('click', function (e) { if (e.target === lbStage) closeLb(); });
     lbStage.addEventListener('dblclick', function (e) {
