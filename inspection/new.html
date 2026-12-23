@@ -1635,7 +1635,7 @@
     var fLines = wrapText(ctx, footerDesc, CW - 60, 500, 11.5);
     var F_H = 2 + 12 + 18 + 5 + fLines.length * 17 + 4;
     blocks.push({
-      gap: 24, h: F_H,
+      gap: 24, h: F_H, tail: true,
       draw: function (c, y) {
         var lg = c.createLinearGradient(W / 2 - 18, 0, W / 2 + 18, 0);
         lg.addColorStop(0, RC.GOLD); lg.addColorStop(1, RC.GOLD2);
@@ -1667,6 +1667,7 @@
         need += (nb.gap || 0) + nb.h;
       }
       if (y + need > BOTTOM && y > pageTop) {
+        if (b.tail) return;   // 마무리 푸터가 혼자 새 쪽을 차지하면 생략 (쪽 하단 푸터가 있음)
         pIdx++;
         pages.push([]);
         pageTop = CONT_TOP;
