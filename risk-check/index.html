@@ -447,7 +447,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="stage-no">3단계</span>
       <div><h2>대면 미팅 · 계약</h2><p>동행 · 실제 행동 중심</p></div>
     </div>
-    <p class="stage-tip">🤝 미팅·계약 직전 — 말이 아니라 장소·동행·행동을 보세요.</p>
+    <p class="stage-tip">🤝 미팅·계약 직전 — 말이 아니라 동행·행동을 보세요.</p>
     <div id="list-3"></div>
     <button type="button" class="next-btn" data-goto="r">결과 확인 →</button>
   </section>
@@ -600,7 +600,15 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '견적서를 자꾸 여러 번 반복 요청함',
           desc: '첫 통화 단계부터 기준을 정하지 않고 트림·색상·옵션 등을 조금씩 바꿔 가며 견적서를 여러 번 반복 요청합니다.',
           concept: '비교 쇼핑 의존 · 무료 정보 추출 (Decision Avoidance / Free-Riding)',
-          why: '실제 구매 의지보다 다른 곳과 비교할 ‘무료 자료’만 모으는 신호입니다. 초반부터 반복 견적에 말려들면 시간과 에너지만 크게 소진됩니다.' }
+          why: '실제 구매 의지보다 다른 곳과 비교할 ‘무료 자료’만 모으는 신호입니다. 초반부터 반복 견적에 말려들면 시간과 에너지만 크게 소진됩니다.' },
+        { id: '1-10', code: '1-10', group: 'control', weight: true,
+          axis: '과잉 통제',
+          short: '정중 장문 과잉 통제',
+          title: '예의 바른 장문 · 번호 매겨 패키지·혜택·검수까지 쪼개기 (AI 복붙식 과잉 통제형)',
+          desc: '“늦은 시간에 죄송합니다”, “감사합니다” 같은 정중한 말투로 포장하면서, 1~6번 번호를 매겨 패키지 항목별 제외 시 금액 비교, 오토캐시백 직접 진행 시 조건 유지, 실제 시공 업체명·선검수·수수료·출고 조건 유지까지 전부 쪼개 요구합니다. 여기에 “내일 바로 계약” 미끼까지 붙입니다.',
+          tip: '정중한 말투가 아니라 번호 매긴 과잉 통제 구조를 보세요 · 뚜렷함 시 최소 옐로!',
+          concept: '인상 관리(Impression Management) · 미시 통제(Micromanagement) / 과잉 거래화',
+          why: '정중한 문체 때문에 연차 적은 동료가 ‘매너 좋은 고객’으로 오판하기 쉽지만, 실제로는 마진·과정을 모두 통제하려는 고위험 패턴입니다. 이런 유형은 출고 후 하자 트집·보상 요구로 번질 가능성이 높습니다.' }
       ]
     },
     {
@@ -643,15 +651,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           desc: '커피 한 잔 사기는 싫고 자존심은 있어 편의점·야외·차 근처처럼 대충 장소를 잡거나, 약속 시간·장소를 수시로 바꿉니다.',
           tip: '뚜렷함 시 최소 옐로!',
           concept: '저상호성 · 시간 존중 결여 (Low Reciprocity)',
-          why: '시간과 공간을 나누는 기본 배려가 없는 태도는 계약·출고 과정에서도 그대로 ‘내 편의만’ 챙기는 행동으로 이어지기 쉽습니다.' },
-        { id: '2-7', code: '2-7', group: 'control', weight: true,
-          axis: '과잉 통제',
-          short: '정중 장문 과잉 통제',
-          title: '예의 바른 장문 · 번호 매겨 패키지·혜택·검수까지 쪼개기 (AI 복붙식 과잉 통제형)',
-          desc: '“늦은 시간에 죄송합니다”, “감사합니다” 같은 정중한 말투로 포장하면서, 1~6번 번호를 매겨 패키지 항목별 제외 시 금액 비교, 오토캐시백 직접 진행 시 조건 유지, 실제 시공 업체명·선검수·수수료·출고 조건 유지까지 전부 쪼개 요구합니다. 여기에 “내일 바로 계약” 미끼까지 붙입니다.',
-          tip: '정중한 말투가 아니라 번호 매긴 과잉 통제 구조를 보세요 · 뚜렷함 시 최소 옐로!',
-          concept: '인상 관리(Impression Management) · 미시 통제(Micromanagement) / 과잉 거래화',
-          why: '정중한 문체 때문에 연차 적은 동료가 ‘매너 좋은 고객’으로 오판하기 쉽지만, 실제로는 마진·과정을 모두 통제하려는 고위험 패턴입니다. 이런 유형은 출고 후 하자 트집·보상 요구로 번질 가능성이 높습니다.' }
+          why: '시간과 공간을 나누는 기본 배려가 없는 태도는 계약·출고 과정에서도 그대로 ‘내 편의만’ 챙기는 행동으로 이어지기 쉽습니다.' }
       ]
     },
     {
@@ -690,7 +690,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       steps: [
         '기본 응대와 출고·계약 절차대로 진행',
         '통화·문자에서 오간 조건과 일정은 내 기록 메모로 정리해 두기',
-        '3단계 미팅에서 장소·다수 동행·응대 태도까지 한 번 더 확인'
+        '3단계 미팅에서 다수 동행·응대 태도까지 한 번 더 확인'
       ]
     },
     yellow: {
@@ -764,7 +764,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       level = 'yellow';
       if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
       if (clear >= 2) reasons.push('뚜렷함 2개 이상');
-      if (anyW) reasons.push('가중 신호(2-6·2-7·3-1) 뚜렷함');
+      if (anyW) reasons.push('가중 신호(1-10·2-6·3-1) 뚜렷함');
     } else {
       level = 'green';
     }
@@ -876,7 +876,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     /* 판정 기준 */
     html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ALL.length + '문항 · ' + MAX + '점</em></h3><ul class="rule-list">' +
       '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 이상 뚜렷 + 총점 7 이상)</li>' +
-      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 2-6·2-7·3-1 중 1개라도 뚜렷</li>' +
+      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 1-10·2-6·3-1 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
 
