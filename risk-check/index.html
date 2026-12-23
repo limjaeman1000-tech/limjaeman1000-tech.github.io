@@ -497,7 +497,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="live-dot" id="live-dot"></span>
       <div class="live-txt">
         <strong id="live-label">그린 · 안정 진행</strong>
-        <small id="live-score">리스크 0 / 32</small>
+        <small id="live-score">리스크 0 / 34</small>
       </div>
     </div>
     <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
@@ -531,7 +531,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 16문항 (32점)
+     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 17문항 (34점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
@@ -594,7 +594,13 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '“대리점에서 계약 가능하냐?” 과잉 의심·불수용',
           desc: '첫 통화에서 “대리점에서 계약 가능하냐?”며 검증하려 들고, “세부 장소·절차는 미팅 때 안내드리겠다”고 해도 수긍하지 못한 채 계속 캐묻습니다.',
           concept: '과잉 경계 · 통제 욕구 (Hypervigilance)',
-          why: '기본 신뢰가 0인 상태에서 시작하는 유형입니다. 이런 출발은 계약·출고 과정마다 의심과 확인 요구가 반복되고, 작은 오차에도 크게 번질 위험이 큽니다.' }
+          why: '기본 신뢰가 0인 상태에서 시작하는 유형입니다. 이런 출발은 계약·출고 과정마다 의심과 확인 요구가 반복되고, 작은 오차에도 크게 번질 위험이 큽니다.' },
+        { id: '1-9', code: '1-9', group: 'commit', weight: false,
+          axis: '정보 추출',
+          title: '견적서를 자꾸 여러 번 반복 요청함',
+          desc: '첫 통화 단계부터 기준을 정하지 않고 트림·색상·옵션 등을 조금씩 바꿔 가며 견적서를 여러 번 반복 요청합니다.',
+          concept: '비교 쇼핑 의존 · 무료 정보 추출 (Decision Avoidance / Free-Riding)',
+          why: '실제 구매 의지보다 다른 곳과 비교할 ‘무료 자료’만 모으는 신호입니다. 초반부터 반복 견적에 말려들면 시간과 에너지만 크게 소진됩니다.' }
       ]
     },
     {
@@ -663,9 +669,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 16문항 × 2 = 32점 */
+  var MAX = ALL.length * 2;          /* 17문항 × 2 = 34점 */
   var WARN_AT = 6;                   /* 옐로 기준선 */
-  var HOLD_AT = 14;                  /* 레드 기준선 (32점의 43.8%) */
+  var HOLD_AT = 14;                  /* 레드 기준선 (34점의 41.2%) */
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -717,7 +723,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (16문항 · 32점)
+     2. 상태 · 판정 로직 (17문항 · 34점)
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
