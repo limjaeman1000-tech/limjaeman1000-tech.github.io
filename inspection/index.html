@@ -11,7 +11,7 @@
 <title>[라온샵] 신차 정밀 검수 리포트 · 투싼 가솔린 인스퍼레이션 (샘플) · 김*수 님</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/report.css?v=20261223e">
+<link rel="stylesheet" href="assets/report.css?v=20261223f">
 </head>
 <body>
 
@@ -193,7 +193,7 @@
 
   <div class="keep-note">
     <span class="ic" aria-hidden="true">📄</span>
-    <span>이 리포트는 <b>PDF로 저장하거나 인쇄</b>해 두시면 링크 만료 걱정 없이 언제든 다시 확인하실 수 있어요. 하단의 <b>‘리포트 저장’</b> 버튼을 눌러 주세요.</span>
+    <span>이 리포트는 <b>PDF로 저장</b>해 두시면 링크 만료 걱정 없이 언제든 다시 확인하실 수 있어요. 하단의 <b>‘PDF 저장’</b> 버튼을 눌러 주세요.</span>
   </div>
 
   <footer class="site-footer">
@@ -207,19 +207,8 @@
 <div class="actionbar no-print">
   <div class="actionbar-in">
     <div class="actionbar-row">
-      <button type="button" class="btn btn-gold btn-lg" id="btn-save">
-        <span class="em" aria-hidden="true">💾</span> 리포트 저장
-      </button>
-      <button type="button" class="btn btn-navy btn-lg" id="btn-image">
-        <span class="em" aria-hidden="true">🖼️</span> 이미지 저장
-      </button>
-    </div>
-    <div class="actionbar-row">
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-print">
-        <span class="em" aria-hidden="true">🖨️</span> 인쇄
-      </button>
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-copy">
-        <span class="em" aria-hidden="true">🔗</span> 링크 복사
+      <button type="button" class="btn btn-gold btn-lg btn-block" id="btn-save">
+        <span class="em" aria-hidden="true">📄</span> PDF 저장
       </button>
     </div>
   </div>
@@ -231,21 +220,17 @@
 </div>
 
 <!-- 저장 도우미 (카톡 등 인앱 브라우저에서 열기 저장) -->
-<div class="save-sheet" id="save-sheet" role="dialog" aria-modal="true" aria-label="리포트 저장" hidden>
+<div class="save-sheet" id="save-sheet" role="dialog" aria-modal="true" aria-label="PDF 저장" hidden>
   <div class="save-sheet-bg" id="save-sheet-bg"></div>
   <div class="save-sheet-panel">
     <div class="save-sheet-head">
-      <strong id="save-sheet-title">리포트 저장</strong>
+      <strong id="save-sheet-title">PDF 저장</strong>
       <button type="button" class="save-sheet-x" id="save-sheet-x" aria-label="닫기">✕</button>
     </div>
-    <p class="save-sheet-tip" id="save-sheet-tip">아래 리포트 이미지를 <b>길게 눌러</b> ‘이미지 저장’을 누르면 사진첩에 바로 저장돼요.</p>
-    <div class="save-sheet-stage" id="save-sheet-stage"><img id="ss-img" alt="[라온샵] 신차 정밀 검수 리포트"></div>
     <div class="save-sheet-actions">
-      <button type="button" class="ss-btn ss-btn-gold" id="ss-save-img"><span aria-hidden="true">📥</span> 이미지 저장</button>
-      <button type="button" class="ss-btn" id="ss-save-pdf"><span aria-hidden="true">📄</span> PDF 저장</button>
-      <button type="button" class="ss-btn ss-btn-wide" id="ss-share" hidden><span aria-hidden="true">📤</span> 카카오톡 · 사진첩으로 공유</button>
+      <button type="button" class="ss-btn ss-btn-gold ss-btn-wide" id="ss-save-pdf"><span aria-hidden="true">📄</span> PDF 저장</button>
     </div>
-    <p class="save-sheet-note" id="save-sheet-note">버튼이 안 되면 위 이미지를 <b>길게 눌러 저장</b>하거나, 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b> 후 ‘리포트 저장’을 눌러 주세요.</p>
+    <p class="save-sheet-note" id="save-sheet-note">카톡에서 PDF 저장이 막히면 우측 상단 <b>⋯</b> → <b>다른 브라우저로 열기</b> 후 눌러 주세요.</p>
   </div>
 </div>
 
@@ -261,7 +246,7 @@
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
-<script type="application/json" id="report-data">{"kind": "newcar-inspection-report", "shop": "라온샵", "sample": true, "slug": "sample", "customer": "김*수", "car": "투싼 가솔린 인스퍼레이션", "color": "에코트로닉 그레이 / 블랙", "vin": "K********* ******", "date": "2026-12-23", "verdict": {"exceptions": 0, "text": "전 항목 양호 · 특이사항 0건"}, "items": [{"no": 1, "title": "기본 정보 및 서류·지급품", "status": "ok", "ok_label": "일치", "memo": ""}, {"no": 2, "title": "외부 상태 (전면·측면·후면)", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 3, "title": "휠 / 타이어", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 4, "title": "트렁크 및 주유구·충전구", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 5, "title": "실내 가죽·시트 및 트림·구조물", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 6, "title": "시동 후 편의 기능 및 전장 시스템", "status": "ok", "ok_label": "정상", "memo": ""}], "photos": [], "built_at": "2026-12-23T12:07:51+09:00"}</script>
+<script type="application/json" id="report-data">{"kind": "newcar-inspection-report", "shop": "라온샵", "sample": true, "slug": "sample", "customer": "김*수", "car": "투싼 가솔린 인스퍼레이션", "color": "에코트로닉 그레이 / 블랙", "vin": "K********* ******", "date": "2026-12-23", "verdict": {"exceptions": 0, "text": "전 항목 양호 · 특이사항 0건"}, "items": [{"no": 1, "title": "기본 정보 및 서류·지급품", "status": "ok", "ok_label": "일치", "memo": ""}, {"no": 2, "title": "외부 상태 (전면·측면·후면)", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 3, "title": "휠 / 타이어", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 4, "title": "트렁크 및 주유구·충전구", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 5, "title": "실내 가죽·시트 및 트림·구조물", "status": "ok", "ok_label": "양호", "memo": ""}, {"no": 6, "title": "시동 후 편의 기능 및 전장 시스템", "status": "ok", "ok_label": "정상", "memo": ""}], "photos": [], "built_at": "2026-12-23T12:15:23+09:00"}</script>
 <script>
 (function () {
   'use strict';
@@ -319,51 +304,6 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  /* ---------- 인쇄 (리포트 저장은 자체 Canvas PDF 생성 — window.print 불필요) ---------- */
-  var btnPrint = document.getElementById('btn-print');
-  if (btnPrint) {
-    btnPrint.addEventListener('click', function () {
-      openAllForPrint();
-      setTimeout(function () {
-        if (typeof window.print === 'function') window.print();
-        else showToast('브라우저 메뉴의 인쇄를 눌러 주세요');
-        if (isInAppBrowser()) showToast('카톡에선 인쇄 창이 안 떠요 · ‘리포트 저장’을 눌러 주세요');
-      }, 80);
-    });
-  }
-
-  /* ---------- 링크 복사 ---------- */
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, ta.value.length);
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        ok ? resolve() : reject(new Error('copy failed'));
-      } catch (err) { reject(err); }
-    });
-  }
-  var btnCopy = document.getElementById('btn-copy');
-  if (btnCopy) {
-    btnCopy.addEventListener('click', function () {
-      copyText(window.location.href).then(function () {
-        showToast('링크가 복사되었어요 ✓');
-      }).catch(function () {
-        showToast('주소창의 링크를 길게 눌러 복사해 주세요');
-      });
-    });
-  }
-
   /* ---------- 라이트박스 ---------- */
   var shots = Array.prototype.slice.call(document.querySelectorAll('.gallery .shot'));
   var lb = document.getElementById('lb');
@@ -383,19 +323,23 @@
     var svg = el.querySelector(':scope > svg');
     var label = el.getAttribute('data-label') || ('검수 사진 ' + (cur + 1));
     lbStage.innerHTML = '';
+    var zoom = document.createElement('div');
+    zoom.className = 'lb-zoom';
     if (img) {
       var big = document.createElement('img');
       big.src = img.currentSrc || img.src;
       big.alt = label;
-      lbStage.appendChild(big);
+      zoom.appendChild(big);
     } else if (svg) {
-      lbStage.appendChild(svg.cloneNode(true));
+      zoom.appendChild(svg.cloneNode(true));
     }
+    lbStage.appendChild(zoom);
     lbCap.textContent = label;
     lbCount.textContent = (cur + 1) + ' / ' + shots.length;
     var single = shots.length < 2;
     lbPrev.hidden = single;
     lbNext.hidden = single;
+    lbResetZoom();
   }
   function openLb(i) {
     renderLb(i);
@@ -407,6 +351,36 @@
     lb.classList.remove('open');
     lb.hidden = true;
     document.body.style.overflow = '';
+  }
+
+  /* 라이트박스 사진 확대 — 핀치 줌 · 두 번 탭(더블탭) · 한 손가락 이동 */
+  var LBZ = { s: 1, x: 0, y: 0 };
+  var lbGesture = null, lbLastTap = 0, lbLastTouch = 0;
+  function lbZoomEl() { return lbStage.querySelector('.lb-zoom'); }
+  function lbApply(instant) {
+    var el = lbZoomEl();
+    if (!el) return;
+    el.style.transition = instant ? 'none' : '';
+    el.style.transform = 'translate3d(' + LBZ.x + 'px,' + LBZ.y + 'px,0) scale(' + LBZ.s + ')';
+    lbStage.classList.toggle('zooming', LBZ.s > 1);
+  }
+  function lbClamp() {
+    var el = lbZoomEl();
+    if (!el) return;
+    if (LBZ.s <= 1) { LBZ.s = 1; LBZ.x = 0; LBZ.y = 0; return; }
+    var w = el.offsetWidth * LBZ.s, h = el.offsetHeight * LBZ.s;
+    var mx = Math.max(0, (w - lbStage.clientWidth) / 2);
+    var my = Math.max(0, (h - lbStage.clientHeight) / 2);
+    LBZ.x = Math.min(mx, Math.max(-mx, LBZ.x));
+    LBZ.y = Math.min(my, Math.max(-my, LBZ.y));
+  }
+  function lbResetZoom() { LBZ.s = 1; LBZ.x = 0; LBZ.y = 0; lbApply(); }
+  function lbZoomAt(cx, cy, s) {
+    var r = lbStage.getBoundingClientRect();
+    LBZ.s = s;
+    LBZ.x = (cx - (r.left + r.width / 2)) * (1 - s);
+    LBZ.y = (cy - (r.top + r.height / 2)) * (1 - s);
+    lbClamp(); lbApply();
   }
   shots.forEach(function (el, i) {
     el.addEventListener('click', function () { openLb(i); });
@@ -422,19 +396,71 @@
       else if (e.key === 'ArrowLeft') renderLb(cur - 1);
       else if (e.key === 'ArrowRight') renderLb(cur + 1);
     });
-    var touchX = null, touchY = null;
-    lb.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) return;
-      touchX = e.touches[0].clientX;
-      touchY = e.touches[0].clientY;
+    lbStage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        var a = e.touches[0], b = e.touches[1];
+        lbGesture = { mode: 'pinch', d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s0: LBZ.s, cx: (a.clientX + b.clientX) / 2, cy: (a.clientY + b.clientY) / 2, x0: LBZ.x, y0: LBZ.y };
+        lbLastTap = 0;
+      } else if (e.touches.length === 1) {
+        var t = e.touches[0];
+        lbGesture = { mode: 'single', sx: t.clientX, sy: t.clientY, x0: LBZ.x, y0: LBZ.y, moved: false };
+      }
+    }, { passive: false });
+    lbStage.addEventListener('touchmove', function (e) {
+      if (!lbGesture) return;
+      if (lbGesture.mode === 'pinch' && e.touches.length === 2) {
+        e.preventDefault();
+        var a = e.touches[0], b = e.touches[1];
+        var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        LBZ.s = Math.min(4, Math.max(1, lbGesture.s0 * (d / (lbGesture.d || 1))));
+        var cx = (a.clientX + b.clientX) / 2, cy = (a.clientY + b.clientY) / 2;
+        LBZ.x = lbGesture.x0 + (cx - lbGesture.cx);
+        LBZ.y = lbGesture.y0 + (cy - lbGesture.cy);
+        lbClamp(); lbApply(true);
+      } else if (lbGesture.mode === 'single' && e.touches.length === 1) {
+        var t = e.touches[0];
+        var dx = t.clientX - lbGesture.sx, dy = t.clientY - lbGesture.sy;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) lbGesture.moved = true;
+        if (LBZ.s > 1) {
+          e.preventDefault();
+          LBZ.x = lbGesture.x0 + dx; LBZ.y = lbGesture.y0 + dy;
+          lbClamp(); lbApply(true);
+        }
+      }
+    }, { passive: false });
+    lbStage.addEventListener('touchend', function (e) {
+      lbLastTouch = Date.now();
+      if (!lbGesture) return;
+      if (lbGesture.mode === 'pinch') {
+        if (e.touches.length < 2) {
+          if (LBZ.s <= 1.04) lbResetZoom();
+          else { lbClamp(); lbApply(); }
+          lbGesture = e.touches.length === 1
+            ? { mode: 'single', sx: e.touches[0].clientX, sy: e.touches[0].clientY, x0: LBZ.x, y0: LBZ.y, moved: true }
+            : null;
+        }
+        return;
+      }
+      var t = e.changedTouches[0];
+      var dx = t.clientX - lbGesture.sx, dy = t.clientY - lbGesture.sy;
+      var moved = lbGesture.moved;
+      lbGesture = null;
+      if (LBZ.s > 1) { lbClamp(); lbApply(); return; }
+      if (moved) {
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) renderLb(cur + (dx < 0 ? 1 : -1));
+        return;
+      }
+      var now = Date.now();
+      if (now - lbLastTap < 320) { lbLastTap = 0; lbZoomAt(t.clientX, t.clientY, 2.5); return; }
+      lbLastTap = now;
     }, { passive: true });
-    lb.addEventListener('touchend', function (e) {
-      if (touchX === null) return;
-      var dx = e.changedTouches[0].clientX - touchX;
-      var dy = e.changedTouches[0].clientY - touchY;
-      touchX = null; touchY = null;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) renderLb(cur + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+    lbStage.addEventListener('click', function (e) { if (e.target === lbStage) closeLb(); });
+    lbStage.addEventListener('dblclick', function (e) {
+      if (e.target.tagName !== 'IMG') return;
+      if (Date.now() - lbLastTouch < 700) return;
+      if (LBZ.s > 1) lbResetZoom(); else lbZoomAt(e.clientX, e.clientY, 2.5);
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -445,7 +471,7 @@
   var REPORT = (function () {
     try { return JSON.parse(($('report-data') || {}).textContent || '{}'); } catch (e) { return {}; }
   })();
-  var SAVE = { saving: false, sheetExport: null, shareFile: null };
+  var SAVE = { saving: false, sheetExport: null };
 
   function custLabel(v) {
     v = (v || '').trim();
@@ -871,53 +897,57 @@
       });
     });
 
-    /* ----- 검수 사진 ----- */
+    /* ----- 검수 사진 (한 줄에 1컷 · 본문 전체 폭 크게 · A4 한 쪽에 최대 2컷) ----- */
     if (d.photos.length) {
       blocks.push(secHead('검수 사진', '총 ' + d.photos.length + '컷'));
       var gapP = 10;
-      var cellW = (CW - gapP) / 2;
-      var cellH = Math.round(cellW * 3 / 4);
-      for (var pi = 0; pi < d.photos.length; pi += 2) {
-        (function (idx) {
-          var row = d.photos.slice(idx, idx + 2);
-          blocks.push({
-            gap: idx === 0 ? 8 : gapP, h: cellH,
-            draw: function (c, y) {
-              row.forEach(function (p, k) {
-                var px = PAD + k * (cellW + gapP);
-                c.save();
-                rr(c, px, y, cellW, cellH, 14); c.clip();
-                c.fillStyle = RC.NAVY; c.fillRect(px, y, cellW, cellH);
-                var img = p.img, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-                if (iw && ih) {
-                  var sc = Math.max(cellW / iw, cellH / ih);
-                  var dw = iw * sc, dh = ih * sc;
-                  c.drawImage(img, px + (cellW - dw) / 2, y + (cellH - dh) / 2, dw, dh);
-                }
-                var cg = c.createLinearGradient(0, y + cellH - 78, 0, y + cellH);
-                cg.addColorStop(0, 'rgba(2,6,23,0)'); cg.addColorStop(1, 'rgba(2,6,23,0.80)');
-                c.fillStyle = cg; c.fillRect(px, y + cellH - 78, cellW, 78);
-                var num = ('0' + (idx + k + 1)).slice(-2);
-                var label = p.label || ('검수 사진 ' + num);
-                var baseY = y + cellH - 18;
-                txt(c, num, px + 10, baseY, 800, 12, RC.GOLD);
-                setFont(c, 800, 12);
-                var nw = c.measureText(num).width;
-                setFont(c, 700, 11.5);
-                var maxLw = cellW - 20 - nw - 6;
-                if (c.measureText(label).width > maxLw) {
-                  while (label.length > 1 && c.measureText(label + '…').width > maxLw) label = label.slice(0, -1);
-                  label += '…';
-                }
-                txt(c, label, px + 10 + nw + 6, baseY, 700, 11.5, '#FFFFFF');
-                c.restore();
-                rr(c, px + 0.5, y + 0.5, cellW - 1, cellH - 1, 14);
-                c.strokeStyle = 'rgba(15,23,42,0.10)'; c.lineWidth = 1; c.stroke();
-              });
+      var cellW = CW;                      // 668 — 본문 전체 폭
+      var cellH = 437;                     // 섹션 헤드 + 2컷이 한 쪽에 들어가는 높이
+      d.photos.forEach(function (p, idx) {
+        blocks.push({
+          gap: idx === 0 ? 8 : gapP, h: cellH,
+          draw: function (c, y) {
+            var px = PAD;
+            c.save();
+            rr(c, px, y, cellW, cellH, 16); c.clip();
+            c.fillStyle = RC.NAVY; c.fillRect(px, y, cellW, cellH);
+            var img = p.img, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+            if (iw && ih) {
+              var ar = iw / ih;
+              if (ar >= 1.15) {
+                // 가로 사진은 프레임을 가득 채워 크게 (위·아래만 살짝 크롭)
+                var sc = Math.max(cellW / iw, cellH / ih);
+                var dw = iw * sc, dh = ih * sc;
+                c.drawImage(img, px + (cellW - dw) / 2, y + (cellH - dh) / 2, dw, dh);
+              } else {
+                // 세로 사진은 잘리지 않게 프레임 안에 맞춤
+                var sc2 = Math.min(cellW / iw, cellH / ih);
+                var dw2 = iw * sc2, dh2 = ih * sc2;
+                c.drawImage(img, px + (cellW - dw2) / 2, y + (cellH - dh2) / 2, dw2, dh2);
+              }
             }
-          });
-        })(pi);
-      }
+            var cg = c.createLinearGradient(0, y + cellH - 104, 0, y + cellH);
+            cg.addColorStop(0, 'rgba(2,6,23,0)'); cg.addColorStop(1, 'rgba(2,6,23,0.82)');
+            c.fillStyle = cg; c.fillRect(px, y + cellH - 104, cellW, 104);
+            var num = ('0' + (idx + 1)).slice(-2);
+            var label = p.label || ('검수 사진 ' + num);
+            var baseY = y + cellH - 24;
+            txt(c, num, px + 16, baseY, 800, 15, RC.GOLD);
+            setFont(c, 800, 15);
+            var nw = c.measureText(num).width;
+            setFont(c, 700, 14);
+            var maxLw = cellW - 32 - nw - 8;
+            if (c.measureText(label).width > maxLw) {
+              while (label.length > 1 && c.measureText(label + '…').width > maxLw) label = label.slice(0, -1);
+              label += '…';
+            }
+            txt(c, label, px + 16 + nw + 8, baseY, 700, 14, '#FFFFFF');
+            c.restore();
+            rr(c, px + 0.5, y + 0.5, cellW - 1, cellH - 1, 16);
+            c.strokeStyle = 'rgba(15,23,42,0.10)'; c.lineWidth = 1; c.stroke();
+          }
+        });
+      });
     }
 
     /* ----- 진단 범위 및 원칙 안내 ----- */
@@ -977,7 +1007,7 @@
     /* ----- 보관 안내 ----- */
     var keepLines = richLines(ctx, [
       { t: '이 리포트는 ', wt: 600, sz: 12.5, c: '#274060' },
-      { t: 'PDF로 저장하거나 인쇄', wt: 800, sz: 12.5, c: '#274060' },
+      { t: 'PDF로 저장', wt: 800, sz: 12.5, c: '#274060' },
       { t: '해 두시면 링크 만료 걱정 없이 언제든 다시 확인하실 수 있어요.', wt: 600, sz: 12.5, c: '#274060' }
     ], CW - 26 - 24);
     var keepH = 12 + keepLines.length * 19.5 + 12;
@@ -1057,7 +1087,7 @@
   function renderPdfPages(d) {
     var blocks = buildBlocks(mctx, d);
     var pages = paginateBlocks(blocks);
-    var scale = 1240 / RC.W;
+    var scale = 1600 / RC.W;
     var pw = Math.round(RC.W * scale);
     var ph = Math.round(RC.PAGE_H * scale);
     var canvases = [];
@@ -1073,29 +1103,6 @@
       canvases.push(cv);
     });
     return canvases;
-  }
-
-  /* ----- 한 장짜리 세로 이미지 (JPG) ----- */
-  function renderJpgCanvas(d) {
-    var blocks = buildBlocks(mctx, d);
-    var y = 0;
-    var placed = [];
-    blocks.forEach(function (b, bi) {
-      var gap = bi === 0 ? 0 : (b.gap || 0);
-      placed.push({ b: b, y: y + gap });
-      y = y + gap + b.h;
-    });
-    var totalH = y + 26;
-    var scale = 1.5;
-    if (totalH * scale > 12000) scale = Math.max(0.7, 12000 / totalH);
-    var cv = document.createElement('canvas');
-    cv.width = Math.round(RC.W * scale);
-    cv.height = Math.round(totalH * scale);
-    var c = cv.getContext('2d');
-    c.scale(scale, scale);
-    c.fillStyle = RC.BG; c.fillRect(0, 0, RC.W, totalH);
-    placed.forEach(function (it) { it.b.draw(c, it.y); });
-    return cv;
   }
 
   /* ----- dataURL → 바이트 ----- */
@@ -1233,22 +1240,19 @@
 
     var pages = renderPdfPages(d);
     var pageImages = pages.map(function (cv) {
-      return { bytes: dataUrlToBytes(cv.toDataURL('image/jpeg', 0.9)), w: cv.width, h: cv.height };
+      var bytes = dataUrlToBytes(cv.toDataURL('image/jpeg', 0.9));
+      var im = { bytes: bytes, w: cv.width, h: cv.height };
+      try { cv.width = 0; cv.height = 0; } catch (e) {}
+      return im;
     });
-    var jpgCv = renderJpgCanvas(d);
-    var jpgDataUrl = jpgCv.toDataURL('image/jpeg', 0.9);
-    var jpgBytes = dataUrlToBytes(jpgDataUrl);
 
     var title = fileBase(d) + ' · 검수일 ' + d.date;
     var pdfBytes = buildPdf(pageImages, 595.28, 841.89, title);
 
     exportCache = {
       sig: sig, d: d, pageCount: pages.length,
-      jpgDataUrl: jpgDataUrl,
-      jpgBlob: new Blob([jpgBytes], { type: 'image/jpeg' }),
       pdfBlob: new Blob([pdfBytes], { type: 'application/pdf' }),
-      pdfName: fileBase(d) + '.pdf',
-      jpgName: fileBase(d) + '.jpg'
+      pdfName: fileBase(d) + '.pdf'
     };
     return exportCache;
   }
@@ -1284,22 +1288,6 @@
 
   function openSaveSheet(ex) {
     SAVE.sheetExport = ex;
-    SAVE.shareFile = null;
-    var img = $('ss-img');
-    img.src = ex.jpgDataUrl;
-    img.alt = '[라온샵] 신차 정밀 검수 리포트' + (ex.d.customer ? ' · ' + ex.d.customer + ' 고객님' : '');
-    $('save-sheet-title').textContent = '리포트 저장';
-    var shareBtn = $('ss-share');
-    try {
-      if (typeof File === 'function' && navigator.share && navigator.canShare) {
-        var f = new File([ex.jpgBlob], ex.jpgName, { type: 'image/jpeg' });
-        if (navigator.canShare({ files: [f] })) {
-          SAVE.shareFile = f;
-          shareBtn.hidden = false;
-        } else shareBtn.hidden = true;
-      } else shareBtn.hidden = true;
-    } catch (e) { shareBtn.hidden = true; }
-    $('save-sheet-stage').scrollTop = 0;
     $('save-sheet').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -1315,58 +1303,37 @@
     if (e.key === 'Escape' && !$('save-sheet').hidden) closeSaveSheet();
   });
 
-  $('ss-save-img').addEventListener('click', function () {
-    var ex = SAVE.sheetExport;
-    if (!ex) return;
-    var ok = downloadBlob(ex.jpgBlob, ex.jpgName);
-    showToast(ok ? '이미지 저장을 시도했어요 · 안 되면 이미지를 길게 눌러 저장' : '이미지를 길게 눌러 저장해 주세요');
-  });
-
   $('ss-save-pdf').addEventListener('click', function () {
     var ex = SAVE.sheetExport;
     if (!ex) return;
     var ok = downloadBlob(ex.pdfBlob, ex.pdfName);
-    showToast(ok ? 'PDF 저장을 시도했어요 · 안 되면 이미지를 길게 눌러 저장' : 'PDF를 저장하지 못했어요');
+    showToast(ok ? 'PDF 저장을 시도했어요' : 'PDF를 저장하지 못했어요 · 다른 브라우저로 열어 다시 시도해 주세요');
   });
 
-  $('ss-share').addEventListener('click', function () {
-    var ex = SAVE.sheetExport;
-    if (!ex || !SAVE.shareFile) return;
-    navigator.share({
-      files: [SAVE.shareFile],
-      title: '[라온샵] 신차 정밀 검수 리포트',
-      text: fileBase(ex.d)
-    }).catch(function () {});
-  });
-
-  async function runSave(kind) {
+  async function runSave() {
     if (SAVE.saving) return;
     SAVE.saving = true;
     try {
-      showBusy(kind === 'pdf' ? 'PDF 리포트 만드는 중…' : '이미지 리포트 만드는 중…');
+      showBusy('PDF 리포트 만드는 중…');
       await new Promise(function (r) { setTimeout(r, 40); });
       var ex = await buildExportData();
       hideBusy();
       if (isInAppBrowser()) {
         openSaveSheet(ex);
-      } else if (kind === 'pdf') {
+      } else {
         var okP = downloadBlob(ex.pdfBlob, ex.pdfName);
         showToast(okP ? 'PDF 저장 완료 ✓ 다운로드 폴더를 확인하세요' : 'PDF를 저장하지 못했어요');
-      } else {
-        var okJ = downloadBlob(ex.jpgBlob, ex.jpgName);
-        showToast(okJ ? '이미지(JPG) 저장 완료 ✓' : '이미지를 저장하지 못했어요');
       }
     } catch (err) {
       console.error('[라온샵 저장 오류]', err);
       hideBusy();
-      showToast('저장 파일을 만들지 못했어요 · 인쇄를 눌러 보세요');
+      showToast('저장 파일을 만들지 못했어요 · 다시 시도해 주세요');
     } finally {
       SAVE.saving = false;
     }
   }
 
-  $('btn-save').addEventListener('click', function () { runSave('pdf'); });
-  $('btn-image').addEventListener('click', function () { runSave('jpg'); });
+  $('btn-save').addEventListener('click', function () { runSave(); });
 
   syncToggleAll();
 })();
