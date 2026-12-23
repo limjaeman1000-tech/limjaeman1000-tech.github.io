@@ -1,5 +1,6 @@
 {
   "kind": "newcar-inspection-report",
+  "shop": "라온샵",
   "sample": true,
   "slug": "sample",
   "customer": "김*수",
@@ -56,5 +57,5 @@
     }
   ],
   "photos": [],
-  "built_at": "2026-12-23T11:36:09+09:00"
+  "built_at": "2026-12-23T11:44:15+09:00"
 }
