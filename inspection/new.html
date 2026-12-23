@@ -13,7 +13,7 @@
   /* ===== 현장 입력 도구 전용 ===== */
   [hidden] { display: none !important; }
   body.tool {
-    padding-bottom: calc(206px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px));
     background:
       radial-gradient(120% 50% at 50% 0%, #EEF2F8 0%, rgba(238, 242, 248, 0) 60%),
       var(--bg);
@@ -365,6 +365,39 @@
   .t-btn-ghost { background: #fff; }
   .t-btn .em { font-size: 18px; line-height: 1; }
   .t-btn[disabled] { opacity: 0.55; cursor: default; }
+  .t-btn-sm { min-height: 50px; padding: 10px 6px; border-radius: 14px; font-size: 13.5px; gap: 5px; }
+  .t-btn-sm .em { font-size: 16px; }
+
+  /* ----- 저장 진행 표시 · 저장 도우미(인앱 브라우저용) ----- */
+  .save-busy { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(2, 6, 23, 0.55); }
+  .save-busy-box { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 14px; background: #0F172A; color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35); }
+  .spinner { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.25); border-top-color: #E8C65A; animation: rc-spin 0.8s linear infinite; }
+  @keyframes rc-spin { to { transform: rotate(360deg); } }
+
+  .save-sheet { position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center; }
+  .save-sheet-bg { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.7); }
+  .save-sheet-panel {
+    position: relative; width: 100%; max-width: 560px; max-height: 92vh;
+    display: flex; flex-direction: column;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: #fff; border-radius: 22px 22px 0 0;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 600px) { .save-sheet { align-items: center; padding: 20px; } .save-sheet-panel { border-radius: 22px; } }
+  .save-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .save-sheet-head strong { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+  .save-sheet-x { width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%; background: #EEF2F7; color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer; }
+  .save-sheet-tip { margin: 8px 2px 10px; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--navy-3); }
+  .save-sheet-tip b { color: #B45309; font-weight: 800; }
+  .save-sheet-stage { flex: 1; min-height: 90px; overflow: auto; border-radius: 14px; background: #E8EDF4; padding: 8px; text-align: center; -webkit-overflow-scrolling: touch; }
+  .save-sheet-stage img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16); user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; }
+  .save-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .ss-btn { min-height: 48px; padding: 10px 8px; border-radius: 13px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .ss-btn:active { transform: scale(0.97); }
+  .ss-btn-gold { border-color: #B58E1B; background: linear-gradient(135deg, #E8C65A 0%, var(--gold) 52%, var(--gold-2) 100%); color: #14200D; }
+  .ss-btn-wide { grid-column: 1 / -1; }
+  .save-sheet-note { margin: 9px 2px 0; font-size: 11.5px; font-weight: 600; line-height: 1.5; text-align: center; color: var(--muted); }
+  .save-sheet-note b { color: var(--navy-3); }
 
   /* 미리보기 모드 */
   #report-pane[hidden] { display: none; }
@@ -382,14 +415,14 @@
     font-weight: 700;
     line-height: 1.5;
   }
-  body.preview-mode { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+  body.preview-mode { padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
   body.preview-mode .tool-head { display: none; }
   body.preview-mode #edit-pane { display: none; }
   body.preview-mode .tool-wrap { display: none; }
 
   @media print {
     body.tool { padding-bottom: 0 !important; background: #fff !important; }
-    .tool-head, .tool-bar, #edit-pane, .tool-wrap, .report-edit-hint, .toast, .lb { display: none !important; }
+    .tool-head, .tool-bar, #edit-pane, .tool-wrap, .report-edit-hint, .toast, .lb, .save-sheet, .save-busy { display: none !important; }
     #report-pane .report-inner { padding-bottom: 0 !important; }
   }
 </style>
@@ -467,7 +500,7 @@
 
 <!-- ===== 리포트 미리보기 (입력 내용으로 즉시 생성) ===== -->
 <section id="report-pane" hidden>
-  <div class="report-edit-hint no-print">지금은 완료 리포트 화면이에요. 고칠 내용이 있으면 아래 <b>‘입력으로 돌아가기’</b>를 누르세요. 이 화면 그대로 PDF 저장·인쇄됩니다.</div>
+  <div class="report-edit-hint no-print">지금은 완료 리포트 화면이에요. 고칠 내용이 있으면 아래 <b>‘입력으로 돌아가기’</b>를 누르세요. <b>리포트 저장</b>을 누르면 PDF 파일로 바로 저장돼요.</div>
   <div class="report-inner" id="report-inner"></div>
 </section>
 
@@ -475,12 +508,38 @@
 <div class="tool-bar no-print" id="tool-bar">
   <div class="tool-bar-in">
     <div class="tool-row">
-      <button type="button" class="t-btn t-btn-gold" id="btn-preview"><span class="em" aria-hidden="true">👁️</span> <span id="btn-preview-label">리포트 미리보기</span></button>
-      <button type="button" class="t-btn t-btn-navy" id="btn-print"><span class="em" aria-hidden="true">🖨️</span> PDF 저장 / 인쇄</button>
+      <button type="button" class="t-btn t-btn-navy" id="btn-preview"><span class="em" aria-hidden="true">👁️</span> <span id="btn-preview-label">리포트 미리보기</span></button>
+      <button type="button" class="t-btn t-btn-gold" id="btn-save"><span class="em" aria-hidden="true">💾</span> 리포트 저장</button>
     </div>
     <div class="tool-row">
-      <button type="button" class="t-btn t-btn-ghost" id="btn-copy"><span class="em" aria-hidden="true">💬</span> 카톡 요약 복사</button>
+      <button type="button" class="t-btn t-btn-ghost t-btn-sm" id="btn-image"><span class="em" aria-hidden="true">🖼️</span> 이미지 저장</button>
+      <button type="button" class="t-btn t-btn-ghost t-btn-sm" id="btn-print"><span class="em" aria-hidden="true">🖨️</span> 인쇄</button>
+      <button type="button" class="t-btn t-btn-ghost t-btn-sm" id="btn-copy"><span class="em" aria-hidden="true">💬</span> 요약 복사</button>
     </div>
+  </div>
+</div>
+
+<!-- 저장 진행 표시 -->
+<div class="save-busy" id="save-busy" hidden>
+  <div class="save-busy-box"><span class="spinner" aria-hidden="true"></span><span id="save-busy-text">리포트 만드는 중…</span></div>
+</div>
+
+<!-- 저장 도우미 (카톡 등 인앱 브라우저에서 열기 저장) -->
+<div class="save-sheet" id="save-sheet" role="dialog" aria-modal="true" aria-label="리포트 저장" hidden>
+  <div class="save-sheet-bg" id="save-sheet-bg"></div>
+  <div class="save-sheet-panel">
+    <div class="save-sheet-head">
+      <strong id="save-sheet-title">리포트 저장</strong>
+      <button type="button" class="save-sheet-x" id="save-sheet-x" aria-label="닫기">✕</button>
+    </div>
+    <p class="save-sheet-tip" id="save-sheet-tip">아래 리포트 이미지를 <b>길게 눌러</b> ‘이미지 저장’을 누르면 사진첩에 바로 저장돼요.</p>
+    <div class="save-sheet-stage" id="save-sheet-stage"><img id="ss-img" alt="[라온샵] 신차 정밀 검수 리포트"></div>
+    <div class="save-sheet-actions">
+      <button type="button" class="ss-btn ss-btn-gold" id="ss-save-img"><span aria-hidden="true">📥</span> 이미지 저장</button>
+      <button type="button" class="ss-btn" id="ss-save-pdf"><span aria-hidden="true">📄</span> PDF 저장</button>
+      <button type="button" class="ss-btn ss-btn-wide" id="ss-share" hidden><span aria-hidden="true">📤</span> 카카오톡 · 사진첩으로 공유</button>
+    </div>
+    <p class="save-sheet-note" id="save-sheet-note">버튼이 안 되면 위 이미지를 <b>길게 눌러 저장</b>하거나, 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b> 후 ‘리포트 저장’을 눌러 주세요.</p>
   </div>
 </div>
 
@@ -997,8 +1056,6 @@
     $('report-pane').hidden = false;
     $('edit-pane').style.display = 'none';
     $('btn-preview-label').textContent = '입력으로 돌아가기';
-    $('btn-preview').classList.remove('t-btn-gold');
-    $('btn-preview').classList.add('t-btn-ghost');
     window.scrollTo(0, 0);
   }
   function exitPreview() {
@@ -1007,8 +1064,6 @@
     $('report-pane').hidden = true;
     $('edit-pane').style.display = '';
     $('btn-preview-label').textContent = '리포트 미리보기';
-    $('btn-preview').classList.add('t-btn-gold');
-    $('btn-preview').classList.remove('t-btn-ghost');
     document.title = '[라온샵] 신차 정밀 검수 리포트 · 현장 입력 도구';
     window.scrollTo(0, 0);
   }
@@ -1031,6 +1086,7 @@
     setTimeout(function () {
       if (typeof window.print === 'function') window.print();
       else showToast('브라우저 메뉴의 인쇄를 눌러 주세요');
+      if (isInAppBrowser()) showToast('카톡에선 인쇄 창이 안 떠요 · ‘리포트 저장’을 눌러 주세요');
     }, 80);
   });
 
@@ -1094,6 +1150,854 @@
       window.prompt('아래 문구를 길게 눌러 복사해 주세요', text);
     });
   });
+
+  /* ------------------------------------------------------------------
+     리포트 파일 저장 (PDF · JPG) — 휴대폰 안에서 직접 생성 (서버·CDN 없음)
+     ------------------------------------------------------------------ */
+  var FONT_STACK = "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif";
+  var RC = {
+    W: 720, PAD: 26, PAGE_H: 1018,
+    NAVY: '#0F172A', GOLD: '#D4AF37', GOLD2: '#F59E0B', GOLD_DEEP: '#9A7409', GOLD_SOFT: '#FBF5E4',
+    BG: '#F8FAFC', LINE: '#E2E8F0', LINE2: '#EEF2F7', TEXT: '#0F172A', MUTED: '#64748B', SOFT: '#94A3B8',
+    OK: '#0B8A5F', OK_BG: '#E6F7EF', OK_LINE: '#B7E8D1',
+    WARN: '#B45309', WARN_BG: '#FEF3C7', WARN_LINE: '#F0D083'
+  };
+  var RC_CW = RC.W - RC.PAD * 2;
+  var mcv = document.createElement('canvas');
+  var mctx = mcv.getContext('2d');
+
+  function setFont(ctx, weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT_STACK; }
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function txt(ctx, s, x, midY, weight, size, color, align) {
+    setFont(ctx, weight, size);
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s, x, midY);
+    ctx.textAlign = 'left';
+  }
+
+  function drawCheck(c, cx, cy, r, color) {
+    c.save();
+    c.strokeStyle = color; c.lineWidth = Math.max(2, r * 0.36); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(cx - r * 0.95, cy + r * 0.05);
+    c.lineTo(cx - r * 0.25, cy + r * 0.7);
+    c.lineTo(cx + r * 1.0, cy - r * 0.65);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawWarn(c, cx, cy, r, color) {
+    c.save();
+    c.fillStyle = color;
+    c.beginPath();
+    c.moveTo(cx, cy - r * 1.05);
+    c.lineTo(cx + r * 1.12, cy + r * 0.92);
+    c.lineTo(cx - r * 1.12, cy + r * 0.92);
+    c.closePath(); c.fill();
+    txt(c, '!', cx, cy + r * 0.3, 800, r * 1.55, '#FFFFFF', 'center');
+    c.restore();
+  }
+
+  function drawDocIcon(c, cx, cy, r, color) {
+    c.save();
+    c.strokeStyle = color; c.lineWidth = 1.3; c.lineJoin = 'round';
+    var w = r * 1.25, h = r * 1.6;
+    c.beginPath();
+    c.moveTo(cx - w, cy - h);
+    c.lineTo(cx + w * 0.35, cy - h);
+    c.lineTo(cx + w, cy - h * 0.45);
+    c.lineTo(cx + w, cy + h);
+    c.lineTo(cx - w, cy + h);
+    c.closePath(); c.stroke();
+    c.beginPath();
+    c.moveTo(cx + w * 0.35, cy - h); c.lineTo(cx + w * 0.35, cy - h * 0.45); c.lineTo(cx + w, cy - h * 0.45);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(cx - w * 0.5, cy + h * 0.1); c.lineTo(cx + w * 0.5, cy + h * 0.1);
+    c.moveTo(cx - w * 0.5, cy + h * 0.5); c.lineTo(cx + w * 0.5, cy + h * 0.5);
+    c.stroke();
+    c.restore();
+  }
+
+  /* 줄바꿈 (한글은 단어 단위, 너무 긴 단어만 글자 단위로 분할) */
+  function wrapText(ctx, text, maxW, weight, size) {
+    setFont(ctx, weight, size);
+    var out = [];
+    String(text || '').split('\n').forEach(function (para) {
+      var words = para.split(' ');
+      var line = '';
+      words.forEach(function (wd) {
+        var cand = line ? (line + ' ' + wd) : wd;
+        if (ctx.measureText(cand).width <= maxW) { line = cand; return; }
+        if (line) { out.push(line); line = ''; }
+        var buf = '';
+        for (var i = 0; i < wd.length; i++) {
+          var t = buf + wd[i];
+          if (buf && ctx.measureText(t).width > maxW) { out.push(buf); buf = wd[i]; }
+          else buf = t;
+        }
+        line = buf;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+
+  /* 굵기·색이 섞인 문단 줄바꿈 (runs: [{t, wt, sz, c}]) */
+  function richLines(ctx, runs, maxW) {
+    var toks = [];
+    runs.forEach(function (r) {
+      var parts = String(r.t).split(/(\s+)/).filter(function (s) { return s.length > 0; });
+      parts.forEach(function (p) {
+        setFont(ctx, r.wt, r.sz);
+        var w = ctx.measureText(p).width;
+        if (w > maxW && !/^\s+$/.test(p)) {
+          var buf = '';
+          for (var i = 0; i < p.length; i++) {
+            var t2 = buf + p[i];
+            setFont(ctx, r.wt, r.sz);
+            if (buf && ctx.measureText(t2).width > maxW) {
+              toks.push({ t: buf, wt: r.wt, sz: r.sz, c: r.c, w: ctx.measureText(buf).width, sp: false });
+              buf = p[i];
+            } else buf = t2;
+          }
+          if (buf) toks.push({ t: buf, wt: r.wt, sz: r.sz, c: r.c, w: ctx.measureText(buf).width, sp: false });
+        } else {
+          toks.push({ t: p, wt: r.wt, sz: r.sz, c: r.c, w: w, sp: /^\s+$/.test(p) });
+        }
+      });
+    });
+    var lines = [], cur = [], curW = 0;
+    function flush() {
+      while (cur.length && cur[cur.length - 1].sp) { curW -= cur[cur.length - 1].w; cur.pop(); }
+      if (cur.length) lines.push({ toks: cur, w: curW });
+      cur = []; curW = 0;
+    }
+    toks.forEach(function (tk) {
+      if (tk.sp) {
+        if (!cur.length) return;
+        if (curW + tk.w > maxW) { flush(); return; }
+        cur.push(tk); curW += tk.w; return;
+      }
+      if (cur.length && curW + tk.w > maxW) flush();
+      cur.push(tk); curW += tk.w;
+    });
+    flush();
+    return lines;
+  }
+
+  function drawRich(ctx, lines, x, yTop, lh) {
+    lines.forEach(function (ln, i) {
+      var midY = yTop + i * lh + lh / 2;
+      var cx = x;
+      ln.toks.forEach(function (tk) {
+        setFont(ctx, tk.wt, tk.sz);
+        ctx.fillStyle = tk.c;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tk.t, cx, midY);
+        cx += tk.w;
+      });
+    });
+  }
+
+  function drawHero(c, y, d) {
+    var W = RC.W, H = 244, PAD = RC.PAD;
+    var g = c.createLinearGradient(0, y, W, y + H);
+    g.addColorStop(0, '#0B1220'); g.addColorStop(0.45, '#0F172A'); g.addColorStop(1, '#17233B');
+    c.fillStyle = g; c.fillRect(0, y, W, H);
+    var rg = c.createRadialGradient(W - 60, y + 16, 0, W - 60, y + 16, 280);
+    rg.addColorStop(0, 'rgba(212,175,55,0.30)'); rg.addColorStop(0.68, 'rgba(212,175,55,0)');
+    c.fillStyle = rg; c.fillRect(0, y, W, H);
+    var lg = c.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, 'rgba(212,175,55,0)'); lg.addColorStop(0.5, 'rgba(212,175,55,0.75)'); lg.addColorStop(1, 'rgba(212,175,55,0)');
+    c.fillStyle = lg; c.fillRect(0, y + H - 1.5, W, 1.5);
+
+    var ex = PAD, ey = y + 24, es = 30;
+    var eg = c.createLinearGradient(ex, ey, ex + es, ey + es);
+    eg.addColorStop(0, '#E8C65A'); eg.addColorStop(0.45, '#D4AF37'); eg.addColorStop(1, '#F59E0B');
+    c.save();
+    c.shadowColor = 'rgba(212,175,55,0.4)'; c.shadowBlur = 12; c.shadowOffsetY = 3;
+    rr(c, ex, ey, es, es, 9); c.fillStyle = eg; c.fill();
+    c.restore();
+
+    c.save();
+    c.translate(ex + (es - 18) / 2, ey + (es - 18) / 2);
+    c.scale(18 / 24, 18 / 24);
+    c.strokeStyle = '#0F172A'; c.lineWidth = 1.7; c.lineJoin = 'round'; c.lineCap = 'round';
+    var carPath = new Path2D('M4 15.5 5.6 10c.3-1 1.2-1.7 2.3-1.7h8.2c1.1 0 2 .7 2.3 1.7L20 15.5v2.8c0 .4-.3.7-.7.7h-1.2c-.4 0-.7-.3-.7-.7v-.8H6.6v.8c0 .4-.3.7-.7.7H4.7c-.4 0-.7-.3-.7-.7v-2.8Z M4.6 14.8h14.8 M8 11.6h8');
+    c.stroke(carPath);
+    c.fillStyle = '#0F172A';
+    c.beginPath(); c.arc(7.6, 15.9, 0.95, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(16.4, 15.9, 0.95, 0, Math.PI * 2); c.fill();
+    c.restore();
+
+    txt(c, '라온샵 · 신차 인도 전 정밀 점검', ex + es + 9, ey + es / 2 + 0.5, 600, 12.5, '#AEBBD0');
+
+    var bt = '[라온샵] 신차 정밀 검수 리포트';
+    setFont(c, 700, 12.5);
+    var bw = c.measureText(bt).width + 26;
+    var by = ey + es + 16, bh = 27;
+    rr(c, ex, by, bw, bh, 13.5);
+    c.fillStyle = 'rgba(212,175,55,0.14)'; c.fill();
+    c.strokeStyle = 'rgba(212,175,55,0.55)'; c.lineWidth = 1; c.stroke();
+    txt(c, bt, ex + 13, by + bh / 2 + 0.5, 700, 12.5, '#F3D98B');
+
+    txt(c, '인도 전 정밀 점검 결과', ex, by + bh + 17 + 13, 800, 25, '#FFFFFF');
+
+    var subY = by + bh + 17 + 34 + 14;
+    var nameTxt = custLabel(d.customer);
+    setFont(c, 700, 14);
+    c.fillStyle = '#FFFFFF'; c.textBaseline = 'middle'; c.textAlign = 'left';
+    c.fillText(nameTxt, ex, subY);
+    var nw = c.measureText(nameTxt).width;
+    txt(c, ' · 검수일 ' + d.date, ex + nw, subY, 500, 14, '#C7D2E3');
+  }
+
+  function buildBlocks(ctx, d) {
+    var blocks = [];
+    var W = RC.W, PAD = RC.PAD, CW = RC_CW;
+
+    /* ----- 히어로 ----- */
+    blocks.push({
+      gap: 0, h: 244,
+      draw: function (c, y) { drawHero(c, y, d); }
+    });
+
+    /* ----- 종합 판정 + 고객 정보 카드 ----- */
+    var warnCount = d.items.filter(function (it) { return it.warn; }).length;
+    var verdictMain = warnCount ? ('특이사항 ' + warnCount + '건 · 확인 필요') : '전 항목 양호 · 특이사항 0건';
+    var verdictSub = warnCount
+      ? (d.items.length + '개 파트 중 ' + warnCount + '개 파트에서 특이사항이 확인되었습니다')
+      : (d.items.length + '개 파트 모두 정상 기준에 부합합니다');
+    var vc = warnCount ? { bg: RC.WARN_BG, line: RC.WARN_LINE, fg: RC.WARN } : { bg: RC.OK_BG, line: RC.OK_LINE, fg: RC.OK };
+    var CARD_H = 16 + 62 + 12 + 52 + 1 + 52 + 16;
+
+    blocks.push({
+      gap: -42, h: CARD_H,
+      draw: function (c, y) {
+        var cx = PAD, cw = CW;
+        c.save();
+        c.shadowColor = 'rgba(15,23,42,0.10)'; c.shadowBlur = 20; c.shadowOffsetY = 8;
+        rr(c, cx, y, cw, CARD_H, 18); c.fillStyle = '#FFFFFF'; c.fill();
+        c.restore();
+        rr(c, cx, y, cw, CARD_H, 18); c.strokeStyle = RC.LINE; c.lineWidth = 1; c.stroke();
+
+        var vx = cx + 16, vy = y + 16, vw = cw - 32, vh = 62;
+        rr(c, vx, vy, vw, vh, 14); c.fillStyle = vc.bg; c.fill();
+        c.strokeStyle = vc.line; c.lineWidth = 1; c.stroke();
+        var icx = vx + 12 + 18, icy = vy + vh / 2;
+        c.beginPath(); c.arc(icx, icy, 18, 0, Math.PI * 2); c.fillStyle = vc.fg; c.fill();
+        if (warnCount) txt(c, '!', icx, icy + 0.5, 800, 20, '#FFFFFF', 'center');
+        else drawCheck(c, icx, icy, 9, '#FFFFFF');
+        txt(c, verdictMain, icx + 18 + 10, vy + 20, 800, 15.5, vc.fg);
+        c.save(); c.globalAlpha = 0.85;
+        txt(c, verdictSub, icx + 18 + 10, vy + 42, 600, 12, vc.fg);
+        c.restore();
+
+        var gy = vy + vh + 12, gw = vw, gh = 105, cellH = 52, colW = (gw - 1) / 2;
+        c.save();
+        rr(c, vx, gy, gw, gh, 13); c.clip();
+        c.fillStyle = RC.LINE2; c.fillRect(vx, gy, gw, gh);
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(vx, gy, colW, cellH);
+        c.fillRect(vx + colW + 1, gy, colW, cellH);
+        c.fillRect(vx, gy + cellH + 1, gw, cellH);
+        c.restore();
+        rr(c, vx, gy, gw, gh, 13); c.strokeStyle = RC.LINE2; c.lineWidth = 1; c.stroke();
+
+        function infoCell(x, yy, k, v) {
+          txt(c, k, x + 12, yy + 16, 700, 11, RC.MUTED);
+          txt(c, v, x + 12, yy + 35, 700, 14, RC.TEXT);
+        }
+        infoCell(vx, gy, '고객명', custLabel(d.customer));
+        infoCell(vx + colW + 1, gy, '검수일', d.date);
+        infoCell(vx, gy + cellH + 1, '검수', '라온샵');
+      }
+    });
+
+    /* ----- 섹션 헤드 ----- */
+    function secHead(title, sub, gap) {
+      return {
+        gap: gap == null ? 18 : gap, h: 30,
+        draw: function (c, y) {
+          var mid = y + 15;
+          var bg = c.createLinearGradient(0, mid - 8, 0, mid + 8);
+          bg.addColorStop(0, RC.GOLD); bg.addColorStop(1, RC.GOLD2);
+          rr(c, PAD, mid - 8, 4, 16, 2); c.fillStyle = bg; c.fill();
+          txt(c, title, PAD + 13, mid + 0.5, 800, 17, RC.TEXT);
+          if (sub) txt(c, sub, W - PAD, mid + 2, 500, 11.5, RC.MUTED, 'right');
+        }
+      };
+    }
+
+    blocks.push(secHead('정밀 점검 결과', ''));
+
+    /* ----- 검수 항목 카드들 ----- */
+    d.items.forEach(function (it) {
+      var pillTxt = it.warn ? '특이사항' : it.ok;
+      var liTextW = CW - 68;
+      var bullets = it.points.map(function (p) { return wrapText(ctx, p, liTextW, 500, 12.5); });
+      var lh = 19.5, bGap = 5;
+      var listInner = bullets.reduce(function (a, ls) { return a + ls.length * lh; }, 0) + bGap * (bullets.length - 1);
+      var listH = 11 + listInner + 11;
+      var noteLines = it.warn ? richLines(ctx, [
+        { t: '특이사항 · ', wt: 800, sz: 12.5, c: '#92400E' },
+        { t: it.memo || '상세 내용은 라온샵으로 문의해 주세요.', wt: 600, sz: 12.5, c: '#92400E' }
+      ], CW - 28 - 24) : null;
+      var noteH = noteLines ? (9 + noteLines.length * 19.5 + 9) : 0;
+      var H = 12 + 26 + 8 + listH + (it.warn ? 8 + noteH : 0) + 12;
+
+      blocks.push({
+        gap: 8, h: H,
+        draw: function (c, y) {
+          c.save();
+          c.shadowColor = 'rgba(15,23,42,0.06)'; c.shadowBlur = 10; c.shadowOffsetY = 3;
+          rr(c, PAD, y, CW, H, 14); c.fillStyle = '#FFFFFF'; c.fill();
+          c.restore();
+          rr(c, PAD, y, CW, H, 14); c.strokeStyle = RC.LINE; c.lineWidth = 1; c.stroke();
+
+          var chipX = PAD + 14, chipY = y + 12;
+          rr(c, chipX, chipY, 26, 26, 8);
+          c.fillStyle = it.warn ? RC.WARN_BG : '#EEF2F7'; c.fill();
+          if (it.warn) { c.strokeStyle = RC.WARN_LINE; c.lineWidth = 1; c.stroke(); }
+          txt(c, String(it.no), chipX + 13, chipY + 13.5, 800, 12, it.warn ? RC.WARN : RC.NAVY, 'center');
+          txt(c, it.title, chipX + 26 + 10, chipY + 13.5, 700, 14, RC.TEXT);
+
+          setFont(c, 800, 12);
+          var tw = c.measureText(pillTxt).width;
+          var pw = tw + 40;
+          var px = PAD + CW - 14 - pw;
+          rr(c, px, chipY, pw, 26, 13);
+          c.fillStyle = it.warn ? RC.WARN_BG : RC.OK_BG; c.fill();
+          c.strokeStyle = it.warn ? RC.WARN_LINE : RC.OK_LINE; c.lineWidth = 1; c.stroke();
+          if (it.warn) drawWarn(c, px + 17, chipY + 13, 6, RC.WARN);
+          else drawCheck(c, px + 17, chipY + 13, 6.5, RC.OK);
+          txt(c, pillTxt, px + 28, chipY + 13.5, 800, 12, it.warn ? RC.WARN : RC.OK);
+
+          var listY = chipY + 26 + 8;
+          rr(c, PAD + 14, listY, CW - 28, listH, 12); c.fillStyle = RC.BG; c.fill();
+          var ty = listY + 11;
+          bullets.forEach(function (ls) {
+            ls.forEach(function (line, li) {
+              var mid = ty + li * lh + lh / 2;
+              if (li === 0) { c.beginPath(); c.arc(PAD + 14 + 13 + 1 + 2.5, mid, 2.4, 0, Math.PI * 2); c.fillStyle = RC.GOLD; c.fill(); }
+              txt(c, line, PAD + 14 + 13 + 14, mid, 500, 12.5, '#475569');
+            });
+            ty += ls.length * lh + bGap;
+          });
+
+          if (it.warn) {
+            var ny = listY + listH + 8;
+            rr(c, PAD + 14, ny, CW - 28, noteH, 10);
+            c.fillStyle = RC.WARN_BG; c.fill(); c.strokeStyle = RC.WARN_LINE; c.lineWidth = 1; c.stroke();
+            drawRich(c, noteLines, PAD + 14 + 12, ny + 9, 19.5);
+          }
+        }
+      });
+    });
+
+    /* ----- 검수 사진 ----- */
+    if (d.photos.length) {
+      blocks.push(secHead('검수 사진', '총 ' + d.photos.length + '컷'));
+      var gapP = 10;
+      var cellW = (CW - gapP) / 2;
+      var cellH = Math.round(cellW * 3 / 4);
+      for (var pi = 0; pi < d.photos.length; pi += 2) {
+        (function (idx) {
+          var row = d.photos.slice(idx, idx + 2);
+          blocks.push({
+            gap: idx === 0 ? 8 : gapP, h: cellH,
+            draw: function (c, y) {
+              row.forEach(function (p, k) {
+                var px = PAD + k * (cellW + gapP);
+                c.save();
+                rr(c, px, y, cellW, cellH, 14); c.clip();
+                c.fillStyle = RC.NAVY; c.fillRect(px, y, cellW, cellH);
+                var img = p.img, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+                if (iw && ih) {
+                  var sc = Math.max(cellW / iw, cellH / ih);
+                  var dw = iw * sc, dh = ih * sc;
+                  c.drawImage(img, px + (cellW - dw) / 2, y + (cellH - dh) / 2, dw, dh);
+                }
+                var cg = c.createLinearGradient(0, y + cellH - 78, 0, y + cellH);
+                cg.addColorStop(0, 'rgba(2,6,23,0)'); cg.addColorStop(1, 'rgba(2,6,23,0.80)');
+                c.fillStyle = cg; c.fillRect(px, y + cellH - 78, cellW, 78);
+                var num = ('0' + (idx + k + 1)).slice(-2);
+                var label = p.label || ('검수 사진 ' + num);
+                var baseY = y + cellH - 18;
+                txt(c, num, px + 10, baseY, 800, 12, RC.GOLD);
+                setFont(c, 800, 12);
+                var nw = c.measureText(num).width;
+                setFont(c, 700, 11.5);
+                var maxLw = cellW - 20 - nw - 6;
+                if (c.measureText(label).width > maxLw) {
+                  while (label.length > 1 && c.measureText(label + '…').width > maxLw) label = label.slice(0, -1);
+                  label += '…';
+                }
+                txt(c, label, px + 10 + nw + 6, baseY, 700, 11.5, '#FFFFFF');
+                c.restore();
+                rr(c, px + 0.5, y + 0.5, cellW - 1, cellH - 1, 14);
+                c.strokeStyle = 'rgba(15,23,42,0.10)'; c.lineWidth = 1; c.stroke();
+              });
+            }
+          });
+        })(pi);
+      }
+    }
+
+    /* ----- 진단 범위 및 원칙 안내 ----- */
+    blocks.push(secHead('신차 검수 진단 범위 및 원칙 안내', ''));
+    var PRIN = [
+      { h: '비분해 육안 진단 원칙', runs: [
+        { t: '본 검수는 매장 입고 시점의 ', wt: 500, sz: 12.5, c: '#475569' },
+        { t: '육안 및 비분해 진단', wt: 700, sz: 12.5, c: RC.NAVY },
+        { t: '을 기준으로 합니다. 분해가 필요한 내부 부품·하부 구조 등은 점검 범위에서 제외됩니다.', wt: 500, sz: 12.5, c: '#475569' }
+      ] },
+      { h: '도장 및 조립 공정 특성', runs: [
+        { t: '제조사 공정 특성상 발생하는 ', wt: 500, sz: 12.5, c: '#475569' },
+        { t: '미세한 도장 칩·허용 기준 내 조립 단차', wt: 700, sz: 12.5, c: RC.NAVY },
+        { t: '는 불량으로 판정하기 어려운 경우가 있어, 점검 시 확인되는 대로 함께 안내드립니다.', wt: 500, sz: 12.5, c: '#475569' }
+      ] },
+      { h: '투명 공유 및 최종 인수 결정권', runs: [
+        { t: '점검에서 발견된 특이사항은 있는 그대로 투명하게 공유드립니다. 차량 ', wt: 500, sz: 12.5, c: '#475569' },
+        { t: '인수에 대한 최종 결정권은 고객님께', wt: 700, sz: 12.5, c: RC.NAVY },
+        { t: ' 있음을 안내드립니다.', wt: 500, sz: 12.5, c: '#475569' }
+      ] }
+    ];
+    var pTextW = CW - 30 - 22 - 10;
+    var pLayout = PRIN.map(function (pr) {
+      var ln = richLines(ctx, pr.runs, pTextW);
+      return { h: pr.h, lines: ln, blockH: 21 + 19 + 2 + ln.length * 20 };
+    });
+    var pBoxH = 15 + 22 + pLayout.reduce(function (a, b) { return a + b.blockH; }, 0) + 12;
+
+    blocks.push({
+      gap: 8, h: pBoxH,
+      draw: function (c, y) {
+        var bx = PAD, bw = CW;
+        var gg = c.createLinearGradient(0, y, 0, y + pBoxH);
+        gg.addColorStop(0, '#FFFDF6'); gg.addColorStop(1, '#FFFFFF');
+        rr(c, bx, y, bw, pBoxH, 16); c.fillStyle = gg; c.fill();
+        c.strokeStyle = '#EADFB9'; c.lineWidth = 1; c.stroke();
+        txt(c, '◆', bx + 15, y + 15 + 11, 800, 11, RC.GOLD2);
+        txt(c, '이 리포트가 뜻하는 것', bx + 15 + 16, y + 15 + 11.5, 800, 15, RC.TEXT);
+        var cy = y + 15 + 22;
+        pLayout.forEach(function (pl, i) {
+          c.save();
+          c.strokeStyle = '#EADFB9'; c.lineWidth = 1; c.setLineDash([4, 3]);
+          c.beginPath(); c.moveTo(bx + 15, cy + 10.5); c.lineTo(bx + bw - 15, cy + 10.5); c.stroke();
+          c.restore();
+          var chY = cy + 21;
+          rr(c, bx + 15, chY, 22, 22, 7); c.fillStyle = RC.GOLD_SOFT; c.fill();
+          c.strokeStyle = '#EADFB9'; c.lineWidth = 1; c.stroke();
+          txt(c, String(i + 1), bx + 15 + 11, chY + 11.5, 800, 11, RC.GOLD_DEEP, 'center');
+          var tx = bx + 15 + 22 + 10;
+          txt(c, pl.h, tx, chY + 10, 800, 13, RC.TEXT);
+          drawRich(c, pl.lines, tx, chY + 21, 20);
+          cy += pl.blockH;
+        });
+      }
+    });
+
+    /* ----- 보관 안내 ----- */
+    var keepLines = richLines(ctx, [
+      { t: '이 리포트는 ', wt: 600, sz: 12.5, c: '#274060' },
+      { t: 'PDF로 저장하거나 인쇄', wt: 800, sz: 12.5, c: '#274060' },
+      { t: '해 두시면 링크 만료 걱정 없이 언제든 다시 확인하실 수 있어요.', wt: 600, sz: 12.5, c: '#274060' }
+    ], CW - 26 - 24);
+    var keepH = 12 + keepLines.length * 19.5 + 12;
+    blocks.push({
+      gap: 14, h: keepH,
+      draw: function (c, y) {
+        rr(c, PAD, y, CW, keepH, 14); c.fillStyle = '#EEF4FB'; c.fill();
+        c.strokeStyle = '#D6E3F5'; c.lineWidth = 1; c.stroke();
+        drawDocIcon(c, PAD + 13 + 7, y + 12 + 10, 7.5, '#274060');
+        drawRich(c, keepLines, PAD + 13 + 24, y + 12, 19.5);
+      }
+    });
+
+    /* ----- 푸터 ----- */
+    var footerDesc = '본 리포트는 인도 전 차량 상태를 점검한 기록이며, 실제 차량 상태는 인도 시점에 최종 확인됩니다.';
+    var fLines = wrapText(ctx, footerDesc, CW - 60, 500, 11.5);
+    var F_H = 2 + 12 + 18 + 5 + fLines.length * 17 + 4;
+    blocks.push({
+      gap: 24, h: F_H,
+      draw: function (c, y) {
+        var lg = c.createLinearGradient(W / 2 - 18, 0, W / 2 + 18, 0);
+        lg.addColorStop(0, RC.GOLD); lg.addColorStop(1, RC.GOLD2);
+        rr(c, W / 2 - 18, y + 1, 36, 2, 1); c.fillStyle = lg; c.fill();
+        txt(c, '라온샵 · 신차 정밀 검수 리포트', W / 2, y + 2 + 12 + 9, 800, 13, RC.TEXT, 'center');
+        var ty = y + 2 + 12 + 18 + 5;
+        fLines.forEach(function (ln, i) {
+          txt(c, ln, W / 2, ty + i * 17 + 8.5, 500, 11.5, RC.MUTED, 'center');
+        });
+      }
+    });
+
+    return blocks;
+  }
+
+  /* ----- A4 여러 장으로 쪽 나누기 (PDF) ----- */
+  function paginateBlocks(blocks) {
+    var pages = [[]];
+    var pIdx = 0;
+    var y = 0;
+    var CONT_TOP = 54;
+    var BOTTOM = RC.PAGE_H - 40;
+    blocks.forEach(function (b) {
+      var pageTop = pIdx === 0 ? 0 : CONT_TOP;
+      var gap = (y === pageTop) ? 0 : (b.gap || 0);
+      if (y + gap + b.h > BOTTOM && y > pageTop) {
+        pIdx++;
+        pages.push([]);
+        pageTop = CONT_TOP;
+        y = pageTop;
+        gap = 0;
+      }
+      pages[pIdx].push({ b: b, y: y + gap });
+      y = y + gap + b.h;
+    });
+    return pages;
+  }
+
+  function drawContHeader(c, d) {
+    txt(c, '[라온샵] 신차 정밀 검수 리포트', RC.PAD, 26, 700, 10.5, RC.MUTED);
+    txt(c, custLabel(d.customer) + ' · 검수일 ' + d.date, RC.W - RC.PAD, 26, 600, 10.5, RC.MUTED, 'right');
+    c.fillStyle = RC.LINE; c.fillRect(RC.PAD, 41, RC_CW, 1);
+  }
+
+  function drawPageFooter(c, pi, total) {
+    var y = RC.PAGE_H - 30;
+    c.fillStyle = RC.LINE; c.fillRect(RC.PAD, y, RC_CW, 1);
+    txt(c, '라온샵 · 신차 정밀 검수 리포트', RC.PAD, y + 14, 600, 9.5, RC.SOFT);
+    txt(c, (pi + 1) + ' / ' + total, RC.W - RC.PAD, y + 14, 700, 9.5, RC.SOFT, 'right');
+  }
+
+  function renderPdfPages(d) {
+    var blocks = buildBlocks(mctx, d);
+    var pages = paginateBlocks(blocks);
+    var scale = 1240 / RC.W;
+    var pw = Math.round(RC.W * scale);
+    var ph = Math.round(RC.PAGE_H * scale);
+    var canvases = [];
+    pages.forEach(function (page, pi) {
+      var cv = document.createElement('canvas');
+      cv.width = pw; cv.height = ph;
+      var c = cv.getContext('2d');
+      c.scale(scale, scale);
+      c.fillStyle = RC.BG; c.fillRect(0, 0, RC.W, RC.PAGE_H);
+      if (pi > 0) drawContHeader(c, d);
+      page.forEach(function (it) { it.b.draw(c, it.y); });
+      drawPageFooter(c, pi, pages.length);
+      canvases.push(cv);
+    });
+    return canvases;
+  }
+
+  /* ----- 한 장짜리 세로 이미지 (JPG) ----- */
+  function renderJpgCanvas(d) {
+    var blocks = buildBlocks(mctx, d);
+    var y = 0;
+    var placed = [];
+    blocks.forEach(function (b, bi) {
+      var gap = bi === 0 ? 0 : (b.gap || 0);
+      placed.push({ b: b, y: y + gap });
+      y = y + gap + b.h;
+    });
+    var totalH = y + 26;
+    var scale = 1.5;
+    if (totalH * scale > 12000) scale = Math.max(0.7, 12000 / totalH);
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(RC.W * scale);
+    cv.height = Math.round(totalH * scale);
+    var c = cv.getContext('2d');
+    c.scale(scale, scale);
+    c.fillStyle = RC.BG; c.fillRect(0, 0, RC.W, totalH);
+    placed.forEach(function (it) { it.b.draw(c, it.y); });
+    return cv;
+  }
+
+  /* ----- dataURL → 바이트 ----- */
+  function dataUrlToBytes(dataUrl) {
+    var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    var bin = atob(b64);
+    var len = bin.length;
+    var out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* ----- 아주 작은 PDF 생성기 (페이지마다 JPEG 한 장 임베드) ----- */
+  function pdfHexString(s) {
+    var out = 'FEFF';
+    for (var i = 0; i < s.length; i++) {
+      out += ('0000' + s.charCodeAt(i).toString(16).toUpperCase()).slice(-4);
+    }
+    return '<' + out + '>';
+  }
+
+  function buildPdf(images, wPt, hPt, title) {
+    var enc = new TextEncoder();
+    var chunks = [], pos = 0;
+    function put(bytes) { chunks.push(bytes); pos += bytes.length; }
+    function puts(s) { put(enc.encode(s)); }
+    var N = images.length;
+    var totalObjs = 3 + N * 3;
+    var offsets = [];
+    for (var o = 0; o <= totalObjs; o++) offsets.push(0);
+    function objStart(n) { offsets[n] = pos; puts(n + ' 0 obj\n'); }
+    function objEnd() { puts('\nendobj\n'); }
+
+    puts('%PDF-1.4\n');
+    put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    objStart(1); puts('<< /Type /Catalog /Pages 2 0 R >>'); objEnd();
+    var kids = [];
+    for (var i = 0; i < N; i++) kids.push((4 + i * 3) + ' 0 R');
+    objStart(2); puts('<< /Type /Pages /Count ' + N + ' /Kids [' + kids.join(' ') + '] >>'); objEnd();
+    objStart(3);
+    puts('<< /Title ' + pdfHexString(title) + ' /Producer ' + pdfHexString('라온샵 · 신차 정밀 검수 리포트') + ' /Creator (LaonShop) >>');
+    objEnd();
+
+    var W = wPt.toFixed(2), H = hPt.toFixed(2);
+    for (var j = 0; j < N; j++) {
+      var pageNo = 4 + j * 3, contNo = 5 + j * 3, imgNo = 6 + j * 3;
+      var im = images[j];
+      objStart(pageNo);
+      puts('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] ' +
+        '/Resources << /XObject << /Im0 ' + imgNo + ' 0 R >> >> /Contents ' + contNo + ' 0 R >>');
+      objEnd();
+      var content = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im0 Do Q';
+      objStart(contNo);
+      puts('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+      objEnd();
+      objStart(imgNo);
+      puts('<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+      put(im.bytes);
+      puts('\nendstream');
+      objEnd();
+    }
+
+    var xrefPos = pos;
+    puts('xref\n0 ' + (totalObjs + 1) + '\n');
+    puts('0000000000 65535 f \n');
+    for (var k = 1; k <= totalObjs; k++) {
+      puts(('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n');
+    }
+    puts('trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+    var out = new Uint8Array(pos);
+    var off = 0;
+    chunks.forEach(function (ch) { out.set(ch, off); off += ch.length; });
+    return out;
+  }
+
+  /* ----- 내보내기 데이터 준비 (같은 내용이면 재사용) ----- */
+  var exportCache = null;
+
+  function exportSignature() {
+    var c0 = collect();
+    return JSON.stringify({
+      c: c0.customer, dt: c0.date,
+      i: state.items.map(function (s) { return [s.warn ? 1 : 0, s.memo]; }),
+      p: state.photos.map(function (p) { return [p.id, p.label]; })
+    });
+  }
+
+  function fileBase(d) {
+    return '[라온샵] 신차 정밀 검수 리포트' + (d.customer ? ' · ' + d.customer + ' 고객님' : '');
+  }
+
+  function loadPhotos(photos) {
+    return Promise.all(photos.map(function (p) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = p.dataUrl;
+      });
+    }));
+  }
+
+  async function buildExportData() {
+    var sig = exportSignature();
+    if (exportCache && exportCache.sig === sig) return exportCache;
+
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('500 12.5px "Pretendard Variable"', '가나다'),
+          document.fonts.load('700 14px "Pretendard Variable"', '가나다'),
+          document.fonts.load('800 17px "Pretendard Variable"', '가나다')
+        ]).catch(function () {});
+      }
+    } catch (e) {}
+
+    var imgs = await loadPhotos(state.photos);
+    var d = {
+      customer: $('in-customer').value.trim(),
+      date: $('in-date').value || todayKST(),
+      items: ITEMS.map(function (it, i) {
+        var st = state.items[i];
+        return { no: it.no, title: it.title, ok: it.ok, points: it.points, warn: st.warn, memo: st.memo };
+      }),
+      photos: state.photos.map(function (p, i) { return { img: imgs[i], label: p.label }; })
+        .filter(function (p) { return !!p.img; })
+    };
+
+    var pages = renderPdfPages(d);
+    var pageImages = pages.map(function (cv) {
+      return { bytes: dataUrlToBytes(cv.toDataURL('image/jpeg', 0.9)), w: cv.width, h: cv.height };
+    });
+    var jpgCv = renderJpgCanvas(d);
+    var jpgDataUrl = jpgCv.toDataURL('image/jpeg', 0.9);
+    var jpgBytes = dataUrlToBytes(jpgDataUrl);
+
+    var title = fileBase(d) + ' · 검수일 ' + d.date;
+    var pdfBytes = buildPdf(pageImages, 595.28, 841.89, title);
+
+    exportCache = {
+      sig: sig, d: d, pageCount: pages.length,
+      jpgDataUrl: jpgDataUrl,
+      jpgBlob: new Blob([jpgBytes], { type: 'image/jpeg' }),
+      pdfBlob: new Blob([pdfBytes], { type: 'application/pdf' }),
+      pdfName: fileBase(d) + '.pdf',
+      jpgName: fileBase(d) + '.jpg'
+    };
+    return exportCache;
+  }
+
+  /* ----- 다운로드 · 인앱 브라우저 판별 · 저장 도우미 ----- */
+  function isInAppBrowser() {
+    if (/[?&]inapp=1\b/.test(location.search)) return true;
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|Kakaostory|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|DaumApps|EverytimeApp|; wv\)/i.test(ua);
+  }
+
+  function downloadBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener';
+      a.style.position = 'fixed'; a.style.left = '-9999px';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      }, 400);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function showBusy(msg) {
+    $('save-busy-text').textContent = msg || '리포트 만드는 중…';
+    $('save-busy').hidden = false;
+  }
+  function hideBusy() { $('save-busy').hidden = true; }
+
+  function openSaveSheet(ex) {
+    state.sheetExport = ex;
+    state.shareFile = null;
+    var img = $('ss-img');
+    img.src = ex.jpgDataUrl;
+    img.alt = '[라온샵] 신차 정밀 검수 리포트' + (ex.d.customer ? ' · ' + ex.d.customer + ' 고객님' : '');
+    $('save-sheet-title').textContent = '리포트 저장';
+    var shareBtn = $('ss-share');
+    try {
+      if (typeof File === 'function' && navigator.share && navigator.canShare) {
+        var f = new File([ex.jpgBlob], ex.jpgName, { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [f] })) {
+          state.shareFile = f;
+          shareBtn.hidden = false;
+        } else shareBtn.hidden = true;
+      } else shareBtn.hidden = true;
+    } catch (e) { shareBtn.hidden = true; }
+    $('save-sheet-stage').scrollTop = 0;
+    $('save-sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSaveSheet() {
+    $('save-sheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  $('save-sheet-x').addEventListener('click', closeSaveSheet);
+  $('save-sheet-bg').addEventListener('click', closeSaveSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('save-sheet').hidden) closeSaveSheet();
+  });
+
+  $('ss-save-img').addEventListener('click', function () {
+    var ex = state.sheetExport;
+    if (!ex) return;
+    var ok = downloadBlob(ex.jpgBlob, ex.jpgName);
+    showToast(ok ? '이미지 저장을 시도했어요 · 안 되면 이미지를 길게 눌러 저장' : '이미지를 길게 눌러 저장해 주세요');
+  });
+
+  $('ss-save-pdf').addEventListener('click', function () {
+    var ex = state.sheetExport;
+    if (!ex) return;
+    var ok = downloadBlob(ex.pdfBlob, ex.pdfName);
+    showToast(ok ? 'PDF 저장을 시도했어요 · 안 되면 이미지를 길게 눌러 저장' : 'PDF를 저장하지 못했어요');
+  });
+
+  $('ss-share').addEventListener('click', function () {
+    var ex = state.sheetExport;
+    if (!ex || !state.shareFile) return;
+    navigator.share({
+      files: [state.shareFile],
+      title: '[라온샵] 신차 정밀 검수 리포트',
+      text: fileBase(ex.d)
+    }).catch(function () {});
+  });
+
+  async function runSave(kind) {
+    if (state.saving) return;
+    state.saving = true;
+    try {
+      if (!state.preview) enterPreview();
+      showBusy(kind === 'pdf' ? 'PDF 리포트 만드는 중…' : '이미지 리포트 만드는 중…');
+      await new Promise(function (r) { setTimeout(r, 40); });
+      var ex = await buildExportData();
+      hideBusy();
+      if (isInAppBrowser()) {
+        openSaveSheet(ex);
+      } else if (kind === 'pdf') {
+        var okP = downloadBlob(ex.pdfBlob, ex.pdfName);
+        showToast(okP ? 'PDF 저장 완료 ✓ 다운로드 폴더를 확인하세요' : 'PDF를 저장하지 못했어요');
+      } else {
+        var okJ = downloadBlob(ex.jpgBlob, ex.jpgName);
+        showToast(okJ ? '이미지(JPG) 저장 완료 ✓' : '이미지를 저장하지 못했어요');
+      }
+    } catch (err) {
+      console.error('[라온샵 저장 오류]', err);
+      hideBusy();
+      showToast('저장 파일을 만들지 못했어요 · 인쇄를 눌러 보세요');
+    } finally {
+      state.saving = false;
+    }
+  }
+
+  $('btn-save').addEventListener('click', function () { runSave('pdf'); });
+  $('btn-image').addEventListener('click', function () { runSave('jpg'); });
 
   /* ------------------------------------------------------------------
      초기화
