@@ -13,7 +13,7 @@
   /* ===== 현장 입력 도구 전용 ===== */
   [hidden] { display: none !important; }
   body.tool {
-    padding-bottom: calc(178px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(206px + env(safe-area-inset-bottom, 0px));
     background:
       radial-gradient(120% 50% at 50% 0%, #EEF2F8 0%, rgba(238, 242, 248, 0) 60%),
       var(--bg);
@@ -193,13 +193,13 @@
   .chk.warn .chk-status { color: var(--warn); }
   .chk-toggle {
     flex: none;
-    min-height: 40px;
-    padding: 8px 11px;
-    border-radius: 11px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
     border: 1.5px solid var(--line);
     background: #fff;
     color: var(--navy-3);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: -0.01em;
     cursor: pointer;
@@ -258,33 +258,6 @@
   }
   .photo-pick strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.015em; }
   .photo-pick small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: #7A6A35; line-height: 1.45; }
-
-  .plate-note {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    margin-top: 10px;
-    padding: 10px 11px;
-    border-radius: 12px;
-    background: #FFF7E6;
-    border: 1px solid #F3DCA8;
-    color: #7A5200;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-  .plate-note strong { font-weight: 800; color: #6B4700; }
-  .plate-check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--navy-3);
-    cursor: pointer;
-  }
-  .plate-check input { width: 20px; height: 20px; accent-color: #0B8A5F; flex: none; }
 
   .photo-meta {
     display: flex;
@@ -367,14 +340,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 50px;
-    padding: 10px 8px;
-    border-radius: 14px;
+    gap: 7px;
+    min-height: 56px;
+    padding: 12px 10px;
+    border-radius: 16px;
     border: 1.5px solid var(--line);
     background: #fff;
     color: var(--navy);
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.015em;
     cursor: pointer;
@@ -390,7 +363,7 @@
   }
   .t-btn-navy { border-color: var(--navy); background: var(--navy); color: #fff; }
   .t-btn-ghost { background: #fff; }
-  .t-btn .em { font-size: 15px; line-height: 1; }
+  .t-btn .em { font-size: 18px; line-height: 1; }
   .t-btn[disabled] { opacity: 0.55; cursor: default; }
 
   /* 미리보기 모드 */
@@ -409,11 +382,10 @@
     font-weight: 700;
     line-height: 1.5;
   }
-  body.preview-mode { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+  body.preview-mode { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
   body.preview-mode .tool-head { display: none; }
   body.preview-mode #edit-pane { display: none; }
   body.preview-mode .tool-wrap { display: none; }
-  body.preview-mode .plate-check { display: none; }
 
   @media print {
     body.tool { padding-bottom: 0 !important; background: #fff !important; }
@@ -435,42 +407,25 @@
     </div>
     <h1>신차 정밀 검수 리포트 <span class="tool-tag">현장 입력</span></h1>
     <p class="tool-sub">용품점 검수자용 — 입력 후 리포트 화면에서 PDF 저장·카톡 전송까지 10초</p>
-    <div class="privacy-pill">🔒 서버 업로드 없음 · 사진은 이 휴대폰 안에서만 처리됩니다</div>
+    <div class="privacy-pill">🔒 서버 업로드 없음 · 이름·사진 모두 이 휴대폰 안에서만 처리됩니다</div>
   </div>
 </header>
 
 <!-- ===== 입력 화면 ===== -->
 <main class="wrap tool-wrap" id="edit-pane">
 
-  <!-- 1. 고객 · 차량 정보 -->
+  <!-- 1. 고객 정보 -->
   <section class="step-card">
-    <h2 class="step-title"><span class="step-no">1</span> 고객 · 차량 정보</h2>
+    <h2 class="step-title"><span class="step-no">1</span> 고객 정보 <em>이름·날짜만 적으면 끝</em></h2>
     <div class="f-grid">
       <div class="f-field">
-        <label class="f-label" for="in-customer">고객명 <span class="req">*</span></label>
-        <input class="f-input" id="in-customer" type="text" inputmode="text" autocomplete="off" placeholder="김*수">
-        <p class="f-hint">뒤 글자는 *로 가려 주세요 (예: 김*수)</p>
+        <label class="f-label" for="in-customer">고객명 <span class="req">선택</span></label>
+        <input class="f-input" id="in-customer" type="text" inputmode="text" autocomplete="off" placeholder="이초혜">
+        <p class="f-hint">적은 이름 그대로 리포트에 표시돼요 (예: 이초혜 → 이초혜 고객님)</p>
       </div>
       <div class="f-field">
         <label class="f-label" for="in-date">검수일</label>
         <input class="f-input" id="in-date" type="date">
-      </div>
-      <div class="f-field wide">
-        <label class="f-label" for="in-car">차종 / 트림 <span class="req">*</span></label>
-        <input class="f-input" id="in-car" type="text" autocomplete="off" placeholder="투싼 가솔린 인스퍼레이션">
-      </div>
-      <div class="f-field">
-        <label class="f-label" for="in-ext">외장 색상</label>
-        <input class="f-input" id="in-ext" type="text" autocomplete="off" placeholder="에코트로닉 그레이">
-      </div>
-      <div class="f-field">
-        <label class="f-label" for="in-int">내장 색상</label>
-        <input class="f-input" id="in-int" type="text" autocomplete="off" placeholder="블랙">
-      </div>
-      <div class="f-field wide">
-        <label class="f-label" for="in-vin">차대번호 (VIN)</label>
-        <input class="f-input mono" id="in-vin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K********* ******">
-        <p class="f-hint">앞자리만 적거나, 나머지는 *로 가려 주세요. (전체를 적어도 자동으로 가려집니다)</p>
       </div>
     </div>
   </section>
@@ -495,15 +450,6 @@
     </label>
     <input type="file" id="photo-input" accept="image/*" multiple hidden>
 
-    <div class="plate-note">
-      <span aria-hidden="true">⚠️</span>
-      <div><strong>번호판 · 차대번호 · 명함 확인</strong><br>사진에 개인정보가 찍혔으면 사진 오른쪽 위 <b>×</b> 로 빼 주세요. 차량 사진은 번호판이 가려진 컷만 남기는 걸 권장합니다.</div>
-    </div>
-    <label class="plate-check">
-      <input type="checkbox" id="plate-check">
-      <span>사진 속 번호판·개인정보 가림 확인함</span>
-    </label>
-
     <div class="photo-progress" id="photo-progress" hidden></div>
     <div class="photo-meta" id="photo-meta" hidden>
       <span id="photo-meta-text"></span>
@@ -514,8 +460,8 @@
   </section>
 
   <p class="f-hint" style="text-align:center;margin:4px 0 8px;">
-    입력한 내용과 사진은 이 휴대폰 브라우저 안에서만 처리돼요 · 서버에 저장되지 않아요<br>
-    화면을 닫기 전에 꼭 <b>PDF 저장 / 카톡 문구 복사</b>로 남겨 주세요.
+    입력한 내용과 사진은 이 휴대폰 안에서만 처리돼요 · 서버 저장 없음<br>
+    사진에 번호판·명함이 찍혔으면 사진 오른쪽 위 <b>×</b>로 빼 주세요.
   </p>
 </main>
 
@@ -533,7 +479,7 @@
       <button type="button" class="t-btn t-btn-navy" id="btn-print"><span class="em" aria-hidden="true">🖨️</span> PDF 저장 / 인쇄</button>
     </div>
     <div class="tool-row">
-      <button type="button" class="t-btn t-btn-ghost" id="btn-copy"><span class="em" aria-hidden="true">💬</span> 요약 카톡 문구 복사</button>
+      <button type="button" class="t-btn t-btn-ghost" id="btn-copy"><span class="em" aria-hidden="true">💬</span> 카톡 요약 복사</button>
     </div>
   </div>
 </div>
@@ -620,27 +566,9 @@
     var now = new Date(Date.now() + 9 * 3600 * 1000);
     return now.toISOString().slice(0, 10);
   }
-  function maskName(v) {
+  function custLabel(v) {
     v = (v || '').trim();
-    if (!v || v.indexOf('*') >= 0) return v;
-    return v.split(/\s+/).map(function (p) {
-      var n = p.length;
-      if (n <= 1) return p;
-      if (n === 2) return p[0] + '*';
-      return p[0] + new Array(n - 1).join('*') + p[n - 1];
-    }).join(' ');
-  }
-  function maskVin(v) {
-    var raw = (v || '').trim();
-    if (!raw) return '';
-    var compact = raw.replace(/\s+/g, '').toUpperCase();
-    if (compact.indexOf('*') >= 0) {
-      if (raw.indexOf(' ') < 0 && compact.length > 10) return compact.slice(0, 10) + ' ' + compact.slice(10);
-      return raw;
-    }
-    var masked = compact.charAt(0) + new Array(compact.length).join('*');
-    if (masked.length > 10) return masked.slice(0, 10) + ' ' + masked.slice(10);
-    return masked;
+    return v ? v + ' 고객님' : '고객님';
   }
   function guessLabel(filename) {
     var low = (filename || '').toLowerCase();
@@ -945,16 +873,9 @@
      입력값 수집
      ------------------------------------------------------------------ */
   function collect() {
-    var ext = $('in-ext').value.trim();
-    var int = $('in-int').value.trim();
-    var color = ext || int ? [ext, int].filter(Boolean).join(' / ') : '';
     return {
-      customer: maskName($('in-customer').value) || '고객',
-      car: $('in-car').value.trim() || '차종 미입력',
-      color: color,
-      vin: maskVin($('in-vin').value),
-      date: $('in-date').value || todayKST(),
-      plateChecked: $('plate-check').checked
+      customer: $('in-customer').value.trim(),
+      date: $('in-date').value || todayKST()
     };
   }
 
@@ -973,13 +894,6 @@
     var verdictSub = warnCount
       ? (ITEMS.length + '개 파트 중 ' + warnCount + '개 파트에서 특이사항이 확인되었습니다')
       : (ITEMS.length + '개 파트 모두 정상 기준에 부합합니다');
-
-    var infoColor = d.color ? (
-      '<div class="info-item wide"><div class="info-k">외장 / 내장 컬러</div><div class="info-v">' + esc(d.color) + '</div></div>'
-    ) : '';
-    var infoVin = d.vin ? (
-      '<div class="info-item wide"><div class="info-k">차대번호 (VIN)</div><div class="info-v mono">' + esc(d.vin) + '</div></div>'
-    ) : '';
 
     var sections = ITEMS.map(function (it, i) {
       var st = state.items[i];
@@ -1013,12 +927,12 @@
         '<div class="hero-in">' +
           '<div class="hero-top">' + EMBLEM + '<span>현대자동차 능동대리점 · 신차 인도 전 정밀 점검</span></div>' +
           '<div class="badge-row"><span class="badge-main">신차 정밀 검수 리포트</span></div>' +
-          '<h1>' + esc(d.car) + '</h1>' +
-          '<p class="hero-sub"><b>' + esc(d.customer) + ' 님</b> · 검수일 ' + esc(d.date) + '</p>' +
+          '<h1>인도 전 정밀 점검 결과</h1>' +
+          '<p class="hero-sub"><b>' + esc(custLabel(d.customer)) + '</b> · 검수일 ' + esc(d.date) + '</p>' +
         '</div>' +
       '</header>' +
       '<main class="wrap">' +
-        '<section class="card lift" aria-label="차량 정보 및 종합 판정">' +
+        '<section class="card lift" aria-label="종합 판정 및 고객 정보">' +
           '<div class="verdict ' + verdictClass + '">' +
             '<span class="verdict-ic" aria-hidden="true">' + verdictIcon + '</span>' +
             '<div class="verdict-txt">' +
@@ -1027,10 +941,8 @@
             '</div>' +
           '</div>' +
           '<div class="info-grid">' +
-            '<div class="info-item"><div class="info-k">고객명</div><div class="info-v">' + esc(d.customer) + ' 님</div></div>' +
+            '<div class="info-item"><div class="info-k">고객명</div><div class="info-v">' + esc(custLabel(d.customer)) + '</div></div>' +
             '<div class="info-item"><div class="info-k">검수일</div><div class="info-v">' + esc(d.date) + '</div></div>' +
-            '<div class="info-item wide"><div class="info-k">차종 / 트림</div><div class="info-v">' + esc(d.car) + '</div></div>' +
-            infoColor + infoVin +
           '</div>' +
         '</section>' +
 
@@ -1063,7 +975,7 @@
       '</main>';
 
     // PDF로 저장했을 때 파일 이름이 리포트 제목이 되도록
-    document.title = '신차 정밀 검수 리포트 · ' + d.car + ' · ' + d.customer + ' 님';
+    document.title = '신차 정밀 검수 리포트' + (d.customer ? ' · ' + d.customer + ' 고객님' : '');
   }
 
   /* 전체 펼치기(미리보기) */
@@ -1130,10 +1042,7 @@
     var warnCount = state.items.filter(function (s) { return s.warn; }).length;
     var lines = [];
     lines.push('[신차 정밀 검수 리포트]');
-    lines.push('고객명: ' + d.customer + ' 님');
-    lines.push('차종/트림: ' + d.car);
-    if (d.color) lines.push('외장/내장: ' + d.color);
-    if (d.vin) lines.push('차대번호: ' + d.vin);
+    lines.push('고객명: ' + custLabel(d.customer));
     lines.push('검수일: ' + d.date);
     lines.push('');
     lines.push('종합: ' + (warnCount ? ('특이사항 ' + warnCount + '건 · 확인 필요') : '전 항목 양호 · 특이사항 0건'));
@@ -1146,7 +1055,7 @@
       }
     });
     if (state.photos.length) {
-      lines.push('사진: ' + state.photos.length + '장' + (d.plateChecked ? ' · 번호판 가림 확인 ✅' : ' · 번호판 가림 미확인 ⚠️'));
+      lines.push('사진: ' + state.photos.length + '장');
     } else {
       lines.push('사진: 첨부 없음');
     }
@@ -1178,7 +1087,7 @@
   $('btn-copy').addEventListener('click', function () {
     var text = buildSummary();
     copyText(text).then(function () {
-      showToast('요약 카톡 문구 복사 완료 ✓');
+      showToast('카톡 요약 복사 완료 ✓');
     }).catch(function () {
       // 복사 실패 시 직접 볼 수 있게 보여 주기
       window.prompt('아래 문구를 길게 눌러 복사해 주세요', text);
@@ -1192,14 +1101,6 @@
     $('in-date').value = todayKST();
     renderItems();
     renderToolGallery();
-
-    // 이름·차대번호 자동 마스킹 (입력칸을 벗어날 때)
-    $('in-customer').addEventListener('blur', function () {
-      this.value = maskName(this.value);
-    });
-    $('in-vin').addEventListener('blur', function () {
-      this.value = maskVin(this.value);
-    });
   }
   init();
 })();
