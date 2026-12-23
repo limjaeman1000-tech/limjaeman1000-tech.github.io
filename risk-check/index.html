@@ -497,7 +497,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="live-dot" id="live-dot"></span>
       <div class="live-txt">
         <strong id="live-label">그린 · 안정 진행</strong>
-        <small id="live-score">리스크 0 / 42</small>
+        <small id="live-score">리스크 0 / 34</small>
       </div>
     </div>
     <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
@@ -531,7 +531,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 21문항 (42점)
+     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 17문항 (34점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
@@ -601,36 +601,30 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       no: 2, name: '문자 · 카톡', sub: '어감 · 우회적 요청 중심',
       items: [
         { id: '2-1', code: '2-1', group: 'control', weight: false,
-          axis: '우회 특권',
-          title: '“잘 챙겨 주시겠지?” · “사례로…” 식 우회 요구',
-          desc: '대놓고 현금을 말하진 않지만, “알아서 잘 해주시죠”, “고마움 표시로 하나만 더”처럼 기대치를 슬쩍 끼워 넣습니다.',
-          concept: '암묵적 의무 부과 · Covert Entitlement',
-          why: '명확히 거절하기 애매한 분위기를 만들어, 출고 직전까지 추가 요구가 계속 늘어나는 대표 패턴입니다.' },
-        { id: '2-2', code: '2-2', group: 'control', weight: false,
           axis: '간접 압박',
           title: '출처 없는 비교 숫자로 은근한 눈치 주기',
           desc: '“거기가 조건이 조금 더 괜찮던데요…”처럼 확인되지 않은 말을 툭 던지며 상대의 양보를 유도합니다.',
           concept: '간접 앵커링 · Indirect Anchoring',
           why: '정확한 비교가 아닌 감정·경쟁심을 건드려 기준을 흔드는 신호입니다.' },
-        { id: '2-3', code: '2-3', group: 'commit', weight: false,
+        { id: '2-2', code: '2-2', group: 'commit', weight: false,
           axis: '낮은 몰입',
           title: '조건은 꼼꼼히 물으면서 본인 결정은 계속 유보',
           desc: '질문·수정은 계속 요청하면서 “좀 더 볼게요”, “상의해 볼게요”로 결정만 무한히 미룹니다.',
           concept: '낮은 몰입 · Low Commitment (노동 소비)',
           why: '계약 의지는 약한 채 시간과 에너지만 소진시킬 위험이 큽니다.' },
-        { id: '2-4', code: '2-4', group: 'control', weight: false,
+        { id: '2-3', code: '2-3', group: 'control', weight: false,
           axis: '호의 훅',
           title: '칭찬·친근감 바로 뒤에 붙는 미묘한 부탁',
           desc: '“정말 믿음직하네요” 같은 칭찬 직후에 “그래서 그런데 하나만 더…” 식 부탁이 이어집니다.',
           concept: '상호성 조작 · Flattery Hook',
           why: '좋은 사람 이미지를 이용해 거절하기 어렵게 만드는 심리 장치입니다.' },
-        { id: '2-5', code: '2-5', group: 'percept', weight: false,
+        { id: '2-4', code: '2-4', group: 'percept', weight: false,
           axis: '부분 주의',
           title: '견적서 한 줄만 캡처해 되묻기',
           desc: '총액·적용 조건은 보지 않고 한 숫자(월 금액·할인액 등)만 캡처해 되묻거나, 내 확인 질문엔 답 없이 새 질문만 이어 갑니다.',
           concept: '터널 시야 · Selective Attention',
           why: '전체 그림을 보지 않고 유리한 한 숫자만 기억하는 고객은 출고·정산 시점에 조건 차이를 오해해 분쟁으로 번지기 쉽습니다.' },
-        { id: '2-6', code: '2-6', group: 'percept', weight: false,
+        { id: '2-5', code: '2-5', group: 'percept', weight: false,
           axis: '은근한 도구화',
           title: '정성 설명엔 무반응, 필요할 때만 툭 호출',
           desc: '시간을 들여 자세히 정리해 보내도 감사·수고 인사 없이 묵묵부답이다가, 본인이 궁금한 게 생길 때만 짧은 질문 하나를 툭 던집니다.',
@@ -651,37 +645,19 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           why: '시간과 공간을 나누는 기본 배려가 없는 태도는 계약·출고 과정에서도 그대로 ‘내 편의만’ 챙기는 행동으로 이어지기 쉽습니다.' },
         { id: '3-2', code: '3-2', group: 'account', weight: true,
           axis: '책임 분산',
-          short: '숨은 결정권자 분리',
-          title: '부부·가족·지인 동행 — 숨은 결정권자 분리',
-          desc: '계약자 혼자 결정하지 못하고, 동반자(배우자·부모님·지인)가 분위기를 좌우하거나 서로 원하는 게 다릅니다.',
+          short: '다수 동행 자체가 위험',
+          title: '부부·가족·지인 등 다수 동행 (다수 동행 자체가 위험)',
+          desc: '혼자가 아니라 배우자·부모님·지인 등 여러 명이 함께 오는 것 자체로 결정권과 책임이 분산됩니다. 동반자들마다 원하는 조건이 다르거나 분위기를 좌우하면 합의가 쉽게 뒤집힙니다.',
           tip: '뚜렷함 시 최소 옐로!',
-          concept: '숨은 결정권자 · Diffusion of Responsibility',
-          why: '계약자와 실제 결정권자가 다르면 합의가 쉽게 뒤집히고, 출고 때 동반자 한마디로 예상치 못한 추가 요구가 터집니다.' },
-        { id: '3-3', code: '3-3', group: 'commit', weight: false,
-          axis: '외부 동조',
-          title: '동반자의 한마디에 순식간에 태도·표정 급변',
-          desc: '혼자 설명 들을 땐 고개를 끄덕이다가, 동행자가 슬쩍 딴지를 거는 순간 분위기가 차갑게 바뀝니다.',
-          concept: '삼각 구도 · Triangulation',
-          why: '본인 확신이 없어 주변 말에 휘둘리는 유형은 계약 후 주변 지인의 한마디에도 취소·분쟁을 일으킵니다.' },
-        { id: '3-4', code: '3-4', group: 'respect', weight: false,
-          axis: '공감 결여',
-          title: '제3자(직원·서빙·주변 사람)에 대한 미묘한 무례함',
-          desc: '상담 중엔 젠틀하지만, 매장 직원이나 주변 사람을 당연한 듯 하대하거나 눈도 마주치지 않습니다.',
-          concept: '공감 결여 · Empathy Deficit (리트머스)',
-          why: '내 앞에서만 예의 바른 사람도 이해관계가 엇갈리는 순간 본색이 드러납니다.' },
-        { id: '3-5', code: '3-5', group: 'account', weight: false,
-          axis: '책임 위임',
-          title: '핵심 설명을 “잘 아시니까”로 넘기며 책임 위임',
-          desc: '인도 시점·취소·보증 안내를 대충 넘기며 “알아서 잘 해주시겠죠”라고 책임을 담당자 쪽에 얹어 둡니다.',
-          concept: '외적 귀인 · External Attribution',
-          why: '나중에 결과가 기대와 다를 때 “그땐 그렇게 말 안 했다”는 분쟁의 씨앗이 됩니다.' },
-        { id: '3-6', code: '3-6', group: 'percept', weight: false,
+          concept: '다수 동행 · 결정권 분산 (Diffusion of Responsibility)',
+          why: '다수 동행 자체가 위험 신호입니다. 계약자와 실제 결정권자가 다르면 합의가 쉽게 뒤집히고, 출고 때 동반자 한마디로 예상치 못한 추가 요구가 터집니다.' },
+        { id: '3-3', code: '3-3', group: 'percept', weight: false,
           axis: '은근한 도구화',
           title: '예의 있는 말투 속 무감정 차단 (용건만 뚝)',
           desc: '존댓말은 쓰지만 눈 맞춤·표정 교류가 거의 없고, 용건이 끝나면 짧은 인사나 “수고하셨습니다” 한마디 없이 사무적으로 자리를 뜹니다.',
           concept: '정서적 분리 · Emotional Detachment (위장 도구화)',
           why: '겉으로 젠틀해 보여 놓치기 가장 쉬운 신호입니다. 사람 대 사람으로 맺는 신뢰가 0에 가까워, 작은 트집도 곧장 보상·클레임으로 연결될 수 있습니다.' },
-        { id: '3-7', code: '3-7', group: 'control', weight: false,
+        { id: '3-4', code: '3-4', group: 'control', weight: false,
           axis: '우회 특권',
           title: '미팅 중 하나 들어주면 계속 얹기 (살라미 전술 · 요구 에스컬레이션)',
           desc: '처음에 “이거 하나만” 하고 받아내면 끝이 아니라, “아 그리고 이것도… 하나만 더…”라며 미팅 내내 야금야금 추가 혜택을 계속 얹어 달라고 요구합니다.',
@@ -693,9 +669,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 21문항 × 2 = 42점 */
-  var WARN_AT = 7;                   /* 옐로 기준선 */
-  var HOLD_AT = 18;                  /* 레드 기준선 (42점의 42.9%) */
+  var MAX = ALL.length * 2;          /* 17문항 × 2 = 34점 */
+  var WARN_AT = 6;                   /* 옐로 기준선 */
+  var HOLD_AT = 14;                  /* 레드 기준선 (34점의 41.2%) */
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -706,7 +682,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       steps: [
         '기본 응대와 출고·계약 절차대로 진행',
         '통화·문자에서 오간 조건과 일정은 내 기록 메모로 정리해 두기',
-        '3단계 미팅에서 장소·동행·제3자 응대까지 한 번 더 확인'
+        '3단계 미팅에서 장소·다수 동행·응대 태도까지 한 번 더 확인'
       ]
     },
     yellow: {
@@ -747,7 +723,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (21문항 · 42점)
+     2. 상태 · 판정 로직 (17문항 · 34점)
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
@@ -771,11 +747,11 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var anyW = wClear.length >= 1;
     var reasons = [];
     var level;
-    if (total >= HOLD_AT || clear >= 4 || (bothW && total >= 8)) {
+    if (total >= HOLD_AT || clear >= 4 || (bothW && total >= 7)) {
       level = 'red';
       if (total >= HOLD_AT) reasons.push('총점 ' + HOLD_AT + '점 이상');
       if (clear >= 4) reasons.push('뚜렷함 4개 이상');
-      if (bothW && total >= 8) reasons.push('가중 2개 모두 뚜렷 + 총점 8점 이상');
+      if (bothW && total >= 7) reasons.push('가중 2개 모두 뚜렷 + 총점 7점 이상');
     } else if (total >= WARN_AT || clear >= 2 || anyW) {
       level = 'yellow';
       if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
@@ -891,7 +867,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
     /* 판정 기준 */
     html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ALL.length + '문항 · ' + MAX + '점</em></h3><ul class="rule-list">' +
-      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 8 이상)</li>' +
+      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 7 이상)</li>' +
       '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 3-1/3-2 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
