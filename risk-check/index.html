@@ -497,7 +497,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="live-dot" id="live-dot"></span>
       <div class="live-txt">
         <strong id="live-label">그린 · 안정 진행</strong>
-        <small id="live-score">리스크 0 / 36</small>
+        <small id="live-score">리스크 0 / 38</small>
       </div>
     </div>
     <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
@@ -531,7 +531,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 18문항 (36점)
+     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 19문항 (38점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
@@ -670,16 +670,24 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '미팅에서 추가 요구를 하나 얹어 달라고 함 (살라미 전술 · 첫 양보 위험)',
           desc: '처음 합의된 조건 외에 “매트 해주세요”, “이거 하나만 해주세요”라고 얹기 시작합니다. 한 번이라도 들어주는 순간 기준선이 무너져 그 뒤 요구가 눈덩이처럼 커지기 쉽습니다. 일어나서 나가기 직전에 “아 맞다, 이것도…” 하고 툭 얹는 막판 요구(문고리 효과)도 같은 패턴입니다.',
           concept: '살라미 전술 · 요구 에스컬레이션 (Salami Slicing / Incremental Demands)',
-          why: '‘계속’ 얹을 때가 아니라 첫 하나를 양보하는 바로 그 순간 주도권이 넘어갑니다. 처음부터 ‘되는 것 / 안 되는 것’의 선을 단단히 그어야 합니다.' }
+          why: '‘계속’ 얹을 때가 아니라 첫 하나를 양보하는 바로 그 순간 주도권이 넘어갑니다. 처음부터 ‘되는 것 / 안 되는 것’의 선을 단단히 그어야 합니다.' },
+        { id: '3-3', code: '3-3', group: 'control', weight: true,
+          axis: '감시 · 증거 수집',
+          short: '미팅 중 몰래 녹취',
+          title: '미팅 중 몰래 녹취 · 증거 수집 태도 (사전 고지 없음)',
+          desc: '사전 동의 없이 휴대폰을 테이블 위에 올려두고 몰래 녹취를 켜 둔 채 대화하거나, “방금 그 조건 다시 한 번만 말해 주세요”처럼 특정 문장을 유도해 확인받으려는 태도.',
+          tip: '체크 팁: 대화 중 고객 휴대폰 상단 상태바에 녹취 마크(빨간 점·마이크·파형 아이콘)가 떠 있는지 자연스럽게 체크하세요. 뚜렷함 시 최소 옐로!',
+          concept: '방어적 감시(Defensive Surveillance) · 증거 수집형 의사소통',
+          why: '신뢰 기반의 대화가 아니라 향후 분쟁·트집·보상 요구에 쓸 빌미를 모으러 나온 신호입니다. 사전 고지 없는 녹취 자체가 이미 적대적 프레이밍이고, 말꼬리·단어 하나를 편집해 출고 전후 클레임이나 보상을 요구할 가능성이 매우 높습니다. 사전 고지 없는 녹취는 미스터리 쇼퍼(점검) 아니면 분쟁·보상을 노린 고위험 고객, 둘 중 하나입니다 — 어느 쪽이든 원칙대로만 응대하거나 바로 선을 그어야 합니다.' }
       ]
     }
   ];
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 18문항 × 2 = 36점 */
-  var WARN_AT = 6;                   /* 옐로 기준선 (36점의 16.7%) */
-  var HOLD_AT = 15;                  /* 레드 기준선 (36점의 41.7%, 기존 14/34=41.2% 비율 유지) */
+  var MAX = ALL.length * 2;          /* 19문항 × 2 = 38점 */
+  var WARN_AT = 6;                   /* 옐로 기준선 (38점의 15.8%) */
+  var HOLD_AT = 16;                  /* 레드 기준선 (38점의 42.1%) */
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -731,7 +739,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (18문항 · 36점)
+     2. 상태 · 판정 로직 (19문항 · 38점)
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
@@ -764,7 +772,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       level = 'yellow';
       if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
       if (clear >= 2) reasons.push('뚜렷함 2개 이상');
-      if (anyW) reasons.push('가중 신호(1-10·2-6·3-1) 뚜렷함');
+      if (anyW) reasons.push('가중 신호(1-10·2-6·3-1·3-3) 뚜렷함');
     } else {
       level = 'green';
     }
@@ -876,7 +884,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     /* 판정 기준 */
     html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ALL.length + '문항 · ' + MAX + '점</em></h3><ul class="rule-list">' +
       '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 이상 뚜렷 + 총점 7 이상)</li>' +
-      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 1-10·2-6·3-1 중 1개라도 뚜렷</li>' +
+      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 1-10·2-6·3-1·3-3 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
 
