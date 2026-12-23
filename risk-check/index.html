@@ -497,7 +497,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="live-dot" id="live-dot"></span>
       <div class="live-txt">
         <strong id="live-label">그린 · 안정 진행</strong>
-        <small id="live-score">리스크 0 / 34</small>
+        <small id="live-score">리스크 0 / 32</small>
       </div>
     </div>
     <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
@@ -531,7 +531,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 17문항 (34점)
+     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 16문항 (32점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
@@ -651,13 +651,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           tip: '뚜렷함 시 최소 옐로!',
           concept: '다수 동행 · 결정권 분산 (Diffusion of Responsibility)',
           why: '다수 동행 자체가 위험 신호입니다. 계약자와 실제 결정권자가 다르면 합의가 쉽게 뒤집히고, 출고 때 동반자 한마디로 예상치 못한 추가 요구가 터집니다.' },
-        { id: '3-3', code: '3-3', group: 'percept', weight: false,
-          axis: '은근한 도구화',
-          title: '예의 있는 말투 속 무감정 차단 (용건만 뚝)',
-          desc: '존댓말은 쓰지만 눈 맞춤·표정 교류가 거의 없고, 용건이 끝나면 짧은 인사나 “수고하셨습니다” 한마디 없이 사무적으로 자리를 뜹니다.',
-          concept: '정서적 분리 · Emotional Detachment (위장 도구화)',
-          why: '겉으로 젠틀해 보여 놓치기 가장 쉬운 신호입니다. 사람 대 사람으로 맺는 신뢰가 0에 가까워, 작은 트집도 곧장 보상·클레임으로 연결될 수 있습니다.' },
-        { id: '3-4', code: '3-4', group: 'control', weight: false,
+        { id: '3-3', code: '3-3', group: 'control', weight: false,
           axis: '우회 특권',
           title: '미팅 중 하나 들어주면 계속 얹기 (살라미 전술 · 요구 에스컬레이션)',
           desc: '처음에 “이거 하나만” 하고 받아내면 끝이 아니라, “아 그리고 이것도… 하나만 더…”라며 미팅 내내 야금야금 추가 혜택을 계속 얹어 달라고 요구합니다.',
@@ -669,9 +663,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 17문항 × 2 = 34점 */
+  var MAX = ALL.length * 2;          /* 16문항 × 2 = 32점 */
   var WARN_AT = 6;                   /* 옐로 기준선 */
-  var HOLD_AT = 14;                  /* 레드 기준선 (34점의 41.2%) */
+  var HOLD_AT = 14;                  /* 레드 기준선 (32점의 43.8%) */
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -723,7 +717,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (17문항 · 34점)
+     2. 상태 · 판정 로직 (16문항 · 32점)
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
