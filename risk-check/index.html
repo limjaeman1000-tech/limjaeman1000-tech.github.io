@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="noindex, nofollow">
+<title>계약 전 고객 리스크 체크 · 영업 내부용</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --navy: #0F172A;
+  --navy-2: #1E293B;
+  --navy-3: #334155;
+  --gold: #D4AF37;
+  --gold-2: #F59E0B;
+  --gold-deep: #9A7409;
+  --gold-soft: #FBF5E4;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --line: #E2E8F0;
+  --line-2: #EEF2F7;
+  --text: #0F172A;
+  --muted: #64748B;
+  --soft: #94A3B8;
+  --ok: #0B8A5F;
+  --ok-bg: #E6F7EF;
+  --ok-line: #B7E8D1;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --warn-line: #F0D083;
+  --red: #B91C1C;
+  --red-bg: #FEECEC;
+  --red-line: #F3B4B4;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+
+/* ---------- 상단 히어로 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #1E3358 0%, rgba(30, 51, 88, 0) 55%),
+    linear-gradient(160deg, #0B1220 0%, #0F172A 45%, #17233B 100%);
+  color: #fff;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 0 20px;
+}
+.hero::before {
+  content: "";
+  position: absolute; right: -90px; top: -110px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0) 68%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
+  pointer-events: none;
+}
+.hero-in { position: relative; max-width: 720px; margin: 0 auto; padding: 0 18px; }
+.hero-top { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; color: #AEBBD0; letter-spacing: 0.01em; }
+.hero-emblem {
+  width: 30px; height: 30px; flex: none; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #E8C65A 0%, var(--gold) 45%, var(--gold-2) 100%);
+  color: #0F172A; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+.hero-emblem svg { width: 18px; height: 18px; display: block; }
+.hero h1 {
+  margin: 12px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: #0F172A;
+  background: linear-gradient(135deg, #E8C65A, var(--gold-2)); transform: translateY(1px);
+}
+.hero-sub { margin: 0; color: #C7D2E3; font-size: 13px; font-weight: 500; }
+.privacy-pill {
+  display: inline-flex; align-items: flex-start; gap: 6px; margin-top: 12px; padding: 6px 11px;
+  border-radius: 12px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #A7F3D0; font-size: 11.5px; font-weight: 700; line-height: 1.4;
+}
+
+/* ---------- 단계 탭바 ---------- */
+.tabbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(248, 250, 252, 0.95);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 12px; }
+.tab {
+  position: relative; min-height: 44px; padding: 4px 2px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: #fff;
+  font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.02em; line-height: 1.15;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.tab.is-active { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18); }
+.tab-n {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 50%;
+  background: #E9EEF5; color: var(--navy); font-size: 10.5px; font-weight: 800;
+}
+.tab.is-active .tab-n { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.tab .cnt {
+  position: absolute; top: -4px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 999px; background: #DC2626; color: #fff; font-size: 10px; font-weight: 800;
+  display: none; align-items: center; justify-content: center; border: 2px solid var(--bg);
+}
+.tab .cnt.on { display: inline-flex; }
+.tab .lvl-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+.tab .lvl-dot.yellow { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
+.tab .lvl-dot.red { background: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16); }
+
+/* ---------- 본문 ---------- */
+.wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 22px; }
+
+.stage-head {
+  display: flex; align-items: center; gap: 12px; padding: 14px 15px; border-radius: 18px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, #1E3358 0%, rgba(30, 51, 88, 0) 55%),
+    linear-gradient(135deg, #0F172A, #17233B);
+  color: #fff; box-shadow: var(--shadow);
+}
+.stage-no {
+  flex: none; padding: 5px 10px; border-radius: 10px;
+  background: linear-gradient(135deg, #E8C65A, var(--gold-2)); color: #14200D;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.01em;
+}
+.stage-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; }
+.stage-head p { margin: 1px 0 0; font-size: 12.5px; font-weight: 600; color: #C7D2E3; }
+.stage-tip { display: flex; gap: 6px; margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+
+/* ---------- 체크 항목 카드 ---------- */
+.item {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 13px 13px 12px; margin-top: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.item[data-state="1"] { border-color: var(--warn-line); background: #FFFDF5; }
+.item[data-state="2"] { border-color: var(--red-line); background: #FFF8F8; }
+.item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.item-code { font-size: 11px; font-weight: 800; color: var(--soft); letter-spacing: 0.03em; }
+.axis-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: -0.01em; }
+.ax-resp { color: #1E40AF; background: #E4ECFB; }
+.ax-bound { color: #6D28D9; background: #EFE8FC; }
+.ax-manip { color: #B45309; background: #FEF3C7; }
+.ax-shift { color: #0E7490; background: #DFF3F8; }
+.weight-tag { font-size: 10.5px; font-weight: 800; color: #fff; background: #B91C1C; padding: 2px 7px; border-radius: 999px; }
+.item-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.38; letter-spacing: -0.02em; }
+.item-desc { margin: 5px 0 0; font-size: 12.8px; color: var(--navy-3); line-height: 1.55; }
+
+.why { margin-top: 7px; }
+.why summary {
+  list-style: none; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 4px 0; cursor: pointer; font-size: 12px; font-weight: 800; color: var(--gold-deep);
+}
+.why summary::-webkit-details-marker { display: none; }
+.why summary .concept { font-weight: 700; color: #7A5C06; background: var(--gold-soft); padding: 1px 7px; border-radius: 6px; font-size: 11px; }
+.why summary .chev { font-style: normal; font-size: 10px; transition: transform 0.15s ease; }
+.why[open] summary .chev { transform: rotate(180deg); }
+.why-body {
+  margin-top: 5px; padding: 10px 12px; background: #F8FAFC; border: 1px solid var(--line);
+  border-radius: 12px; font-size: 12.5px; color: var(--navy-3); line-height: 1.6;
+}
+
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.seg button {
+  min-height: 44px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff;
+  font-size: 13px; font-weight: 800; color: #64748B; letter-spacing: -0.01em;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.seg button[data-val="0"].is-on { background: #E9EEF5; border-color: #CBD5E1; color: #0F172A; }
+.seg button[data-val="1"].is-on { background: #D97706; border-color: #D97706; color: #fff; }
+.seg button[data-val="2"].is-on { background: #DC2626; border-color: #DC2626; color: #fff; }
+
+.next-btn {
+  display: flex; width: 100%; min-height: 50px; margin-top: 14px; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 14px; border: 1.5px solid #CBD5E1; background: #fff; color: var(--navy);
+  font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* ---------- 결과 ---------- */
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow); padding: 16px 15px; margin-bottom: 12px;
+}
+.sec-h {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px;
+  font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em;
+}
+.sec-h::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: linear-gradient(180deg, #E8C65A, var(--gold-2)); flex: none; }
+.sec-h em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+
+.res-card {
+  border-width: 1.5px; border-radius: 20px; padding: 18px 16px; margin-bottom: 12px;
+  background: #fff; box-shadow: var(--shadow); border-style: solid;
+}
+.res-card[data-level="green"] { border-color: var(--ok-line); background: linear-gradient(180deg, #ECFBF4 0%, #fff 72%); }
+.res-card[data-level="yellow"] { border-color: var(--warn-line); background: linear-gradient(180deg, #FFF8E1 0%, #fff 72%); }
+.res-card[data-level="red"] { border-color: var(--red-line); background: linear-gradient(180deg, #FDECEC 0%, #fff 72%); }
+.res-top { display: flex; align-items: center; gap: 12px; }
+.res-ic { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff; }
+.res-card[data-level="green"] .res-ic { background: linear-gradient(135deg, #10B981, #059669); }
+.res-card[data-level="yellow"] .res-ic { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.res-card[data-level="red"] .res-ic { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.res-kicker { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
+.res-level { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.res-card[data-level="green"] .res-level { color: #065F46; }
+.res-card[data-level="yellow"] .res-level { color: #92400E; }
+.res-card[data-level="red"] .res-level { color: #991B1B; }
+.res-verdict { margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.55; }
+
+.meter-box { margin-top: 14px; }
+.meter-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; color: var(--navy-3); }
+.meter-top b { font-size: 17px; color: var(--navy); letter-spacing: -0.02em; }
+.meter-top b small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.meter { position: relative; height: 10px; border-radius: 999px; background: #EEF2F7; margin-top: 6px; }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; transition: width 0.3s ease; background: #10B981; }
+.res-card[data-level="yellow"] .meter-fill { background: #F59E0B; }
+.res-card[data-level="red"] .meter-fill { background: #EF4444; }
+.meter .tick { position: absolute; top: -3px; width: 2px; height: 16px; background: #CBD5E1; border-radius: 1px; transform: translateX(-1px); }
+.meter-ticks { position: relative; height: 16px; margin-top: 3px; font-size: 10.5px; font-weight: 700; color: var(--soft); }
+.meter-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.meter-ticks .end { left: 100% !important; transform: translateX(-100%); }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.stat { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
+.stat-red { background: #FEE2E2; color: #B91C1C; }
+.stat-amber { background: #FEF3C7; color: #92400E; }
+
+.callout { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12.3px; font-weight: 600; line-height: 1.55; }
+.callout b { font-weight: 800; }
+.callout-warn { background: #FEF3C7; border: 1px solid #F0D083; color: #78350F; }
+.callout-red { background: #FEECEC; border: 1px solid #F3B4B4; color: #7F1D1D; }
+
+.ev-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ev-list li { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: #FBFCFE; border: 1px solid var(--line); }
+.ev-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.ev-dot.d2 { background: #DC2626; }
+.ev-dot.d1 { background: #D97706; }
+.ev-main { flex: 1; min-width: 0; }
+.ev-main b { display: block; font-size: 12.8px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+.ev-main small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.ev-state { flex: none; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; }
+.ev-state.s2 { background: #FEE2E2; color: #B91C1C; }
+.ev-state.s1 { background: #FEF3C7; color: #92400E; }
+.empty { margin: 0; font-size: 12.8px; font-weight: 600; color: var(--muted); line-height: 1.55; }
+.axis-line { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.axchip { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+
+.guide-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.guide-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; font-weight: 600; color: var(--navy-3); line-height: 1.5; }
+.g-ic { flex: none; width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-deep); font-size: 11px; font-weight: 800; margin-top: 1px; }
+
+.script-card { border: 1.5px solid var(--line); border-radius: 14px; background: #FBFCFE; padding: 12px 13px; }
+.script-card + .script-card { margin-top: 9px; }
+.script-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.script-head strong { font-size: 12.8px; font-weight: 800; color: var(--navy); line-height: 1.4; }
+.copy-btn { flex: none; min-height: 40px; padding: 0 14px; border-radius: 11px; border: 0; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 800; }
+.copy-btn.copied { background: var(--ok); }
+.script-text { margin: 8px 0 0; font-size: 12.8px; color: var(--navy-3); line-height: 1.6; }
+
+.disc-lead { margin: 0; font-size: 12.8px; color: var(--navy-3); line-height: 1.5; }
+.disc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.disc-grid > div { padding: 9px 11px; border-radius: 12px; background: #FBFCFE; border: 1px solid var(--line); }
+.disc-grid b { display: block; font-size: 12.5px; font-weight: 800; color: var(--navy); }
+.disc-grid span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.disc-tip { margin: 10px 0 0; font-size: 11.8px; color: var(--muted); line-height: 1.5; }
+
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f-field { min-width: 0; }
+.f-field.wide { grid-column: 1 / -1; }
+.f-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--navy-3); }
+.f-input {
+  width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: #FBFCFE; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.f-input::placeholder { color: #A3AFC1; font-weight: 500; }
+.f-input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18); }
+textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
+
+.save-btn {
+  display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 16px; border: 0;
+  background: linear-gradient(135deg, #E8C65A 0%, var(--gold) 52%, var(--gold-2) 100%);
+  color: #14200D; font-size: 15.5px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32);
+}
+.foot-note { margin: 10px 2px 0; text-align: center; font-size: 11px; color: var(--soft); line-height: 1.5; }
+
+/* ---------- 하단 상태바 ---------- */
+.bottombar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+}
+.bottombar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.live { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+.live-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16); }
+.live-dot.yellow { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18); }
+.live-dot.red { background: #EF4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18); }
+.live-txt { min-width: 0; }
+.live-txt strong { display: block; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-txt small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.bbtn {
+  flex: none; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0;
+  background: linear-gradient(135deg, #E8C65A 0%, var(--gold) 52%, var(--gold-2) 100%);
+  color: #14200D; font-size: 14px; font-weight: 800; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+/* ---------- 토스트 · 저장 도우미 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px); z-index: 80; max-width: calc(100vw - 32px);
+  padding: 10px 16px; border-radius: 12px; background: rgba(15, 23, 42, 0.94); color: #fff;
+  font-size: 12.5px; font-weight: 700; text-align: center; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.save-busy { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(15, 23, 42, 0.45); }
+.save-busy-box { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 14px; background: #fff; font-size: 13px; font-weight: 800; color: var(--navy); box-shadow: var(--shadow); }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #E2E8F0; border-top-color: var(--gold-2); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.save-sheet { position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center; }
+.save-sheet-bg { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.5); }
+.save-sheet-panel {
+  position: relative; width: 100%; max-width: 520px; background: #fff; border-radius: 22px 22px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.25);
+}
+.save-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.save-sheet-head strong { font-size: 16px; font-weight: 800; }
+.save-sheet-x { width: 40px; height: 40px; border-radius: 12px; border: 0; background: #EEF2F7; font-size: 15px; font-weight: 800; }
+.ss-btn { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 52px; border-radius: 14px; border: 1.5px solid transparent; font-size: 14.5px; font-weight: 800; }
+.ss-btn-gold { border-color: #B58E1B; background: linear-gradient(135deg, #E8C65A 0%, var(--gold) 52%, var(--gold-2) 100%); color: #14200D; }
+.save-sheet-note { margin: 10px 2px 0; font-size: 11.8px; color: var(--muted); line-height: 1.5; }
+.save-sheet-note b { color: var(--navy-3); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 19 6v5.4c0 4.3-2.9 7.7-7 9.4-4.1-1.7-7-5.1-7-9.4V6l7-2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.1 11 14.3l4.3-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>계약 전 고객 리스크 체크</span>
+    </div>
+    <h1>계약 전 고객 리스크 체크 <span class="hero-tag">영업 내부용</span></h1>
+    <p class="hero-sub">전화 → 문자·카톡 → 대면 미팅·계약, 3단계로 신호를 확인합니다</p>
+    <div class="privacy-pill">🔒 모든 데이터는 이 기기 안에서만 계산되며, 외부 서버로 전송·저장되지 않습니다.</div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="단계 선택">
+  <div class="tabbar-in" role="tablist">
+    <button type="button" class="tab is-active" data-tab="1" role="tab" aria-selected="true" aria-controls="pane-1"><span class="tab-n">1</span>전화<span class="cnt" id="cnt-1"></span></button>
+    <button type="button" class="tab" data-tab="2" role="tab" aria-selected="false" aria-controls="pane-2"><span class="tab-n">2</span>문자·카톡<span class="cnt" id="cnt-2"></span></button>
+    <button type="button" class="tab" data-tab="3" role="tab" aria-selected="false" aria-controls="pane-3"><span class="tab-n">3</span>미팅·계약<span class="cnt" id="cnt-3"></span></button>
+    <button type="button" class="tab" data-tab="r" role="tab" aria-selected="false" aria-controls="pane-r"><span class="lvl-dot" id="tab-lvl-dot"></span>결과</button>
+  </div>
+</nav>
+
+<main class="wrap" id="panes">
+  <section class="pane" id="pane-1" data-pane="1" role="tabpanel">
+    <div class="stage-head">
+      <span class="stage-no">1단계</span>
+      <div><h2>전화 통화</h2><p>목소리 · 말투 중심</p></div>
+    </div>
+    <p class="stage-tip">📞 전화를 끊고 바로 — 해당하는 신호만 탭하세요.</p>
+    <div id="list-1"></div>
+    <button type="button" class="next-btn" data-goto="2">2단계 · 문자·카톡 →</button>
+  </section>
+
+  <section class="pane" id="pane-2" data-pane="2" role="tabpanel" hidden>
+    <div class="stage-head">
+      <span class="stage-no">2단계</span>
+      <div><h2>문자 · 카톡</h2><p>어감 · 기록 태도 중심</p></div>
+    </div>
+    <p class="stage-tip">💬 카톡·문자 화면을 보면서 — 어감과 기록 태도를 확인하세요.</p>
+    <div id="list-2"></div>
+    <button type="button" class="next-btn" data-goto="3">3단계 · 대면 미팅·계약 →</button>
+  </section>
+
+  <section class="pane" id="pane-3" data-pane="3" role="tabpanel" hidden>
+    <div class="stage-head">
+      <span class="stage-no">3단계</span>
+      <div><h2>대면 미팅 · 계약</h2><p>실제 행동 · 비언어 신호 중심</p></div>
+    </div>
+    <p class="stage-tip">🤝 미팅·계약 직전 — 말뿐 아니라 실제 행동과 비언어 신호까지 체크하세요.</p>
+    <div id="list-3"></div>
+    <button type="button" class="next-btn" data-goto="r">결과 확인 →</button>
+  </section>
+
+  <section class="pane" id="pane-r" data-pane="r" role="tabpanel" hidden>
+    <div id="res-live"></div>
+
+    <section class="card disc-card">
+      <h3 class="sec-h">참고 · DISC 4유형 <em>오판 방지</em></h3>
+      <p class="disc-lead">유형이 달라도 기본 존중은 같습니다. <b>말투(D) ≠ 고위험 신호.</b></p>
+      <div class="disc-grid">
+        <div><b>D · 주도형</b><span>결론·속도 중시 · 직설적</span></div>
+        <div><b>I · 사교형</b><span>친근함·표현 많음 · 분위기 중시</span></div>
+        <div><b>S · 안정형</b><span>신중·확인 많음 · 안전·보증 중시</span></div>
+        <div><b>C · 신중형</b><span>비교·질문 많음 · 수치 중시</span></div>
+      </div>
+      <p class="disc-tip">D의 직설적인 말투, C의 많은 질문은 고위험 신호가 아닙니다. 기준은 <b>존중의 유무</b>와 <b>기록·책임 태도</b>입니다.</p>
+    </section>
+
+    <section class="card memo-card">
+      <h3 class="sec-h">기록 남기기 <em>선택 · PDF에 함께 저장</em></h3>
+      <div class="f-grid">
+        <div class="f-field">
+          <label class="f-label" for="in-alias">고객 별칭</label>
+          <input class="f-input" id="in-alias" type="text" autocomplete="off" placeholder="예: A고객">
+        </div>
+        <div class="f-field">
+          <label class="f-label" for="in-date">상담일</label>
+          <input class="f-input" id="in-date" type="date">
+        </div>
+        <div class="f-field wide">
+          <label class="f-label" for="in-memo">메모</label>
+          <textarea class="f-input" id="in-memo" rows="2" placeholder="상담 맥락·특이사항 (선택)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="save-btn" id="btn-save"><span aria-hidden="true">📄</span> PDF 저장</button>
+    <p class="foot-note">PDF는 이 기기 안에서만 만들어지며 서버로 전송되지 않습니다.</p>
+  </section>
+</main>
+
+<!-- ===== 하단 상태바 ===== -->
+<div class="bottombar">
+  <div class="bottombar-in">
+    <div class="live" aria-live="polite">
+      <span class="live-dot" id="live-dot"></span>
+      <div class="live-txt">
+        <strong id="live-label">그린 · 안정 진행</strong>
+        <small id="live-score">리스크 0 / 32</small>
+      </div>
+    </div>
+    <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
+  </div>
+</div>
+
+<!-- 저장 진행 표시 -->
+<div class="save-busy" id="save-busy" hidden>
+  <div class="save-busy-box"><span class="spinner" aria-hidden="true"></span><span id="save-busy-text">리포트 만드는 중…</span></div>
+</div>
+
+<!-- 저장 도우미 (카톡 등 인앱 브라우저에서 열기 저장) -->
+<div class="save-sheet" id="save-sheet" role="dialog" aria-modal="true" aria-label="PDF 저장" hidden>
+  <div class="save-sheet-bg" id="save-sheet-bg"></div>
+  <div class="save-sheet-panel">
+    <div class="save-sheet-head">
+      <strong>PDF 저장</strong>
+      <button type="button" class="save-sheet-x" id="save-sheet-x" aria-label="닫기">✕</button>
+    </div>
+    <button type="button" class="ss-btn ss-btn-gold" id="ss-save-pdf"><span aria-hidden="true">📄</span> PDF 저장</button>
+    <p class="save-sheet-note">카톡에서 PDF 저장이 막히면 우측 상단 <b>⋯</b> → <b>다른 브라우저로 열기</b> 후 눌러 주세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ==================================================================
+     1. 데이터 — 심리학 4대 축 · 실제 영업 3단계 · 16개 행동 신호
+     ================================================================== */
+  var AXES = {
+    resp:  { label: '책임 전가',      cls: 'ax-resp' },
+    bound: { label: '경계 침범',      cls: 'ax-bound' },
+    manip: { label: '압박·조종',      cls: 'ax-manip' },
+    shift: { label: '돌변·기록 회피', cls: 'ax-shift' }
+  };
+
+  var STAGES = [
+    {
+      no: 1, name: '전화 통화', sub: '목소리 · 말투 중심',
+      items: [
+        { id: '1-1', code: '1-1', axis: 'bound', weight: false,
+          title: '첫 연락부터 반말·명령조',
+          desc: '첫 통화부터 반말, 명령조, 호칭 생략. “거기 담당자지? 조건이나 불러봐.”처럼 처음부터 하명조로 요구합니다.',
+          concept: '특권의식 · Entitlement',
+          why: '특권의식(Entitlement)과 경계 침범(Boundary Violation)의 기본 신호입니다. 상대를 동등한 계약 당사자가 아니라 ‘시중드는 사람’으로 보면, 작은 불만이 생길 때 같은 태도가 그대로 분노로 바뀝니다. 말투만 보지 말고 존중의 유무를 보세요.' },
+        { id: '1-2', code: '1-2', axis: 'resp', weight: false,
+          title: '이전 딜러·업체 비난, 피해자 프레임',
+          desc: '이전 딜러·업체·가족을 싸잡아 비난하며 “내가 피해자”라는 프레임을 반복합니다.',
+          concept: '외적 통제 소재 · Locus of Control',
+          why: '결과의 원인을 늘 바깥에서 찾는 외적 통제 소재(External Locus of Control) 패턴입니다. 이번에도 본인이 고른 조건의 결과까지 담당자 탓으로 돌릴 가능성이 높습니다.' },
+        { id: '1-3', code: '1-3', axis: 'manip', weight: false,
+          title: '“타 딜러는 다 해주던데” 비교 압박',
+          desc: '출처가 불분명한 다른 딜러 비교로 죄책감과 경쟁심을 자극합니다. “다른 데선 공짜로 준다던데?”',
+          concept: '사회적 비교 · 희소성 압박',
+          why: '확인되지 않은 사회적 비교와 희소성 심리를 이용한 조종입니다. 이런 비교는 협상 기준을 흔들고, 한 번 들어주면 다음 요구의 기준선이 됩니다.' },
+        { id: '1-4', code: '1-4', axis: 'bound', weight: false,
+          title: '심야·새벽·휴일 연락, 즉답 요구',
+          desc: '밤늦은 시간·주말에도 연락하고, 답이 없으면 재촉하거나 서운해합니다.',
+          concept: '경계 침범 · Boundary Violation',
+          why: '상대의 시간과 사생활 경계를 자기 필요대로 넘는 경계 침범(Boundary Violation)입니다. 경계를 넘는 사람은 계약 후에도 같은 방식으로 압박합니다.' }
+      ]
+    },
+    {
+      no: 2, name: '문자 · 카톡', sub: '어감 · 기록 태도 중심',
+      items: [
+        { id: '2-1', code: '2-1', axis: 'shift', weight: true,
+          title: '서면 남기기 회피 — “그냥 말로 하자”',
+          desc: '문자·카톡·계약서에 조건을 남기길 싫어하고 “그냥 말로 하자”고 고집합니다.',
+          concept: '서면 회피 · 기록 회피',
+          why: '구두 약속은 남는 기록이 없어 나중에 “그런 말 안 했다”고 부정하기 쉽습니다. ‘말로 하자’는 요청 자체가 책임 회피의 장치일 수 있습니다. 뚜렷함으로 체크되면 총점과 무관하게 최소 옐로로 판정합니다.' },
+        { id: '2-2', code: '2-2', axis: 'manip', weight: true,
+          title: '말 뒤집기 · DARVO',
+          desc: '했던 말을 부정하거나(“난 그런 말 한 적 없는데”), 따지면 도리어 화를 냅니다.',
+          concept: 'DARVO · 부정→공격→피해자',
+          why: 'DARVO — Deny(부정) → Attack(공격) → Reverse Victim and Offender(피해자와 가해자 뒤바꾸기). 질문을 받으면 답하는 대신 공격으로 화제를 바꾸는 전형적인 조종 패턴입니다. 뚜렷함으로 체크되면 총점과 무관하게 최소 옐로로 판정합니다.' },
+        { id: '2-3', code: '2-3', axis: 'bound', weight: false,
+          title: '계약 범위 밖 요청 — “원래 다 해주는 거 아니냐”',
+          desc: '무리한 현금·서비스를 “원래 다 해 주는 거 아니냐”며 당연한 권리처럼 압박합니다.',
+          concept: '특권의식 · Entitlement',
+          why: '자기 요구를 ‘받을 자격’으로 정당화하는 특권의식(Entitlement)입니다. 작은 양보가 다음 요구의 최소 기준이 되어 요구가 끝없이 늘어납니다.' },
+        { id: '2-4', code: '2-4', axis: 'manip', weight: false,
+          title: '정당한 기준 설명 시 비하·짜증',
+          desc: '기준을 설명하면 “일 하기 싫냐”, “별거 아닌 걸로 유세 떤다”며 깎아내립니다.',
+          concept: '정서적 압박 · 위계 압박',
+          why: '기준 자체가 아니라 담당자의 인격을 깎아내려 결정을 흔드는 정서적 압박입니다. 설명할 권리를 포기하게 만드는 신호이고, 이 방식은 나중에 컴플레인에서도 반복됩니다.' }
+      ]
+    },
+    {
+      no: 3, name: '대면 미팅 · 계약', sub: '실제 행동 · 비언어 신호 중심',
+      items: [
+        { id: '3-1', code: '3-1', axis: 'shift', weight: false,
+          title: '초반 과도한 친근 → 도장 직전 태도 급변·재촉',
+          desc: '상담 초반엔 지나치게 친근하고 호의적이다가, 도장 직전·세부 조건 확인 때 갑자기 태도가 식거나 급하게 재촉합니다.',
+          concept: '태도 급변 · 돌변 징후',
+          why: '초반의 과도한 호의는 관계 형성보다 대화를 유리하게 끌고 가기 위한 신호일 수 있습니다. 조건을 확인하는 순간 태도가 바뀐다면, 계약 전에 꼭 확인해야 할 숨은 조건이 있다는 뜻입니다.' },
+        { id: '3-2', code: '3-2', axis: 'shift', weight: false,
+          title: '일정 반복 변경 · 핵심 질문 회피',
+          desc: '미팅·일정을 반복해서 바꾸고, 예산·인도 시기·명의 같은 핵심 질문에 답을 피합니다.',
+          concept: '비일관성 · 정보 회피',
+          why: '핵심 정보를 비워 둔 채 계약이 진행되면, 나중에 분쟁이 났을 때 확인할 근거가 없습니다. 반복 변경과 회피는 불리한 정보를 숨기려는 신호일 수 있습니다.' },
+        { id: '3-3', code: '3-3', axis: 'resp', weight: false,
+          title: '작은 오류·지연에도 보상·책임 선제 언급',
+          desc: '작은 오류나 지연에도 “보상”, “책임”을 먼저 꺼냅니다.',
+          concept: '외적 통제 소재 · 보상 연결',
+          why: '문제의 원인을 따지기보다 보상과 책임으로 바로 연결하는 태도는 외적 통제 소재의 또 다른 얼굴입니다. 사소한 일에서 그가 문제를 다루는 방식이 드러납니다.' },
+        { id: '3-4', code: '3-4', axis: 'resp', weight: false,
+          title: '본인 선택 결과도 담당자 탓 조짐',
+          desc: '조건을 본인이 고르고도 결과가 마음에 안 들면 담당자 탓으로 돌릴 조짐이 보입니다.',
+          concept: '자기 방어 · 책임 전가',
+          why: '자기 선택의 결과를 사후에 부정하는 자기 방어입니다. 계약 후 컴플레인·악성 후기 같은 분쟁의 단골 출발점입니다.' },
+        { id: '3-5', code: '3-5', axis: 'bound', weight: false,
+          title: '제3자에게 하대하는 행동',
+          desc: '식당·카페 직원, 주변 사람에게 반말·명령조로 무례하게 대하는 모습을 보입니다.',
+          concept: '특권의식 · 공감 결여',
+          why: '특권의식과 공감 결여를 가장 정확하게 보여 주는 리트머스 테스트입니다. 내 앞에서만 정중한 사람도 힘이 약한 사람에게는 본색을 드러냅니다.' },
+        { id: '3-6', code: '3-6', axis: 'shift', weight: false,
+          title: '계약서·핵심 조건 설명 중 경청 거부',
+          desc: '휴대폰만 보거나 말을 끊으며 “다 알아서 해”라고 합니다.',
+          concept: '경청 거부 · 설명 회피',
+          why: '설명을 들을 기회를 스스로 거부하면, 나중에 “설명 못 들었다”는 분쟁이 왔을 때 책임은 고스란히 담당자에게 돌아갑니다. 설명 내용은 요약 문자로 남기세요.' },
+        { id: '3-7', code: '3-7', axis: 'manip', weight: false,
+          title: '압박성 바디랭귀지 — 한숨·팔짱·탁자 치기',
+          desc: '과한 한숨, 팔짱, 탁자 치기, 짜증 섞인 제스처로 압박합니다.',
+          concept: '비언어 위압 · 경계 침범',
+          why: '비언어 경계 침범이자 위압 전술입니다. 말로는 괜찮다고 하면서 몸으로 압박을 걸면 협상은 이미 대등하지 않습니다.' },
+        { id: '3-8', code: '3-8', axis: 'shift', weight: false,
+          title: '핵심 조항 질문 시 시선 회피 · 급한 도장 재촉',
+          desc: '보증·취소·인도 조항을 물으면 시선을 피하거나 “일단 도장부터”라며 서명을 재촉합니다.',
+          concept: '일관성 붕괴 · Consistency Breakdown',
+          why: '태도와 말이 달라지는 일관성 붕괴(Consistency Breakdown)의 전형적인 순간입니다. 도장 전에 답을 피하는 질문은 도장 후에 답이 바뀝니다.' }
+      ]
+    }
+  ];
+
+  var ALL = [];
+  STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
+
+  var LEVELS = {
+    green: {
+      name: '그린 · 안정 진행', short: '그린 · 안정 진행', icon: '✓',
+      kicker: '안정 진행', guideTag: '정상 응대 + 기본 안내',
+      verdict: '현재까지는 특별한 위험 신호가 없습니다. 기본 응대와 출고·계약 절차대로 진행하세요.',
+      steps: [
+        '통화·문자에서 정한 조건은 한 번 더 요약 문자로 남겨 두기',
+        '계약서의 보증·취소·인도 조항은 짧게라도 설명',
+        '표준 출고·계약 절차대로 안내'
+      ]
+    },
+    yellow: {
+      name: '옐로 · 서면 방어선 필수', short: '옐로 · 서면 방어선 필수', icon: '!',
+      kicker: '주의 — 진행 전 서면 확인', guideTag: '서면 방어선 먼저',
+      verdict: '약속·서비스·일정은 모두 카톡·문자로 요약해 재확인한 뒤에만 진행하세요.',
+      steps: [
+        '모든 약속·서비스·일정을 카톡·문자 요약으로 재확인',
+        '“그냥 말로 하자”는 요청엔 문자로 남긴 뒤 진행',
+        '추가 요청은 계약 범위 안/밖을 글로 구분해 안내'
+      ]
+    },
+    red: {
+      name: '레드 · 정중한 보류·패스 권장', short: '레드 · 정중한 보류·패스 권장', icon: '✕',
+      kicker: '고위험 — 진행 보류 권장', guideTag: '정중한 보류 · 패스',
+      verdict: '감정 싸움 없이, 재고·일정·기준을 사유로 깔끔하게 빠져나오세요.',
+      steps: [
+        '통화·대면 모두 짧게, 사유는 사람이 아니라 재고·일정·기준으로',
+        '추가 조건 협의는 받지 않고 “가능해지면 연락드리겠다”로 마무리',
+        '주고받은 문자·카톡은 지우지 말고 그대로 보관'
+      ]
+    }
+  };
+
+  var SCRIPTS = {
+    yellow: [
+      { title: '서면 확인 멘트 ① — 조건·약속 재확인',
+        text: '고객님, 오늘 말씀 주신 내용 문자로 정리해 드립니다.\n· 차량·조건: ○○\n· 출고 시기: ○○\n· 포함 사항: ○○\n· 총 비용: ○○\n다르게 알고 계신 부분 있으시면 이 문자로 답 주세요. 이 내용 그대로 진행하겠습니다.' },
+      { title: '서면 확인 멘트 ② — 범위 밖 요청 정리',
+        text: '고객님, 문의 주신 ○○ 건은 계약에 포함된 범위가 아닙니다. 제가 진행할 수 있는 부분은 ○○까지이고, 그 외는 별도 확인이 필요합니다.\n이 내용 문자로 남겨 두겠습니다. 확인 부탁드립니다.' }
+    ],
+    red: [
+      { title: '정중 거절 멘트 ① — 재고·일정 사유',
+        text: '고객님, 요청하신 조건으로는 현재 재고와 배정 일정상 진행이 어렵습니다. 가능한 조건이 생기면 제가 먼저 연락드리겠습니다. 관심 가져 주셔서 감사합니다.' },
+      { title: '정중 거절 멘트 ② — 기준 사유',
+        text: '고객님, 말씀 주신 일정과 조건은 저희 기준으로 무리하게 진행하면 나중에 불편이 생길 수 있어 이번 건은 정중히 내려놓겠습니다. 다른 곳에서 좋은 조건으로 좋은 차 받으시길 바라겠습니다.' }
+    ]
+  };
+
+  /* ==================================================================
+     2. 상태 · 판정 로직
+     ================================================================== */
+  var state = {};
+  ALL.forEach(function (it) { state[it.id] = 0; });
+  var currentTab = '1';
+
+  function evaluate() {
+    var total = 0, clear = 0, amb = 0;
+    var perAxis = { resp: 0, bound: 0, manip: 0, shift: 0 };
+    var trig = [];
+    var weightedClear = false;
+    ALL.forEach(function (it) {
+      var v = state[it.id] || 0;
+      total += v;
+      perAxis[it.axis] += v;
+      if (v === 2) clear++;
+      if (v === 1) amb++;
+      if (v > 0) trig.push({ it: it, v: v });
+      if (it.weight && v === 2) weightedClear = true;
+    });
+    var level;
+    if (total >= 13 || clear >= 4 || (weightedClear && total >= 8)) level = 'red';
+    else if (total >= 5 || clear >= 2 || weightedClear) level = 'yellow';
+    else level = 'green';
+    var topAxis = null, topScore = 0;
+    ['shift', 'manip', 'bound', 'resp'].forEach(function (k) {
+      if (perAxis[k] > topScore) { topScore = perAxis[k]; topAxis = k; }
+    });
+    return { total: total, clear: clear, amb: amb, perAxis: perAxis, trig: trig, weightedClear: weightedClear, level: level, topAxis: topAxis, topScore: topScore };
+  }
+
+  /* ==================================================================
+     3. 렌더 — 항목 카드
+     ================================================================== */
+  function axisTag(ax) { return '<span class="axis-tag ' + AXES[ax].cls + '">' + AXES[ax].label + '</span>'; }
+
+  function renderStage(st) {
+    var list = $('list-' + st.no);
+    list.innerHTML = st.items.map(function (it) {
+      return '' +
+        '<article class="item" data-id="' + it.id + '" data-state="0">' +
+          '<div class="item-top">' +
+            '<span class="item-code">' + it.code + '</span>' +
+            axisTag(it.axis) +
+            (it.weight ? '<span class="weight-tag">가중</span>' : '') +
+          '</div>' +
+          '<h3 class="item-title">' + it.title + '</h3>' +
+          '<p class="item-desc">' + it.desc + '</p>' +
+          '<details class="why">' +
+            '<summary>왜 위험한가 <span class="concept">' + it.concept + '</span><i class="chev" aria-hidden="true">▾</i></summary>' +
+            '<div class="why-body">' + it.why + '</div>' +
+          '</details>' +
+          '<div class="seg" role="group" aria-label="' + it.code + ' 판단">' +
+            '<button type="button" data-val="0" class="is-on" aria-pressed="true">없음</button>' +
+            '<button type="button" data-val="1" aria-pressed="false">애매함</button>' +
+            '<button type="button" data-val="2" aria-pressed="false">뚜렷함</button>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ==================================================================
+     4. 렌더 — 결과 화면
+     ================================================================== */
+  function renderResult() {
+    var ev = evaluate();
+    var L = LEVELS[ev.level];
+    var pct = Math.min(100, Math.round(ev.total / 32 * 1000) / 10);
+
+    var html = '' +
+      '<div class="res-card" data-level="' + ev.level + '">' +
+        '<div class="res-top">' +
+          '<div class="res-ic" aria-hidden="true">' + L.icon + '</div>' +
+          '<div>' +
+            '<div class="res-kicker">' + L.kicker + '</div>' +
+            '<div class="res-level">' + L.name + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="res-verdict">' + L.verdict + '</p>' +
+        '<div class="meter-box">' +
+          '<div class="meter-top"><span>리스크 총점</span><b>' + ev.total + ' <small>/ 32</small></b></div>' +
+          '<div class="meter"><div class="meter-fill" style="width:' + pct + '%"></div>' +
+            '<i class="tick" style="left:15.625%"></i><i class="tick" style="left:40.625%"></i></div>' +
+          '<div class="meter-ticks"><span style="left:15.625%">주의 5</span><span style="left:40.625%">보류 13</span><span class="end">32</span></div>' +
+        '</div>' +
+        '<div class="stat-row">' +
+          '<span class="stat stat-red">뚜렷함 ' + ev.clear + '</span>' +
+          '<span class="stat stat-amber">애매함 ' + ev.amb + '</span>' +
+          '<span class="stat">가중 신호 ' + (ev.weightedClear ? '감지' : '없음') + '</span>' +
+        '</div>' +
+        (ev.weightedClear
+          ? '<div class="callout ' + (ev.level === 'red' ? 'callout-red' : 'callout-warn') + '">⚠ <b>가중 신호</b> — 서면 회피 · 말 뒤집기(DARVO)가 <b>뚜렷함</b>으로 체크되어, 총점과 무관하게 최소 <b>옐로</b> 이상으로 판정했습니다.</div>'
+          : '') +
+      '</div>';
+
+    /* 판정 근거 */
+    html += '<section class="card"><h3 class="sec-h">판정 근거 <em>' + (ev.trig.length ? '신호 ' + ev.trig.length + '건' : '없음') + '</em></h3>';
+    if (!ev.trig.length) {
+      html += '<p class="empty">기록된 위험 신호가 없습니다. 응대 흐름을 계속 지켜보세요.</p>';
+    } else {
+      html += '<ul class="ev-list">' + ev.trig.map(function (t) {
+        return '<li><span class="ev-dot d' + t.v + '"></span>' +
+          '<span class="ev-main"><b>' + t.it.code + ' ' + t.it.title + '</b>' +
+          '<small>' + AXES[t.it.axis].label + ' · ' + t.it.stage + '단계 ' + STAGES[t.it.stage - 1].name + '</small></span>' +
+          '<span class="ev-state s' + t.v + '">' + (t.v === 2 ? '뚜렷함' : '애매함') + '</span></li>';
+      }).join('') + '</ul>';
+      var chips = '';
+      Object.keys(AXES).forEach(function (k) {
+        if (ev.perAxis[k] > 0) chips += '<span class="axchip ' + AXES[k].cls + '">' + AXES[k].label + ' ' + ev.perAxis[k] + '</span>';
+      });
+      if (ev.topAxis) {
+        html += '<p class="axis-line">가장 두드러진 축 — <b>' + AXES[ev.topAxis].label + ' (' + ev.topScore + '점)</b></p>';
+      }
+      html += '<div class="stat-row">' + chips + '</div>';
+    }
+    html += '</section>';
+
+    /* 대응 가이드 */
+    html += '<section class="card"><h3 class="sec-h">대응 가이드 <em>' + L.guideTag + '</em></h3><ul class="guide-list">' +
+      L.steps.map(function (s) { return '<li><span class="g-ic">✓</span><span>' + s + '</span></li>'; }).join('') +
+      '</ul></section>';
+
+    /* 복사 멘트 */
+    var scripts = SCRIPTS[ev.level];
+    if (scripts) {
+      html += '<section class="card"><h3 class="sec-h">원터치 복사 멘트 <em>' + (ev.level === 'red' ? '정중 거절 2종' : '서면 확인 2종') + ' · 탭하면 복사</em></h3>' +
+        scripts.map(function (sc, i) {
+          return '<div class="script-card"><div class="script-head"><strong>' + sc.title + '</strong>' +
+            '<button type="button" class="copy-btn" data-script="' + ev.level + '-' + i + '">복사</button></div>' +
+            '<p class="script-text">' + sc.text.replace(/\n/g, '<br>') + '</p></div>';
+        }).join('') + '</section>';
+    }
+
+    $('res-live').innerHTML = html;
+  }
+
+  /* ==================================================================
+     5. 상태 반영 — 하단바 · 탭 배지
+     ================================================================== */
+  function updateChrome() {
+    var ev = evaluate();
+    var L = LEVELS[ev.level];
+
+    $('live-dot').className = 'live-dot' + (ev.level === 'green' ? '' : ' ' + ev.level);
+    $('live-label').textContent = L.short;
+    $('live-score').textContent = '리스크 ' + ev.total + ' / 32';
+    $('tab-lvl-dot').className = 'lvl-dot' + (ev.level === 'green' ? '' : ' ' + ev.level);
+
+    STAGES.forEach(function (st) {
+      var n = 0;
+      st.items.forEach(function (it) { if ((state[it.id] || 0) > 0) n++; });
+      var el = $('cnt-' + st.no);
+      el.textContent = n;
+      el.classList.toggle('on', n > 0);
+    });
+
+    var bb = $('bar-btn');
+    bb.textContent = currentTab === 'r' ? '📄 PDF 저장' : '결과 보기';
+  }
+
+  function showTab(key) {
+    currentTab = key;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      var on = t.getAttribute('data-tab') === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.pane'), function (p) {
+      p.hidden = p.getAttribute('data-pane') !== key;
+    });
+    if (key === 'r') renderResult();
+    updateChrome();
+    var tb = document.querySelector('.tabbar');
+    var top = tb.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top));
+  }
+
+  /* ==================================================================
+     6. 이벤트
+     ================================================================== */
+  $('panes').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.seg button') : null;
+    if (b) {
+      var itemEl = b.closest('.item');
+      var id = itemEl.getAttribute('data-id');
+      var val = parseInt(b.getAttribute('data-val'), 10);
+      state[id] = val;
+      itemEl.setAttribute('data-state', String(val));
+      Array.prototype.forEach.call(itemEl.querySelectorAll('.seg button'), function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (currentTab === 'r') renderResult();
+      updateChrome();
+      return;
+    }
+    var g = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (g) { showTab(g.getAttribute('data-goto')); return; }
+
+    var cb = e.target.closest ? e.target.closest('.copy-btn') : null;
+    if (cb) {
+      var key = cb.getAttribute('data-script').split('-');
+      var t = SCRIPTS[key[0]][parseInt(key[1], 10)].text;
+      copyText(t).then(function () {
+        cb.textContent = '복사됨 ✓';
+        cb.classList.add('copied');
+        showToast('복사 완료 ✓ 카톡·문자에 붙여넣으세요');
+        setTimeout(function () { cb.textContent = '복사'; cb.classList.remove('copied'); }, 1800);
+      }).catch(function () {
+        showToast('복사가 막혔어요 · 멘트를 길게 눌러 직접 복사해 주세요');
+      });
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+    t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); });
+  });
+
+  $('bar-btn').addEventListener('click', function () {
+    if (currentTab === 'r') runSave(); else showTab('r');
+  });
+  $('btn-save').addEventListener('click', function () { runSave(); });
+
+  var stateMsg = {};
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (err) { reject(err); }
+    });
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ==================================================================
+     7. PDF — 휴대폰 안에서 직접 생성 (서버·CDN 없음)
+     ================================================================== */
+  var FONT_STACK = "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif";
+  var RC = {
+    W: 720, PAD: 26, PAGE_H: 1018, CW: 668,
+    NAVY: '#0F172A', NAVY3: '#334155', GOLD: '#D4AF37', GOLD2: '#F59E0B', GOLD_DEEP: '#9A7409', GOLD_SOFT: '#FBF5E4',
+    BG: '#F8FAFC', LINE: '#E2E8F0', LINE2: '#EEF2F7', TEXT: '#0F172A', MUTED: '#64748B', SOFT: '#94A3B8',
+    OK: '#0B8A5F', OK_BG: '#E6F7EF', OK_LINE: '#B7E8D1',
+    WARN: '#B45309', WARN_BG: '#FEF3C7', WARN_LINE: '#F0D083'
+  };
+  var AX_PDF = {
+    resp:  { l: '책임 전가', c: '#1E40AF' },
+    bound: { l: '경계 침범', c: '#6D28D9' },
+    manip: { l: '압박·조종', c: '#B45309' },
+    shift: { l: '돌변·기록 회피', c: '#0E7490' }
+  };
+  var LV_PDF = {
+    green:  { fg: '#065F46', bg: '#E6F7EF', line: '#B7E8D1', bar: '#10B981', ic: 'check', name: '그린 · 안정 진행' },
+    yellow: { fg: '#92400E', bg: '#FEF3C7', line: '#F0D083', bar: '#F59E0B', ic: 'warn',  name: '옐로 · 서면 방어선 필수' },
+    red:    { fg: '#991B1B', bg: '#FEECEC', line: '#F3B4B4', bar: '#EF4444', ic: 'stop',  name: '레드 · 정중한 보류·패스 권장' }
+  };
+  var mcv = document.createElement('canvas');
+  var mctx = mcv.getContext('2d');
+
+  function setFont(ctx, weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT_STACK; }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function txt(ctx, s, x, midY, weight, size, color, align) {
+    setFont(ctx, weight, size);
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s, x, midY);
+    ctx.textAlign = 'left';
+  }
+  function fitText(ctx, s, maxW, weight, size) {
+    setFont(ctx, weight, size);
+    if (ctx.measureText(s).width <= maxW) return s;
+    var t = s;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function mw(ctx, s, weight, size) { setFont(ctx, weight, size); return ctx.measureText(s).width; }
+  function wrapText(ctx, text, maxW, weight, size) {
+    setFont(ctx, weight, size);
+    var out = [];
+    String(text || '').split('\n').forEach(function (para) {
+      var words = para.split(' ');
+      var line = '';
+      words.forEach(function (wd) {
+        var cand = line ? (line + ' ' + wd) : wd;
+        if (ctx.measureText(cand).width <= maxW) { line = cand; return; }
+        if (line) { out.push(line); line = ''; }
+        var buf = '';
+        for (var i = 0; i < wd.length; i++) {
+          var t = buf + wd[i];
+          if (buf && ctx.measureText(t).width > maxW) { out.push(buf); buf = wd[i]; }
+          else buf = t;
+        }
+        line = buf;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  function drawCheck(c, cx, cy, r, color) {
+    c.save(); c.strokeStyle = color; c.lineWidth = Math.max(2, r * 0.36); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(cx - r * 0.95, cy + r * 0.05); c.lineTo(cx - r * 0.25, cy + r * 0.7); c.lineTo(cx + r * 1.0, cy - r * 0.65); c.stroke(); c.restore();
+  }
+
+  function secHeaderBlock(title, sub) {
+    return {
+      h: 26, gap: 10, keepNext: true,
+      draw: function (cc, y) {
+        cc.fillStyle = RC.GOLD; rr(cc, RC.PAD, y + 5, 4, 16, 2); cc.fill();
+        txt(cc, title, RC.PAD + 11, y + 13, 800, 14.5, RC.NAVY);
+        if (sub) txt(cc, sub, RC.W - RC.PAD, y + 13, 700, 10.5, RC.SOFT, 'right');
+      }
+    };
+  }
+
+  function buildBlocks(c, d) {
+    var PAD = RC.PAD, W = RC.W, CW = RC.CW;
+    var B = [];
+    var ev = d.ev, lv = LV_PDF[ev.level], L = LEVELS[ev.level];
+    var innerW = CW - 36;
+
+    /* 히어로 */
+    B.push({
+      h: 146, gap: 0,
+      draw: function (cc, y) {
+        var g = cc.createLinearGradient(0, y, W, y + 146);
+        g.addColorStop(0, '#0B1220'); g.addColorStop(0.5, '#0F172A'); g.addColorStop(1, '#17233B');
+        cc.fillStyle = g; cc.fillRect(0, y, W, 146);
+        var rg = cc.createRadialGradient(W - 80, y + 20, 0, W - 80, y + 20, 190);
+        rg.addColorStop(0, 'rgba(212,175,55,0.34)'); rg.addColorStop(1, 'rgba(212,175,55,0)');
+        cc.fillStyle = rg; cc.fillRect(0, y, W, 146);
+        cc.fillStyle = 'rgba(212,175,55,0.75)'; cc.fillRect(0, y + 145, W, 1);
+        txt(cc, '영업 내부용 · 계약 전 체크 기록', PAD, y + 30, 700, 11, '#C7D2E3');
+        txt(cc, '계약 전 고객 리스크 체크', PAD, y + 63, 800, 24, '#FFFFFF');
+        txt(cc, '전화 · 문자·카톡 · 대면 미팅·계약 — 3단계 행동 신호 점검', PAD, y + 93, 500, 12.5, '#C7D2E3');
+        var meta = (d.alias ? '별칭 ' + d.alias + '  ·  ' : '') + '상담일 ' + d.date;
+        txt(cc, meta, PAD, y + 120, 700, 12, '#E8C65A');
+      }
+    });
+
+    /* 결과 요약 카드 */
+    (function () {
+      var pad = 18;
+      var vLines = wrapText(c, L.verdict, innerW, 700, 13.2);
+      var note = ev.weightedClear ? '가중 신호 감지 — 서면 회피 또는 말 뒤집기(DARVO)가 뚜렷함으로 체크되어, 총점과 무관하게 최소 옐로 이상으로 판정했습니다.' : '';
+      var nLines = note ? wrapText(c, note, innerW - 22, 600, 11.3) : [];
+      var h = pad + 36 + 8 + vLines.length * 21 + 12 + 30 + 8 + 16 + (nLines.length ? 10 + nLines.length * 16 + 4 : 0) + pad;
+      B.push({
+        h: h, gap: 14,
+        draw: function (cc, y) {
+          var x = PAD, w = CW;
+          cc.fillStyle = '#FFFFFF'; rr(cc, x, y, w, h, 18); cc.fill();
+          cc.strokeStyle = lv.line; cc.lineWidth = 1.6; rr(cc, x + 0.8, y + 0.8, w - 1.6, h - 1.6, 17.4); cc.stroke();
+
+          var ix = x + pad + 17, iy = y + pad + 17;
+          cc.fillStyle = lv.bar; cc.beginPath(); cc.arc(ix, iy, 17, 0, Math.PI * 2); cc.fill();
+          if (lv.ic === 'check') drawCheck(cc, ix, iy, 8.5, '#FFFFFF');
+          else if (lv.ic === 'warn') txt(cc, '!', ix, iy + 1, 800, 22, '#FFFFFF', 'center');
+          else {
+            cc.strokeStyle = '#FFFFFF'; cc.lineWidth = 3.2; cc.lineCap = 'round';
+            cc.beginPath(); cc.moveTo(ix - 7, iy - 7); cc.lineTo(ix + 7, iy + 7); cc.moveTo(ix + 7, iy - 7); cc.lineTo(ix - 7, iy + 7); cc.stroke();
+          }
+          txt(cc, lv.name, x + pad + 46, y + pad + 17, 800, 18, lv.fg);
+          txt(cc, '총점 ' + ev.total + ' / 32', x + w - pad, y + pad + 17, 800, 12.5, RC.MUTED, 'right');
+
+          var cy = y + pad + 36 + 8;
+          vLines.forEach(function (ln, i) { txt(cc, ln, x + pad, cy + i * 21 + 10.5, 700, 13.2, RC.NAVY); });
+          cy += vLines.length * 21 + 12;
+
+          var mx = x + pad, mww = innerW;
+          cc.fillStyle = '#EEF2F7'; rr(cc, mx, cy, mww, 10, 5); cc.fill();
+          var fw = ev.total > 0 ? Math.max(10, Math.round(mww * Math.min(ev.total / 32, 1))) : 0;
+          if (fw > 0) { cc.fillStyle = lv.bar; rr(cc, mx, cy, fw, 10, 5); cc.fill(); }
+          cc.fillStyle = '#CBD5E1';
+          var t1 = mx + Math.round(mww * 5 / 32), t2 = mx + Math.round(mww * 13 / 32);
+          cc.fillRect(t1 - 1, cy - 2, 2, 14);
+          cc.fillRect(t2 - 1, cy - 2, 2, 14);
+          txt(cc, '주의 5', t1, cy + 22, 700, 10, RC.SOFT);
+          txt(cc, '보류 13', t2, cy + 22, 700, 10, RC.SOFT);
+          txt(cc, '32', mx + mww, cy + 22, 700, 10, RC.SOFT, 'right');
+          cy += 30 + 8;
+
+          var stat = '뚜렷함 ' + ev.clear + '  ·  애매함 ' + ev.amb + '  ·  가중 신호 ' + (ev.weightedClear ? '감지' : '없음');
+          txt(cc, stat, x + pad, cy + 8, 700, 11.5, RC.MUTED);
+          cy += 16;
+          if (nLines.length) {
+            cy += 10;
+            cc.fillStyle = ev.level === 'red' ? '#FEECEC' : '#FEF3C7';
+            rr(cc, x + pad, cy, innerW, nLines.length * 16 + 4, 8); cc.fill();
+            nLines.forEach(function (ln, i) { txt(cc, ln, x + pad + 11, cy + 2 + i * 16 + 8, 600, 11.3, ev.level === 'red' ? '#991B1B' : '#92400E'); });
+          }
+        }
+      });
+    })();
+
+    /* 판정 근거 */
+    B.push(secHeaderBlock('판정 근거', ev.trig.length ? '신호 ' + ev.trig.length + '건' : '없음'));
+    if (!ev.trig.length) {
+      B.push({ h: 24, gap: 2, draw: function (cc, y) { txt(cc, '기록된 위험 신호가 없습니다. 응대 흐름을 계속 지켜보세요.', PAD, y + 12, 600, 12.2, RC.MUTED); } });
+    } else {
+      ev.trig.forEach(function (t) {
+        B.push({
+          h: 25, gap: 0,
+          draw: function (cc, y) {
+            var v = t.v, it = t.it;
+            cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
+            cc.beginPath(); cc.arc(PAD + 4, y + 12.5, 3.5, 0, Math.PI * 2); cc.fill();
+            var right = (v === 2 ? '뚜렷함' : '애매함') + ' · ' + AX_PDF[it.axis].l + ' · ' + it.stage + '단계';
+            var rw = mw(cc, right, 700, 10.2);
+            var label = it.code + ' · ' + it.title;
+            txt(cc, fitText(cc, label, CW - 18 - rw - 12, 700, 12.2), PAD + 14, y + 12.5, 700, 12.2, RC.NAVY);
+            txt(cc, right, W - PAD, y + 12.5, 700, 10.2, v === 2 ? '#B91C1C' : '#92400E', 'right');
+          }
+        });
+      });
+      var axParts = [];
+      ['shift', 'manip', 'bound', 'resp'].forEach(function (k) { if (ev.perAxis[k] > 0) axParts.push(AX_PDF[k].l + ' ' + ev.perAxis[k]); });
+      if (axParts.length) {
+        B.push({ h: 22, gap: 2, draw: function (cc, y) { txt(cc, '축별 점수 — ' + axParts.join('  ·  '), PAD, y + 11, 600, 11, RC.MUTED); } });
+      }
+    }
+
+    /* 체크 내역 */
+    B.push(secHeaderBlock('체크 내역', '16문항 · 3단계'));
+    STAGES.forEach(function (st) {
+      var h = 28 + st.items.length * 24 + 10;
+      B.push({
+        h: h, gap: 6,
+        draw: function (cc, y) {
+          cc.fillStyle = RC.NAVY; rr(cc, PAD, y + 4, 46, 20, 6); cc.fill();
+          txt(cc, st.no + '단계', PAD + 23, y + 14.3, 800, 10.5, '#E8C65A', 'center');
+          txt(cc, st.name + ' — ' + st.sub, PAD + 54, y + 14, 800, 12.2, RC.NAVY);
+          var stTotal = 0;
+          st.items.forEach(function (it) { stTotal += (d.state[it.id] || 0); });
+          txt(cc, stTotal > 0 ? stTotal + '점' : '0점', W - PAD, y + 14, 800, 11, stTotal > 0 ? RC.WARN : RC.SOFT, 'right');
+          st.items.forEach(function (it, i) {
+            var ry = y + 28 + i * 24, v = d.state[it.id] || 0;
+            cc.fillStyle = AX_PDF[it.axis].c; cc.beginPath(); cc.arc(PAD + 4, ry + 12, 3.2, 0, Math.PI * 2); cc.fill();
+            txt(cc, it.code, PAD + 14, ry + 12, 700, 10.3, RC.SOFT);
+            var chipW = 48;
+            var maxW = CW - 48 - chipW - 10;
+            txt(cc, fitText(cc, it.title, maxW, 700, 12.2), PAD + 48, ry + 12, 700, 12.2, RC.NAVY);
+            if (v === 0) {
+              txt(cc, '없음', W - PAD, ry + 12, 600, 10.5, RC.SOFT, 'right');
+            } else {
+              cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
+              rr(cc, W - PAD - chipW, ry + 3, chipW, 18, 9); cc.fill();
+              txt(cc, v === 2 ? '뚜렷함' : '애매함', W - PAD - chipW / 2, ry + 12.3, 800, 10, '#FFFFFF', 'center');
+            }
+            cc.fillStyle = RC.LINE2; cc.fillRect(PAD + 14, ry + 23, CW - 14, 1);
+          });
+        }
+      });
+    });
+
+    /* 권장 대응 */
+    var stepLines = [];
+    L.steps.forEach(function (s) { stepLines.push(wrapText(c, s, CW - 24, 600, 12.2)); });
+    var guideH = 0;
+    stepLines.forEach(function (ls) { guideH += ls.length * 19 + 7; });
+    B.push(secHeaderBlock('권장 대응', L.guideTag));
+    B.push({
+      h: guideH + 2, gap: 2,
+      draw: function (cc, y) {
+        var cy = y;
+        stepLines.forEach(function (ls) {
+          cc.fillStyle = RC.GOLD; cc.beginPath(); cc.arc(PAD + 5, cy + 9.5, 3, 0, Math.PI * 2); cc.fill();
+          ls.forEach(function (ln, i) { txt(cc, ln, PAD + 16, cy + i * 19 + 9.5, 600, 12.2, RC.NAVY3); });
+          cy += ls.length * 19 + 7;
+        });
+      }
+    });
+
+    /* 복사용 멘트 */
+    var scripts = SCRIPTS[ev.level];
+    if (scripts) {
+      B.push(secHeaderBlock(ev.level === 'red' ? '복사용 멘트 — 정중 거절' : '복사용 멘트 — 서면 확인', '문자·카톡용'));
+      scripts.forEach(function (sc) {
+        var tLines = wrapText(c, sc.title, innerW - 24, 800, 12.2);
+        var bLines = wrapText(c, sc.text, innerW - 24, 600, 11.6);
+        var h = 12 + tLines.length * 18 + 5 + bLines.length * 17 + 12;
+        B.push({
+          h: h, gap: 8,
+          draw: function (cc, y) {
+            cc.fillStyle = '#FBFCFE'; rr(cc, PAD, y, CW, h, 12); cc.fill();
+            cc.strokeStyle = RC.LINE; cc.lineWidth = 1; rr(cc, PAD + 0.5, y + 0.5, CW - 1, h - 1, 11.5); cc.stroke();
+            tLines.forEach(function (ln, i) { txt(cc, ln, PAD + 12, y + 12 + i * 18 + 9, 800, 12.2, RC.NAVY); });
+            var by = y + 12 + tLines.length * 18 + 5;
+            bLines.forEach(function (ln, i) { txt(cc, ln, PAD + 12, by + i * 17 + 8.5, 600, 11.6, RC.NAVY3); });
+          }
+        });
+      });
+    }
+
+    /* 상담 메모 */
+    if (d.memo) {
+      B.push(secHeaderBlock('상담 메모', d.alias ? d.alias : ''));
+      var mLines = wrapText(c, d.memo, innerW - 24, 600, 12);
+      var mh = 12 + mLines.length * 18 + 12;
+      B.push({
+        h: mh, gap: 4,
+        draw: function (cc, y) {
+          cc.fillStyle = '#FBFCFE'; rr(cc, PAD, y, CW, mh, 12); cc.fill();
+          cc.strokeStyle = RC.LINE; cc.lineWidth = 1; rr(cc, PAD + 0.5, y + 0.5, CW - 1, mh - 1, 11.5); cc.stroke();
+          mLines.forEach(function (ln, i) { txt(cc, ln, PAD + 12, y + 12 + i * 18 + 9, 600, 12, RC.NAVY3); });
+        }
+      });
+    }
+
+    /* 기준 안내 */
+    var noteTxt = '판단 기준은 말투(DISC 유형)가 아니라 존중의 유무와 기록·책임 태도입니다. 이 리포트는 이 기기 안에서만 생성되었습니다.';
+    var nL = wrapText(c, noteTxt, CW, 500, 10.5);
+    B.push({
+      h: nL.length * 15 + 8, gap: 14, tail: true,
+      draw: function (cc, y) { nL.forEach(function (ln, i) { txt(cc, ln, PAD, y + i * 15 + 7.5, 500, 10.5, RC.SOFT); }); }
+    });
+
+    return B;
+  }
+
+  function paginateBlocks(blocks) {
+    var pages = [[]];
+    var pIdx = 0, y = 0;
+    var CONT_TOP = 54, BOTTOM = RC.PAGE_H - 40;
+    blocks.forEach(function (b, bi) {
+      var pageTop = pIdx === 0 ? 0 : CONT_TOP;
+      var gap = (y === pageTop) ? 0 : (b.gap || 0);
+      var need = gap + b.h;
+      if (b.keepNext && bi + 1 < blocks.length) {
+        var nb = blocks[bi + 1];
+        need += (nb.gap || 0) + nb.h;
+      }
+      if (y + need > BOTTOM && y > pageTop) {
+        if (b.tail) return;
+        pIdx++; pages.push([]); pageTop = CONT_TOP; y = pageTop; gap = 0;
+      }
+      pages[pIdx].push({ b: b, y: y + gap });
+      y = y + gap + b.h;
+    });
+    return pages;
+  }
+
+  function drawContHeader(c, d) {
+    txt(c, '계약 전 고객 리스크 체크', RC.PAD, 26, 800, 10.5, RC.MUTED);
+    txt(c, (d.alias ? d.alias + ' · ' : '') + '상담일 ' + d.date, RC.W - RC.PAD, 26, 600, 10.5, RC.MUTED, 'right');
+    c.fillStyle = RC.LINE; c.fillRect(RC.PAD, 41, RC.CW, 1);
+  }
+  function drawPageFooter(c, pi, total) {
+    var y = RC.PAGE_H - 30;
+    c.fillStyle = RC.LINE; c.fillRect(RC.PAD, y, RC.CW, 1);
+    txt(c, '계약 전 고객 리스크 체크 · 영업 내부용', RC.PAD, y + 14, 600, 9.5, RC.SOFT);
+    txt(c, (pi + 1) + ' / ' + total, RC.W - RC.PAD, y + 14, 700, 9.5, RC.SOFT, 'right');
+  }
+
+  function renderPdfPages(d) {
+    var blocks = buildBlocks(mctx, d);
+    var pages = paginateBlocks(blocks);
+    var scale = 1600 / RC.W;
+    var pw = Math.round(RC.W * scale), ph = Math.round(RC.PAGE_H * scale);
+    var canvases = [];
+    pages.forEach(function (page, pi) {
+      var cv = document.createElement('canvas');
+      cv.width = pw; cv.height = ph;
+      var c = cv.getContext('2d');
+      c.scale(scale, scale);
+      c.fillStyle = RC.BG; c.fillRect(0, 0, RC.W, RC.PAGE_H);
+      if (pi > 0) drawContHeader(c, d);
+      page.forEach(function (it) { it.b.draw(c, it.y); });
+      drawPageFooter(c, pi, pages.length);
+      canvases.push(cv);
+    });
+    return canvases;
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    var bin = atob(b64);
+    var len = bin.length;
+    var out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function pdfHexString(s) {
+    var out = 'FEFF';
+    for (var i = 0; i < s.length; i++) out += ('0000' + s.charCodeAt(i).toString(16).toUpperCase()).slice(-4);
+    return '<' + out + '>';
+  }
+  function buildPdf(images, wPt, hPt, title) {
+    var enc = new TextEncoder();
+    var chunks = [], pos = 0;
+    function put(bytes) { chunks.push(bytes); pos += bytes.length; }
+    function puts(s) { put(enc.encode(s)); }
+    var N = images.length;
+    var totalObjs = 3 + N * 3;
+    var offsets = [];
+    for (var o = 0; o <= totalObjs; o++) offsets.push(0);
+    function objStart(n) { offsets[n] = pos; puts(n + ' 0 obj\n'); }
+    function objEnd() { puts('\nendobj\n'); }
+
+    puts('%PDF-1.4\n');
+    put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    objStart(1); puts('<< /Type /Catalog /Pages 2 0 R >>'); objEnd();
+    var kids = [];
+    for (var i = 0; i < N; i++) kids.push((4 + i * 3) + ' 0 R');
+    objStart(2); puts('<< /Type /Pages /Count ' + N + ' /Kids [' + kids.join(' ') + '] >>'); objEnd();
+    objStart(3);
+    puts('<< /Title ' + pdfHexString(title) + ' /Producer ' + pdfHexString('계약 전 고객 리스크 체크') + ' /Creator (RiskCheck) >>');
+    objEnd();
+
+    var W = wPt.toFixed(2), H = hPt.toFixed(2);
+    for (var j = 0; j < N; j++) {
+      var pageNo = 4 + j * 3, contNo = 5 + j * 3, imgNo = 6 + j * 3;
+      var im = images[j];
+      objStart(pageNo);
+      puts('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + imgNo + ' 0 R >> >> /Contents ' + contNo + ' 0 R >>');
+      objEnd();
+      var content = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im0 Do Q';
+      objStart(contNo);
+      puts('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+      objEnd();
+      objStart(imgNo);
+      puts('<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+      put(im.bytes);
+      puts('\nendstream');
+      objEnd();
+    }
+
+    var xrefPos = pos;
+    puts('xref\n0 ' + (totalObjs + 1) + '\n');
+    puts('0000000000 65535 f \n');
+    for (var k = 1; k <= totalObjs; k++) puts(('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n');
+    puts('trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+    var out = new Uint8Array(pos);
+    var off = 0;
+    chunks.forEach(function (ch) { out.set(ch, off); off += ch.length; });
+    return out;
+  }
+
+  function todayKST() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function fileBase(d) { return '계약 전 고객 리스크 체크' + (d.alias ? ' · ' + d.alias : ''); }
+
+  var exportCache = null;
+  function exportSignature() {
+    return JSON.stringify({
+      s: state,
+      a: $('in-alias').value.trim(),
+      dt: $('in-date').value,
+      m: $('in-memo').value.trim()
+    });
+  }
+
+  async function buildExportData() {
+    var sig = exportSignature();
+    if (exportCache && exportCache.sig === sig) return exportCache;
+
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('500 12.5px "Pretendard Variable"', '가나다'),
+          document.fonts.load('600 12.5px "Pretendard Variable"', '가나다'),
+          document.fonts.load('700 13px "Pretendard Variable"', '가나다'),
+          document.fonts.load('800 18px "Pretendard Variable"', '가나다')
+        ]).catch(function () {});
+      }
+    } catch (e) {}
+
+    var d = {
+      alias: $('in-alias').value.trim(),
+      date: $('in-date').value || todayKST(),
+      memo: $('in-memo').value.trim(),
+      ev: evaluate(),
+      state: JSON.parse(JSON.stringify(state))
+    };
+    var pages = renderPdfPages(d);
+    var pageImages = pages.map(function (cv) {
+      var bytes = dataUrlToBytes(cv.toDataURL('image/jpeg', 0.9));
+      var im = { bytes: bytes, w: cv.width, h: cv.height };
+      try { cv.width = 0; cv.height = 0; } catch (e) {}
+      return im;
+    });
+    var title = fileBase(d) + ' · 상담일 ' + d.date;
+    var pdfBytes = buildPdf(pageImages, 595.28, 841.89, title);
+    exportCache = {
+      sig: sig, d: d, pageCount: pages.length,
+      pdfBlob: new Blob([pdfBytes], { type: 'application/pdf' }),
+      pdfName: fileBase(d) + '.pdf'
+    };
+    return exportCache;
+  }
+
+  function isInAppBrowser() {
+    if (/[?&]inapp=1\b/.test(location.search)) return true;
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|Kakaostory|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|DaumApps|EverytimeApp|; wv\)/i.test(ua);
+  }
+  function downloadBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.rel = 'noopener';
+      a.style.position = 'fixed'; a.style.left = '-9999px';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      }, 400);
+      return true;
+    } catch (e) { return false; }
+  }
+  function showBusy(msg) { $('save-busy-text').textContent = msg || '리포트 만드는 중…'; $('save-busy').hidden = false; }
+  function hideBusy() { $('save-busy').hidden = true; }
+
+  function openSaveSheet(ex) { stateMsg.sheetExport = ex; $('save-sheet').hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeSaveSheet() { $('save-sheet').hidden = true; document.body.style.overflow = ''; }
+  $('save-sheet-x').addEventListener('click', closeSaveSheet);
+  $('save-sheet-bg').addEventListener('click', closeSaveSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('save-sheet').hidden) closeSaveSheet(); });
+  $('ss-save-pdf').addEventListener('click', function () {
+    var ex = stateMsg.sheetExport;
+    if (!ex) return;
+    var ok = downloadBlob(ex.pdfBlob, ex.pdfName);
+    showToast(ok ? 'PDF 저장을 시도했어요' : 'PDF를 저장하지 못했어요 · 다른 브라우저로 열어 다시 시도해 주세요');
+  });
+
+  var saving = false;
+  async function runSave() {
+    if (saving) return;
+    saving = true;
+    try {
+      if (currentTab !== 'r') showTab('r');
+      showBusy('PDF 리포트 만드는 중…');
+      await new Promise(function (r) { setTimeout(r, 40); });
+      var ex = await buildExportData();
+      hideBusy();
+      if (isInAppBrowser()) openSaveSheet(ex);
+      else {
+        var okP = downloadBlob(ex.pdfBlob, ex.pdfName);
+        showToast(okP ? 'PDF 저장 완료 ✓ 다운로드 폴더를 확인하세요' : 'PDF를 저장하지 못했어요');
+      }
+    } catch (err) {
+      console.error('[리스크 체크 저장 오류]', err);
+      hideBusy();
+      showToast('저장 파일을 만들지 못했어요 · 다시 시도해 주세요');
+    } finally { saving = false; }
+  }
+
+  /* ==================================================================
+     8. 초기화
+     ================================================================== */
+  STAGES.forEach(renderStage);
+  $('in-date').value = todayKST();
+  updateChrome();
+})();
+</script>
+</body>
+</html>
