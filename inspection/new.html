@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/report.css">
 <style>
   /* ===== 현장 입력 도구 전용 ===== */
+  [hidden] { display: none !important; }
   body.tool {
     padding-bottom: calc(178px + env(safe-area-inset-bottom, 0px));
     background:
@@ -396,8 +397,9 @@
   #report-pane[hidden] { display: none; }
   #report-pane .report-inner { padding-bottom: 6px; }
   .report-edit-hint {
-    max-width: 720px;
-    margin: 0 auto 10px;
+    width: calc(100% - 24px);
+    max-width: 696px;
+    margin: 10px auto;
     padding: 9px 13px;
     border-radius: 12px;
     background: #EEF4FB;
@@ -684,7 +686,7 @@
             '<span class="chk-no">' + it.no + '</span>' +
             '<div class="chk-info">' +
               '<div class="chk-name">' + esc(it.title) + '</div>' +
-              '<div class="chk-status">' + (st.warn ? '⚠️ 특이사항' : '✅ ' + esc(it.ok) + ' · 정상') + '</div>' +
+              '<div class="chk-status">' + (st.warn ? '⚠️ 특이사항' : '✅ ' + esc(it.ok) + (it.ok === '정상' ? '' : ' · 정상')) + '</div>' +
             '</div>' +
             '<button type="button" class="chk-toggle" data-act="toggle" data-i="' + i + '" aria-pressed="' + (st.warn ? 'true' : 'false') + '">' +
               (st.warn ? '정상으로 되돌리기' : '특이사항 ✎') +
