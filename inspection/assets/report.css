@@ -740,7 +740,7 @@ details.sec[open] .chev { transform: rotate(180deg); }
   details.sec { break-inside: avoid; }
   details.sec > summary { padding: 8px 12px; }
   .sec-body { padding: 0 12px 10px; }
-  .gallery { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+  .gallery { grid-template-columns: repeat(4, 1fr) !important; gap: 5px !important; }
   .shot { box-shadow: none; }
   .shot .zoom-ic { display: none; }
   .site-footer { padding-top: 12px; }
