@@ -497,7 +497,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       <span class="live-dot" id="live-dot"></span>
       <div class="live-txt">
         <strong id="live-label">그린 · 안정 진행</strong>
-        <small id="live-score">리스크 0 / 36</small>
+        <small id="live-score">리스크 0 / 38</small>
       </div>
     </div>
     <button type="button" class="bbtn" id="bar-btn">결과 보기</button>
@@ -531,7 +531,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 18문항 (36점)
+     1. 데이터 — v3 실전 미묘 신호 · 심리학 기반 19문항 (38점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
@@ -582,7 +582,13 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '첫 통화 10분 이상 끌림 (시간 경계 침식)',
           desc: '핵심 조건 몇 개면 끝날 첫 통화를 본인 사정·걱정·비교 이야기로 10분 이상 끝없이 이어 갑니다.',
           concept: '시간 경계 침식 · Boundary Creep',
-          why: '상대의 시간을 무한정 무료 상담으로 소비하는 신호입니다. 초반부터 통화가 길어질수록 출고·정산 단계에서 더 큰 시간과 감정을 요구할 가능성이 높습니다.' }
+          why: '상대의 시간을 무한정 무료 상담으로 소비하는 신호입니다. 초반부터 통화가 길어질수록 출고·정산 단계에서 더 큰 시간과 감정을 요구할 가능성이 높습니다.' },
+        { id: '1-7', code: '1-7', group: 'control', weight: false,
+          axis: '비대칭 노출',
+          title: '본인 번호는 숨기고 “카톡으로만 상담” 고집 (익명성 방패)',
+          desc: '안심번호 첫 통화 뒤 내 번호만 저장해 두고, 본인 실제 번호는 공개하지 않은 채 “카톡으로 상담 가능한가요?”라며 뒤에 숨어 대화하려 합니다.',
+          concept: '비대칭 노출 · 익명성 방패 (Asymmetric Exposure)',
+          why: '나는 신원과 번호를 다 열었는데 상대는 익명성 뒤에 숨는 구조입니다. 책임감과 상호 신뢰가 낮아, 견적만 빼먹고 잠수하거나 돌변할 확률이 높습니다.' }
       ]
     },
     {
@@ -675,9 +681,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 18문항 × 2 = 36점 */
+  var MAX = ALL.length * 2;          /* 19문항 × 2 = 38점 */
   var WARN_AT = 6;                   /* 옐로 기준선 */
-  var HOLD_AT = 15;                  /* 레드 기준선 */
+  var HOLD_AT = 16;                  /* 레드 기준선 */
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -729,7 +735,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (18문항 · 36점)
+     2. 상태 · 판정 로직 (19문항 · 38점)
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
@@ -753,11 +759,11 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var anyW = wClear.length >= 1;
     var reasons = [];
     var level;
-    if (total >= HOLD_AT || clear >= 4 || (bothW && total >= 7)) {
+    if (total >= HOLD_AT || clear >= 4 || (bothW && total >= 8)) {
       level = 'red';
       if (total >= HOLD_AT) reasons.push('총점 ' + HOLD_AT + '점 이상');
       if (clear >= 4) reasons.push('뚜렷함 4개 이상');
-      if (bothW && total >= 7) reasons.push('가중 2개 모두 뚜렷 + 총점 7점 이상');
+      if (bothW && total >= 8) reasons.push('가중 2개 모두 뚜렷 + 총점 8점 이상');
     } else if (total >= WARN_AT || clear >= 2 || anyW) {
       level = 'yellow';
       if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
@@ -873,7 +879,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
     /* 판정 기준 */
     html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ALL.length + '문항 · ' + MAX + '점</em></h3><ul class="rule-list">' +
-      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 7 이상)</li>' +
+      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 8 이상)</li>' +
       '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 3-1/3-2 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
