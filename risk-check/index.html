@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
 <meta name="robots" content="noindex, nofollow">
-<title>계약 전 고객 리스크 체크 v2 · 영업 내부용</title>
+<title>계약 전 고객 리스크 체크 v3 · 영업 내부용</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -370,6 +370,55 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 .rl-red { color: #B91C1C; }
 .rl-amber { color: #B45309; }
 .rl-green { color: #0B8A5F; }
+
+/* ---------- v3 추가: 결제 방식별 미묘 체크 ---------- */
+.ax-perc { color: #9F1239; background: #FCE7F3; }
+.pay-card {
+  margin-top: 16px; padding: 14px 13px 13px; border-radius: 18px;
+  border: 1.5px solid var(--gold); background: linear-gradient(180deg, #FFFCF2 0%, #FFFFFF 62%);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.pay-kicker {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--gold-soft); color: var(--gold-deep); font-size: 11px; font-weight: 800;
+}
+.pay-title { margin: 6px 0 0; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.35; }
+.pay-sub { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.pay-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
+.pay-seg button {
+  min-height: 44px; padding: 4px 2px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff;
+  font-size: 12.5px; font-weight: 800; color: #64748B; letter-spacing: -0.02em; line-height: 1.15;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.pay-seg button.is-on { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18); }
+.pay-seg button[data-pay="cash"].is-on,
+.pay-seg button[data-pay="install"].is-on { background: linear-gradient(135deg, #0F172A, #1E3358); border-color: var(--navy); }
+.pay-group-label { margin: 12px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--gold-deep); display: flex; align-items: center; gap: 6px; }
+.pay-group-label em { font-style: normal; font-size: 11px; font-weight: 800; color: #7A5C06; background: var(--gold-soft); padding: 1px 7px; border-radius: 6px; }
+.pay-note { margin: 10px 2px 0; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.pay-note.is-on { color: var(--gold-deep); }
+
+/* ---------- v3 추가: 핵심 한 줄 — NPC병(도구화) ---------- */
+.hero-core {
+  display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 9px 12px;
+  border-radius: 12px; background: rgba(212, 175, 55, 0.13); border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #F8E7B0; font-size: 12.5px; font-weight: 600; line-height: 1.55;
+}
+.hero-core .core-tag {
+  flex: none; margin-top: 1px; padding: 1px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #E8C65A, var(--gold-2)); color: #14200D; font-size: 11px; font-weight: 800;
+}
+.hero-core b { color: #F3D168; font-weight: 800; }
+.res-core {
+  margin: 10px 0 0; padding: 9px 11px; border-radius: 12px;
+  background: #FBF5E4; border: 1px solid #EAD9A6;
+  font-size: 12.3px; font-weight: 600; color: #6B5309; line-height: 1.55;
+}
+.res-core b { font-weight: 800; color: #4A3A06; }
+.res-core .rc-tag {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 6px;
+  background: var(--navy); color: #E8C65A; font-size: 10.5px; font-weight: 800; vertical-align: 1px;
+}
 </style>
 </head>
 <body>
@@ -382,8 +431,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       </span>
       <span>계약 전 고객 리스크 체크 · 실전 미묘 신호</span>
     </div>
-    <h1>계약 전 고객 리스크 체크 <span class="hero-tag">v2 · 실전 미묘 신호</span></h1>
-    <p class="hero-sub">전화 → 문자·카톡 → 대면 미팅·계약, 3단계로 겉으론 젠틀하지만 출고 때 뒤통수 치는 미묘한 신호만 골라 확인합니다</p>
+    <h1>계약 전 고객 리스크 체크 <span class="hero-tag">v3 · 결제 맞춤</span></h1>
+    <p class="hero-sub">전화 → 문자·카톡 → 대면 미팅·계약, 3단계 미묘한 신호에 결제 방식(현금 일시불·할부) 체크까지 더해 출고 때 뒤통수 치는 신호만 골라 확인합니다</p>
+    <p class="hero-core"><span class="core-tag">핵심</span><span><b>‘NPC병’</b> — 상대를 감정 있는 사람이 아닌 <b>가격·조건 자판기(NPC)</b>처럼 대하는 도구화 태도(Dehumanization)를 잡는 것이 이 체크의 핵심입니다.</span></p>
     <div class="privacy-pill">🔒 모든 데이터는 이 기기 안에서만 계산되며, 외부 서버로 전송·저장되지 않습니다.</div>
   </div>
 </header>
@@ -425,6 +475,27 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     </div>
     <p class="stage-tip">🤝 미팅·계약 직전 — 말이 아니라 장소·동행·행동을 보세요.</p>
     <div id="list-3"></div>
+
+    <section class="pay-card" id="pay-card" aria-label="결제 방식별 미묘 체크">
+      <span class="pay-kicker">현금 일시불 / 할부 — 선택형</span>
+      <h3 class="pay-title">결제 방식별 미묘 체크</h3>
+      <p class="pay-sub">렌트·리스는 제외! 해당하는 방식을 고르면 그 2문항만 펼쳐집니다.</p>
+      <div class="pay-seg" role="group" aria-label="결제 방식 선택">
+        <button type="button" data-pay="none" class="is-on" aria-pressed="true">해당 없음</button>
+        <button type="button" data-pay="cash" aria-pressed="false">현금 일시불</button>
+        <button type="button" data-pay="install" aria-pressed="false">할부</button>
+      </div>
+      <div id="pay-cash" hidden>
+        <p class="pay-group-label">현금 일시불 체크 <em>2문항</em></p>
+        <div id="pay-list-cash"></div>
+      </div>
+      <div id="pay-install" hidden>
+        <p class="pay-group-label">할부 체크 <em>2문항</em></p>
+        <div id="pay-list-install"></div>
+      </div>
+      <p class="pay-note" id="pay-note">현재 해당 없음 · 추가 문항 없이 14문항 · 28점 기준으로 계산합니다.</p>
+    </section>
+
     <button type="button" class="next-btn" data-goto="r">결과 확인 →</button>
   </section>
 
@@ -507,14 +578,17 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function $(id) { return document.getElementById(id); }
 
   /* ==================================================================
-     1. 데이터 — v2 실전 미묘 신호 · 심리학 기반 13문항 (26점)
+     1. 데이터 — v3 실전 미묘 신호 14문항 + 결제 방식별 선택 2문항
+        (기본 14문항 · 28점 / 현금·할부 선택 시 16문항 · 32점)
      ================================================================== */
   var GROUPS = {
     respect: { label: '존중·상호성', cls: 'ax-resp',  color: '#1E40AF' },
     control: { label: '주도권·압박', cls: 'ax-bound', color: '#6D28D9' },
     account: { label: '책임·귀인',   cls: 'ax-manip', color: '#B45309' },
-    commit:  { label: '몰입·동조',   cls: 'ax-shift', color: '#0E7490' }
+    commit:  { label: '몰입·동조',   cls: 'ax-shift', color: '#0E7490' },
+    percept: { label: '인식·해석',   cls: 'ax-perc',  color: '#9F1239' }
   };
+  var GROUP_KEYS = ['control', 'account', 'percept', 'respect', 'commit'];
 
   var STAGES = [
     {
@@ -573,7 +647,13 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           title: '칭찬·친근감 바로 뒤에 붙는 미묘한 부탁',
           desc: '“정말 믿음직하네요” 같은 칭찬 직후에 “그래서 그런데 하나만 더…” 식 부탁이 이어집니다.',
           concept: '상호성 조작 · Flattery Hook',
-          why: '좋은 사람 이미지를 이용해 거절하기 어렵게 만드는 심리 장치입니다.' }
+          why: '좋은 사람 이미지를 이용해 거절하기 어렵게 만드는 심리 장치입니다.' },
+        { id: '2-5', code: '2-5', group: 'percept', weight: false,
+          axis: '부분 주의',
+          title: '견적서 한 줄만 캡처해 되묻기',
+          desc: '총액·적용 조건은 보지 않고 한 숫자(월 금액·할인액 등)만 캡처해 되묻거나, 내 확인 질문엔 답 없이 새 질문만 이어 갑니다.',
+          concept: '터널 시야 · Selective Attention',
+          why: '전체 그림을 보지 않고 유리한 한 숫자만 기억하는 고객은 출고·정산 시점에 조건 차이를 오해해 분쟁으로 번지기 쉽습니다.' }
       ]
     },
     {
@@ -619,9 +699,42 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
   var ALL = [];
   STAGES.forEach(function (st) { st.items.forEach(function (it) { it.stage = st.no; ALL.push(it); }); });
-  var MAX = ALL.length * 2;          /* 13문항 × 2 = 26점 */
-  var WARN_AT = 4;                   /* 옐로 기준선 */
-  var HOLD_AT = 11;                  /* 레드 기준선 */
+  var BASE_COUNT = ALL.length;      /* 기본 14문항 (1~3단계) */
+
+  /* --- 결제 방식별 미묘 체크 (렌트·리스 제외) — 현금 일시불 / 할부 각 2문항 --- */
+  var PAY_ITEMS = [
+    { id: 'C-1', code: 'C-1', mode: 'cash', stageLabel: '결제 · 현금 일시불', group: 'percept', weight: false,
+      axis: '부분 최적화',
+      title: '총액·부대비용 빼고 할인액 숫자만 집착',
+      desc: '취득세·등록비·탁송료 같은 부대비용은 빼고 “할인 얼마 해주시죠?”처럼 할인액 숫자만 크게 요구합니다. 총액 기준으로는 차이가 거의 없는데도 더 내려 달라고 합니다.',
+      concept: '부분 최적화 · Framing Bias',
+      why: '한 숫자(할인액)에만 몰두하면 전체 체감가를 놓칩니다. 출고·정산 때 “예상보다 많이 나왔다”며 조건 차이로 불만이 번지기 쉽습니다.' },
+    { id: 'C-2', code: 'C-2', mode: 'cash', stageLabel: '결제 · 현금 일시불', group: 'control', weight: false,
+      axis: '조건 무시',
+      title: '카드·결제 조건 확인 없이 혜택만 요구',
+      desc: '한도·카드 승인·입금 시점 같은 결제 조건은 확인하지 않은 채 “카드 혜택이 더 있지 않나요?”, “현금처럼 해주시면 안 돼요?”처럼 혜택만 먼저 요구합니다.',
+      concept: '조건 무시 · Selective Hearing',
+      why: '내가 감당할 조건을 확인하지 않으면 막상 결제 단계에서 조건이 안 맞을 때 일정이 밀리고, 그 책임까지 담당자 쪽으로 떠넘기기 쉽습니다.' },
+    { id: 'F-1', code: 'F-1', mode: 'install', stageLabel: '결제 · 할부', group: 'percept', weight: false,
+      axis: '단기 편향',
+      title: '금리·기간·선수금 안 보고 월 금액만 낮추라 함',
+      desc: '할부 기간·금리·선수금·잔존가치는 보지 않고 “월 얼마면 되나요?”, “월 납입금 좀 낮춰 주세요”처럼 당장 내는 월 금액만 줄이라고 합니다.',
+      concept: '단기 편향 · Present Bias',
+      why: '월 납입금만 낮추면 기간은 늘고 총이자는 커지는데, 그 부분을 빼고 기억하면 만기·중도해지 때 “더 낸 게 없다”며 분쟁이 생기기 쉽습니다.' },
+    { id: 'F-2', code: 'F-2', mode: 'install', stageLabel: '결제 · 할부', group: 'account', weight: false,
+      axis: '정보 은닉',
+      title: '신용·한도 조건을 숨기고 당연히 될 것처럼 말함',
+      desc: '“신용은 문제없어요”, “한도는 충분해요”라고만 하면서 실제 신용점수·기존 할부·소득 자료는 제대로 제시하지 않고 조건이 통과될 것처럼 말합니다.',
+      concept: '낙관 편향 · Optimism Bias / 정보 은닉',
+      why: '한도가 부족해 승인이 나지 않으면 계약 일정과 출고가 함께 흔들립니다. 조건을 미리 확인하지 않을수록 마지막에 감정 소모가 커집니다.' }
+  ];
+  var PAY = {
+    none:    { key: 'none',    label: '해당 없음',   note: '', items: [] },
+    cash:    { key: 'cash',    label: '현금 일시불', note: '현금 일시불 2문항(C-1·C-2)을 더해', items: [] },
+    install: { key: 'install', label: '할부',        note: '할부 2문항(F-1·F-2)을 더해', items: [] }
+  };
+  PAY_ITEMS.forEach(function (it) { PAY[it.mode].items.push(it); ALL.push(it); });
+
   var WEIGHT_ITEMS = ALL.filter(function (it) { return it.weight; });
 
   var LEVELS = {
@@ -673,18 +786,36 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   };
 
   /* ==================================================================
-     2. 상태 · 판정 로직 (13문항 · 26점)
+     2. 상태 · 판정 로직 (기본 14문항 · 28점 / 결제 선택 시 16문항 · 32점)
+        기준 비례 유지 — 레드: 만점의 42%↑ · 옐로: 만점의 16%↑
      ================================================================== */
   var state = {};
   ALL.forEach(function (it) { state[it.id] = 0; });
+  var payMode = 'none';
   var currentTab = '1';
 
+  function activeItems() {
+    var out = ALL.slice(0, BASE_COUNT);
+    if (payMode !== 'none') out = out.concat(PAY[payMode].items);
+    return out;
+  }
+  function scoreBounds(n) {
+    var max = n * 2;
+    return { max: max, warnAt: Math.max(1, Math.ceil(max * 0.16)), holdAt: Math.max(1, Math.ceil(max * 0.42)) };
+  }
+  function itemWhere(it) {
+    return it.stageLabel || (it.stage + '단계 ' + STAGES[it.stage - 1].name);
+  }
+
   function evaluate() {
+    var items = activeItems();
+    var bounds = scoreBounds(items.length);
+    var MAXV = bounds.max, WARN_ATV = bounds.warnAt, HOLD_ATV = bounds.holdAt;
     var total = 0, clear = 0, amb = 0;
-    var perGroup = { respect: 0, control: 0, account: 0, commit: 0 };
+    var perGroup = { respect: 0, control: 0, account: 0, commit: 0, percept: 0 };
     var trig = [];
     var wClear = [];
-    ALL.forEach(function (it) {
+    items.forEach(function (it) {
       var v = state[it.id] || 0;
       total += v;
       perGroup[it.group] += v;
@@ -697,26 +828,29 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var anyW = wClear.length >= 1;
     var reasons = [];
     var level;
-    if (total >= HOLD_AT || clear >= 4 || (bothW && total >= 6)) {
+    var ratio = MAXV > 0 ? total / MAXV : 0;
+    if (ratio >= 0.42 || clear >= 4 || (bothW && total >= 6)) {
       level = 'red';
-      if (total >= HOLD_AT) reasons.push('총점 ' + HOLD_AT + '점 이상');
+      if (ratio >= 0.42) reasons.push('총점 ' + HOLD_ATV + '점 이상 (만점의 42%↑)');
       if (clear >= 4) reasons.push('뚜렷함 4개 이상');
       if (bothW && total >= 6) reasons.push('가중 2개 모두 뚜렷 + 총점 6점 이상');
-    } else if (total >= WARN_AT || clear >= 2 || anyW) {
+    } else if (ratio >= 0.16 || clear >= 2 || anyW) {
       level = 'yellow';
-      if (total >= WARN_AT) reasons.push('총점 ' + WARN_AT + '점 이상');
+      if (ratio >= 0.16) reasons.push('총점 ' + WARN_ATV + '점 이상 (만점의 16%↑)');
       if (clear >= 2) reasons.push('뚜렷함 2개 이상');
       if (anyW) reasons.push('가중 신호(3-1·3-2) 뚜렷함');
     } else {
       level = 'green';
     }
     var topGroup = null, topScore = 0;
-    ['control', 'account', 'respect', 'commit'].forEach(function (k) {
+    GROUP_KEYS.forEach(function (k) {
       if (perGroup[k] > topScore) { topScore = perGroup[k]; topGroup = k; }
     });
     return { total: total, clear: clear, amb: amb, perGroup: perGroup, trig: trig,
              wClear: wClear, bothW: bothW, anyW: anyW, reasons: reasons,
-             level: level, topGroup: topGroup, topScore: topScore };
+             level: level, topGroup: topGroup, topScore: topScore,
+             max: MAXV, warnAt: WARN_ATV, holdAt: HOLD_ATV,
+             activeCount: items.length, mode: payMode };
   }
 
   /* ==================================================================
@@ -726,30 +860,60 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     return '<span class="axis-tag ' + GROUPS[it.group].cls + '">' + it.axis + '</span>';
   }
 
+  function itemCardHtml(it) {
+    return '' +
+      '<article class="item" data-id="' + it.id + '" data-state="0">' +
+        '<div class="item-top">' +
+          '<span class="item-code">' + it.code + '</span>' +
+          axisTag(it) +
+          (it.weight ? '<span class="weight-tag">★ 가중</span>' : '') +
+        '</div>' +
+        '<h3 class="item-title">' + it.title + '</h3>' +
+        '<p class="item-desc">' + it.desc + '</p>' +
+        (it.tip ? '<p class="item-tip">💡 ' + it.tip + '</p>' : '') +
+        '<details class="why">' +
+          '<summary>왜 위험한가 <span class="concept">' + it.concept + '</span><i class="chev" aria-hidden="true">▾</i></summary>' +
+          '<div class="why-body">' + it.why + '</div>' +
+        '</details>' +
+        '<div class="seg" role="group" aria-label="' + it.code + ' 판단">' +
+          '<button type="button" data-val="0" class="is-on" aria-pressed="true">없음</button>' +
+          '<button type="button" data-val="1" aria-pressed="false">애매함</button>' +
+          '<button type="button" data-val="2" aria-pressed="false">뚜렷함</button>' +
+        '</div>' +
+      '</article>';
+  }
+
   function renderStage(st) {
-    var list = $('list-' + st.no);
-    list.innerHTML = st.items.map(function (it) {
-      return '' +
-        '<article class="item" data-id="' + it.id + '" data-state="0">' +
-          '<div class="item-top">' +
-            '<span class="item-code">' + it.code + '</span>' +
-            axisTag(it) +
-            (it.weight ? '<span class="weight-tag">★ 가중</span>' : '') +
-          '</div>' +
-          '<h3 class="item-title">' + it.title + '</h3>' +
-          '<p class="item-desc">' + it.desc + '</p>' +
-          (it.tip ? '<p class="item-tip">💡 ' + it.tip + '</p>' : '') +
-          '<details class="why">' +
-            '<summary>왜 위험한가 <span class="concept">' + it.concept + '</span><i class="chev" aria-hidden="true">▾</i></summary>' +
-            '<div class="why-body">' + it.why + '</div>' +
-          '</details>' +
-          '<div class="seg" role="group" aria-label="' + it.code + ' 판단">' +
-            '<button type="button" data-val="0" class="is-on" aria-pressed="true">없음</button>' +
-            '<button type="button" data-val="1" aria-pressed="false">애매함</button>' +
-            '<button type="button" data-val="2" aria-pressed="false">뚜렷함</button>' +
-          '</div>' +
-        '</article>';
-    }).join('');
+    $('list-' + st.no).innerHTML = st.items.map(itemCardHtml).join('');
+  }
+
+  function renderPayLists() {
+    ['cash', 'install'].forEach(function (m) {
+      $('pay-list-' + m).innerHTML = PAY[m].items.map(itemCardHtml).join('');
+    });
+  }
+
+  function payNoteText(mode) {
+    if (mode === 'none') return '현재 해당 없음 · 렌트·리스는 그대로 두세요. 추가 문항 없이 ' + BASE_COUNT + '문항 · ' + (BASE_COUNT * 2) + '점 기준으로 계산합니다.';
+    var n = BASE_COUNT + PAY[mode].items.length;
+    return '현재 ' + PAY[mode].label + ' 선택 · ' + PAY[mode].note + ' 총 ' + n + '문항 · ' + (n * 2) + '점 기준으로 계산합니다.';
+  }
+
+  function setPayMode(mode) {
+    if (!PAY[mode]) mode = 'none';
+    payMode = mode;
+    Array.prototype.forEach.call(document.querySelectorAll('.pay-seg button'), function (x) {
+      var on = x.getAttribute('data-pay') === mode;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('pay-cash').hidden = mode !== 'cash';
+    $('pay-install').hidden = mode !== 'install';
+    var note = $('pay-note');
+    note.textContent = payNoteText(mode);
+    note.classList.toggle('is-on', mode !== 'none');
+    if (currentTab === 'r') renderResult();
+    updateChrome();
   }
 
   /* ==================================================================
@@ -758,9 +922,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function renderResult() {
     var ev = evaluate();
     var L = LEVELS[ev.level];
-    var pct = Math.min(100, Math.round(ev.total / MAX * 1000) / 10);
-    var t1 = (WARN_AT / MAX * 100).toFixed(2) + '%';
-    var t2 = (HOLD_AT / MAX * 100).toFixed(2) + '%';
+    var pct = Math.min(100, Math.round(ev.total / ev.max * 1000) / 10);
+    var t1 = (ev.warnAt / ev.max * 100).toFixed(2) + '%';
+    var t2 = (ev.holdAt / ev.max * 100).toFixed(2) + '%';
 
     var html = '' +
       '<div class="res-card" data-level="' + ev.level + '">' +
@@ -772,16 +936,18 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           '</div>' +
         '</div>' +
         '<p class="res-verdict">' + L.verdict + '</p>' +
+        '<p class="res-core"><span class="rc-tag">핵심</span><b>‘NPC병’</b> — 상대를 감정 있는 사람이 아닌 가격·조건 자판기처럼 대하는 도구화 태도(Dehumanization)를 잡는 체크입니다.</p>' +
         '<div class="meter-box">' +
-          '<div class="meter-top"><span>리스크 총점</span><b>' + ev.total + ' <small>/ ' + MAX + '</small></b></div>' +
+          '<div class="meter-top"><span>리스크 총점</span><b>' + ev.total + ' <small>/ ' + ev.max + '</small></b></div>' +
           '<div class="meter"><div class="meter-fill" style="width:' + pct + '%"></div>' +
             '<i class="tick" style="left:' + t1 + '"></i><i class="tick" style="left:' + t2 + '"></i></div>' +
-          '<div class="meter-ticks"><span style="left:' + t1 + '">주의 ' + WARN_AT + '</span><span style="left:' + t2 + '">보류 ' + HOLD_AT + '</span><span class="end">' + MAX + '</span></div>' +
+          '<div class="meter-ticks"><span style="left:' + t1 + '">주의 ' + ev.warnAt + '</span><span style="left:' + t2 + '">보류 ' + ev.holdAt + '</span><span class="end">' + ev.max + '</span></div>' +
         '</div>' +
         '<div class="stat-row">' +
           '<span class="stat stat-red">뚜렷함 ' + ev.clear + '</span>' +
           '<span class="stat stat-amber">애매함 ' + ev.amb + '</span>' +
           '<span class="stat">가중 신호 ' + ev.wClear.length + ' / ' + WEIGHT_ITEMS.length + '</span>' +
+          (ev.mode !== 'none' ? '<span class="stat">결제 체크 · ' + PAY[ev.mode].label + ' 2문항 포함</span>' : '') +
         '</div>' +
         (ev.reasons.length
           ? '<div class="callout ' + (ev.level === 'red' ? 'callout-red' : 'callout-warn') + '">판정 사유 — <b>' + ev.reasons.join(' · ') + '</b></div>'
@@ -800,11 +966,11 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       html += '<ul class="ev-list">' + ev.trig.map(function (t) {
         return '<li><span class="ev-dot d' + t.v + '"></span>' +
           '<span class="ev-main"><b>' + t.it.code + ' ' + t.it.title + '</b>' +
-          '<small>' + t.it.axis + ' · ' + GROUPS[t.it.group].label + ' · ' + t.it.stage + '단계 ' + STAGES[t.it.stage - 1].name + '</small></span>' +
+          '<small>' + t.it.axis + ' · ' + GROUPS[t.it.group].label + ' · ' + itemWhere(t.it) + '</small></span>' +
           '<span class="ev-state s' + t.v + '">' + (t.v === 2 ? '뚜렷함' : '애매함') + '</span></li>';
       }).join('') + '</ul>';
       var chips = '';
-      ['control', 'account', 'respect', 'commit'].forEach(function (k) {
+      ['control', 'account', 'percept', 'respect', 'commit'].forEach(function (k) {
         if (ev.perGroup[k] > 0) chips += '<span class="axchip ' + GROUPS[k].cls + '">' + GROUPS[k].label + ' ' + ev.perGroup[k] + '</span>';
       });
       if (ev.topGroup) {
@@ -815,9 +981,9 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     html += '</section>';
 
     /* 판정 기준 */
-    html += '<section class="card"><h3 class="sec-h">판정 기준 <em>13문항 · 26점</em></h3><ul class="rule-list">' +
-      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + HOLD_AT + ' 이상 · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 6 이상)</li>' +
-      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + WARN_AT + ' 이상 · 뚜렷함 2개 이상 · 가중 신호 3-1/3-2 중 1개라도 뚜렷</li>' +
+    html += '<section class="card"><h3 class="sec-h">판정 기준 <em>' + ev.activeCount + '문항 · ' + ev.max + '점' + (ev.mode !== 'none' ? ' · ' + PAY[ev.mode].label + ' 포함' : '') + '</em></h3><ul class="rule-list">' +
+      '<li><b class="rl rl-red">🔴 레드 · 정중 보류·패스</b> 총점 ' + ev.holdAt + ' 이상 (만점의 42%↑) · 뚜렷함 4개 이상 · (가중 2개 모두 뚜렷 + 총점 6 이상)</li>' +
+      '<li><b class="rl rl-amber">🟡 옐로 · 기준 선 긋고 진행</b> 레드가 아니면서 총점 ' + ev.warnAt + ' 이상 (만점의 16%↑) · 뚜렷함 2개 이상 · 가중 신호 3-1/3-2 중 1개라도 뚜렷</li>' +
       '<li><b class="rl rl-green">🟢 그린 · 안정 진행</b> 그 외</li>' +
       '</ul></section>';
 
@@ -849,12 +1015,15 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
     $('live-dot').className = 'live-dot' + (ev.level === 'green' ? '' : ' ' + ev.level);
     $('live-label').textContent = L.short;
-    $('live-score').textContent = '리스크 ' + ev.total + ' / ' + MAX;
+    $('live-score').textContent = '리스크 ' + ev.total + ' / ' + ev.max;
     $('tab-lvl-dot').className = 'lvl-dot' + (ev.level === 'green' ? '' : ' ' + ev.level);
 
     STAGES.forEach(function (st) {
       var n = 0;
       st.items.forEach(function (it) { if ((state[it.id] || 0) > 0) n++; });
+      if (st.no === 3 && payMode !== 'none') {
+        PAY[payMode].items.forEach(function (it) { if ((state[it.id] || 0) > 0) n++; });
+      }
       var el = $('cnt-' + st.no);
       el.textContent = n;
       el.classList.toggle('on', n > 0);
@@ -886,6 +1055,8 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
      6. 이벤트
      ================================================================== */
   $('panes').addEventListener('click', function (e) {
+    var pbtn = e.target.closest ? e.target.closest('.pay-seg button') : null;
+    if (pbtn) { setPayMode(pbtn.getAttribute('data-pay')); return; }
     var b = e.target.closest ? e.target.closest('.seg button') : null;
     if (b) {
       var itemEl = b.closest('.item');
@@ -1033,6 +1204,22 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     var ev = d.ev, lv = LV_PDF[ev.level], L = LEVELS[ev.level];
     var innerW = CW - 36;
 
+    function drawCheckRow(cc, it, ry, v) {
+      cc.fillStyle = GROUPS[it.group].color; cc.beginPath(); cc.arc(PAD + 4, ry + 11, 3.2, 0, Math.PI * 2); cc.fill();
+      txt(cc, it.code, PAD + 14, ry + 11, 700, 10.3, RC.SOFT);
+      var chipW = 46;
+      var maxW = CW - 46 - chipW - 10;
+      txt(cc, fitText(cc, it.title, maxW, 700, 12.2), PAD + 46, ry + 11, 700, 12.2, RC.NAVY);
+      if (v === 0) {
+        txt(cc, '없음', W - PAD, ry + 11, 600, 10.5, RC.SOFT, 'right');
+      } else {
+        cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
+        rr(cc, W - PAD - chipW, ry + 2, chipW, 17, 8.5); cc.fill();
+        txt(cc, v === 2 ? '뚜렷함' : '애매함', W - PAD - chipW / 2, ry + 11.2, 800, 10, '#FFFFFF', 'center');
+      }
+      cc.fillStyle = RC.LINE2; cc.fillRect(PAD + 14, ry + 21.5, CW - 14, 1);
+    }
+
     /* 히어로 */
     B.push({
       h: 120, gap: 0,
@@ -1044,7 +1231,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
         rg.addColorStop(0, 'rgba(212,175,55,0.34)'); rg.addColorStop(1, 'rgba(212,175,55,0)');
         cc.fillStyle = rg; cc.fillRect(0, y, W, 120);
         cc.fillStyle = 'rgba(212,175,55,0.75)'; cc.fillRect(0, y + 119, W, 1);
-        txt(cc, '영업 내부용 · 계약 전 체크 기록 v2', PAD, y + 24, 700, 10.5, '#C7D2E3');
+        txt(cc, '영업 내부용 · 계약 전 체크 기록 v3', PAD, y + 24, 700, 10.5, '#C7D2E3');
         txt(cc, '계약 전 고객 리스크 체크', PAD, y + 52, 800, 23, '#FFFFFF');
         txt(cc, '전화 · 문자·카톡 · 대면 미팅·계약 — 3단계 미묘 신호 점검', PAD, y + 78, 500, 12, '#C7D2E3');
         var meta = (d.alias ? '별칭 ' + d.alias + '  ·  ' : '') + '상담일 ' + d.date;
@@ -1075,7 +1262,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
             cc.beginPath(); cc.moveTo(ix - 6, iy - 6); cc.lineTo(ix + 6, iy + 6); cc.moveTo(ix + 6, iy - 6); cc.lineTo(ix - 6, iy + 6); cc.stroke();
           }
           txt(cc, lv.name, x + pad + 42, y + pad + 16, 800, 17.5, lv.fg);
-          txt(cc, '총점 ' + ev.total + ' / ' + MAX, x + w - pad, y + pad + 16, 800, 12.5, RC.MUTED, 'right');
+          txt(cc, '총점 ' + ev.total + ' / ' + ev.max, x + w - pad, y + pad + 16, 800, 12.5, RC.MUTED, 'right');
 
           var cy = y + pad + 32 + 6;
           vLines.forEach(function (ln, i) { txt(cc, ln, x + pad, cy + i * 20 + 10, 700, 13.2, RC.NAVY); });
@@ -1083,18 +1270,19 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
 
           var mx = x + pad, mww = innerW;
           cc.fillStyle = '#EEF2F7'; rr(cc, mx, cy, mww, 10, 5); cc.fill();
-          var fw = ev.total > 0 ? Math.max(10, Math.round(mww * Math.min(ev.total / MAX, 1))) : 0;
+          var fw = ev.total > 0 ? Math.max(10, Math.round(mww * Math.min(ev.total / ev.max, 1))) : 0;
           if (fw > 0) { cc.fillStyle = lv.bar; rr(cc, mx, cy, fw, 10, 5); cc.fill(); }
           cc.fillStyle = '#CBD5E1';
-          var t1 = mx + Math.round(mww * WARN_AT / MAX), t2 = mx + Math.round(mww * HOLD_AT / MAX);
+          var t1 = mx + Math.round(mww * ev.warnAt / ev.max), t2 = mx + Math.round(mww * ev.holdAt / ev.max);
           cc.fillRect(t1 - 1, cy - 2, 2, 14);
           cc.fillRect(t2 - 1, cy - 2, 2, 14);
-          txt(cc, '주의 ' + WARN_AT, t1, cy + 20, 700, 10, RC.SOFT);
-          txt(cc, '보류 ' + HOLD_AT, t2, cy + 20, 700, 10, RC.SOFT);
-          txt(cc, String(MAX), mx + mww, cy + 20, 700, 10, RC.SOFT, 'right');
+          txt(cc, '주의 ' + ev.warnAt, t1, cy + 20, 700, 10, RC.SOFT);
+          txt(cc, '보류 ' + ev.holdAt, t2, cy + 20, 700, 10, RC.SOFT);
+          txt(cc, String(ev.max), mx + mww, cy + 20, 700, 10, RC.SOFT, 'right');
           cy += 26 + 6;
 
-          var stat = '뚜렷함 ' + ev.clear + '  ·  애매함 ' + ev.amb + '  ·  가중 신호 ' + ev.wClear.length + ' / ' + WEIGHT_ITEMS.length;
+          var stat = '뚜렷함 ' + ev.clear + '  ·  애매함 ' + ev.amb + '  ·  가중 신호 ' + ev.wClear.length + ' / ' + WEIGHT_ITEMS.length +
+            (ev.mode !== 'none' ? '  ·  결제 ' + PAY[ev.mode].label + ' 2문항 포함' : '');
           txt(cc, stat, x + pad, cy + 7, 700, 11.5, RC.MUTED);
           cy += 14;
           if (nLines.length) {
@@ -1119,7 +1307,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
             var v = t.v, it = t.it;
             cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
             cc.beginPath(); cc.arc(PAD + 4, y + 12, 3.5, 0, Math.PI * 2); cc.fill();
-            var right = (v === 2 ? '뚜렷함' : '애매함') + ' · ' + it.axis + ' · ' + it.stage + '단계';
+            var right = (v === 2 ? '뚜렷함' : '애매함') + ' · ' + it.axis + ' · ' + (it.stage ? it.stage + '단계' : it.stageLabel.replace('결제 · ', '결제 '));
             var rw = mw(cc, right, 700, 10.2);
             var label = it.code + ' · ' + it.title;
             txt(cc, fitText(cc, label, CW - 18 - rw - 12, 700, 12.2), PAD + 14, y + 12, 700, 12.2, RC.NAVY);
@@ -1128,14 +1316,14 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
         });
       });
       var axParts = [];
-      ['control', 'account', 'respect', 'commit'].forEach(function (k) { if (ev.perGroup[k] > 0) axParts.push(GROUPS[k].label + ' ' + ev.perGroup[k]); });
+      ['control', 'account', 'percept', 'respect', 'commit'].forEach(function (k) { if (ev.perGroup[k] > 0) axParts.push(GROUPS[k].label + ' ' + ev.perGroup[k]); });
       if (axParts.length) {
         B.push({ h: 20, gap: 2, draw: function (cc, y) { txt(cc, '영역별 점수 — ' + axParts.join('  ·  '), PAD, y + 10, 600, 11, RC.MUTED); } });
       }
     }
 
     /* 체크 내역 */
-    B.push(secHeaderBlock('체크 내역', ALL.length + '문항 · 3단계'));
+    B.push(secHeaderBlock('체크 내역', ev.activeCount + '문항 · ' + (ev.mode === 'none' ? '3단계' : '3단계 + 결제')));
     STAGES.forEach(function (st) {
       var h = 26 + st.items.length * 22 + 6;
       B.push({
@@ -1148,24 +1336,33 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
           st.items.forEach(function (it) { stTotal += (d.state[it.id] || 0); });
           txt(cc, stTotal > 0 ? stTotal + '점' : '0점', W - PAD, y + 12, 800, 11, stTotal > 0 ? RC.WARN : RC.SOFT, 'right');
           st.items.forEach(function (it, i) {
-            var ry = y + 26 + i * 22, v = d.state[it.id] || 0;
-            cc.fillStyle = GROUPS[it.group].color; cc.beginPath(); cc.arc(PAD + 4, ry + 11, 3.2, 0, Math.PI * 2); cc.fill();
-            txt(cc, it.code, PAD + 14, ry + 11, 700, 10.3, RC.SOFT);
-            var chipW = 46;
-            var maxW = CW - 46 - chipW - 10;
-            txt(cc, fitText(cc, it.title, maxW, 700, 12.2), PAD + 46, ry + 11, 700, 12.2, RC.NAVY);
-            if (v === 0) {
-              txt(cc, '없음', W - PAD, ry + 11, 600, 10.5, RC.SOFT, 'right');
-            } else {
-              cc.fillStyle = v === 2 ? '#DC2626' : '#D97706';
-              rr(cc, W - PAD - chipW, ry + 2, chipW, 17, 8.5); cc.fill();
-              txt(cc, v === 2 ? '뚜렷함' : '애매함', W - PAD - chipW / 2, ry + 11.2, 800, 10, '#FFFFFF', 'center');
-            }
-            cc.fillStyle = RC.LINE2; cc.fillRect(PAD + 14, ry + 21.5, CW - 14, 1);
+            drawCheckRow(cc, it, y + 26 + i * 22, d.state[it.id] || 0);
           });
         }
       });
     });
+
+    /* 결제 방식 선택 시 해당 2문항 */
+    if (ev.mode !== 'none' && PAY[ev.mode]) {
+      var pItems = PAY[ev.mode].items;
+      var pTotal = 0;
+      pItems.forEach(function (it) { pTotal += (d.state[it.id] || 0); });
+      var pH = 26 + pItems.length * 22 + 6;
+      (function (pItems, pTotal) {
+        B.push({
+          h: pH, gap: 5,
+          draw: function (cc, y) {
+            cc.fillStyle = RC.GOLD_DEEP; rr(cc, PAD, y + 2, 52, 19, 6); cc.fill();
+            txt(cc, '결제', PAD + 26, y + 12, 800, 10.3, '#FFFFFF', 'center');
+            txt(cc, '결제 방식 — ' + PAY[ev.mode].label + '  (선택 2문항)', PAD + 60, y + 12, 800, 12.2, RC.NAVY);
+            txt(cc, pTotal > 0 ? pTotal + '점' : '0점', W - PAD, y + 12, 800, 11, pTotal > 0 ? RC.WARN : RC.SOFT, 'right');
+            pItems.forEach(function (it, i) {
+              drawCheckRow(cc, it, y + 26 + i * 22, d.state[it.id] || 0);
+            });
+          }
+        });
+      })(pItems, pTotal);
+    }
 
     /* 권장 대응 */
     var stepLines = [];
@@ -1222,7 +1419,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
     }
 
     /* 기준 안내 */
-    var noteTxt = '판단 기준은 말투(DISC 유형)가 아니라 상대를 사람으로 대하는 존중과 경계·책임 태도입니다. 이 리포트는 이 기기 안에서만 생성되었습니다.';
+    var noteTxt = '판단 기준은 말투(DISC 유형)가 아니라 상대를 사람으로 대하는 존중과 경계·책임 태도입니다. 이 체크의 핵심은 NPC병 — 상대를 가격·조건 자판기처럼 대하는 도구화 태도(Dehumanization)를 가려내는 것입니다. 이 리포트는 이 기기 안에서만 생성되었습니다.';
     var nL = wrapText(c, noteTxt, CW, 500, 10.5);
     B.push({
       h: nL.length * 15 + 6, gap: 10, tail: true,
@@ -1374,6 +1571,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
   function exportSignature() {
     return JSON.stringify({
       s: state,
+      p: payMode,
       a: $('in-alias').value.trim(),
       dt: $('in-date').value,
       m: $('in-memo').value.trim()
@@ -1400,6 +1598,7 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
       alias: $('in-alias').value.trim(),
       date: $('in-date').value || todayKST(),
       memo: $('in-memo').value.trim(),
+      mode: payMode,
       ev: evaluate(),
       state: JSON.parse(JSON.stringify(state))
     };
@@ -1481,14 +1680,17 @@ textarea.f-input { min-height: 76px; resize: vertical; line-height: 1.5; }
      8. 초기화
      ================================================================== */
   STAGES.forEach(renderStage);
+  renderPayLists();
   $('in-date').value = todayKST();
-  updateChrome();
+  setPayMode('none');
 
   /* 디버그·검증용 (전역 오염 없이 읽기 전용) */
   window.__riskCheck = {
-    total: MAX,
+    max: function () { return evaluate().max; },
+    mode: function () { return payMode; },
     items: ALL.map(function (it) { return it.id; }),
     set: function (id, v) { state[id] = v; },
+    setPayMode: setPayMode,
     evaluate: evaluate,
     reset: function () { ALL.forEach(function (it) { state[it.id] = 0; }); },
     buildPdf: async function () { var ex = await buildExportData(); return ex; }
